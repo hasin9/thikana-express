@@ -80,6 +80,14 @@ jobs:
         run: |
           /tmp/godot/godot --headless --editor --quit --path .
 
+      - name: Verify all GDScript files compile cleanly
+        run: |
+          set -e
+          for f in scripts/*.gd; do
+            echo "Checking $f..."
+            /tmp/godot/godot --headless --check-only --script "res://$f" --path .
+          done
+
       - name: Export Android Debug APK
         run: |
           mkdir -p build/android
