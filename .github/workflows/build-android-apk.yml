@@ -1,0 +1,95 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.3"
+  GODOT_RELEASE: "4.3-stable"
+  EXPORT_NAME: "thikana-express.apk"
+
+jobs:
+  build-android:
+    name: Build Thikana Express APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Cache Godot binary and export templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_RELEASE }}-templates
+
+      - name: Download Godot 4.3 & Export Templates
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p /tmp/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          echo "Downloading Godot Linux headless binary..."
+          curl -sL "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          mv /tmp/godot/Godot_v${GODOT_RELEASE}_linux.x86_64 /tmp/godot/godot
+          chmod +x /tmp/godot/godot
+          rm /tmp/godot.zip
+
+          echo "Downloading Godot Android export templates..."
+          curl -sL "https://github.com/godotengine/godot/releases/download/${GODOT_RELEASE}/Godot_v${GODOT_RELEASE}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz -d /tmp/templates_extract
+          mv /tmp/templates_extract/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/
+          rm -rf /tmp/templates.tpz /tmp/templates_extract
+
+      - name: Configure Godot Android SDK & Debug Keystore
+        run: |
+          mkdir -p ~/.android ~/.config/godot
+          if [ ! -f ~/.android/debug.keystore ]; then
+            keytool -keyalg RSA -genkeypair -alias androiddebugkey \
+              -keypass android -keystore ~/.android/debug.keystore \
+              -storepass android -dname "CN=Android Debug,O=Android,C=US" \
+              -validity 9999 -deststoretype pkcs12
+          fi
+
+          ANDROID_SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "Using ANDROID_SDK=$ANDROID_SDK"
+          echo "Using JAVA_HOME=$JAVA_HOME"
+
+          cat <<EOF > ~/.config/godot/editor_settings-${GODOT_VERSION}.tres
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "${JAVA_HOME}"
+          export/android/android_sdk_path = "${ANDROID_SDK}"
+          export/android/debug_keystore = "${HOME}/.android/debug.keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "android"
+          EOF
+
+      - name: Import project assets
+        run: |
+          /tmp/godot/godot --headless --editor --quit --path .
+
+      - name: Export Android Debug APK
+        run: |
+          mkdir -p build/android
+          /tmp/godot/godot --headless --verbose --export-debug "Android" "build/android/${EXPORT_NAME}"
+          ls -lh "build/android/${EXPORT_NAME}"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thikana-Express-APK
+          path: build/android/${{ env.EXPORT_NAME }}
+          if-no-files-found: error
+          retention-days: 30
