@@ -1,0 +1,153 @@
+[gd_scene load_steps=2 format=3 uid="uid://hud_scene_thikana"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="TopLeft" type="MarginContainer" parent="."]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 280.0
+offset_bottom = 80.0
+
+[node name="TitleLabel" type="Label" parent="TopLeft"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "THIKANA EXPRESS"
+
+[node name="TopCenter" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_top = 16.0
+offset_right = 120.0
+offset_bottom = 96.0
+grow_horizontal = 2
+
+[node name="Panel" type="PanelContainer" parent="TopCenter"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopCenter/Panel"]
+layout_mode = 2
+alignment = 1
+
+[node name="SpeedRow" type="HBoxContainer" parent="TopCenter/Panel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="SpeedValue" type="Label" parent="TopCenter/Panel/VBox/SpeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 1, 0.95, 1)
+theme_override_font_sizes/font_size = 34
+text = "000"
+
+[node name="UnitLabel" type="Label" parent="TopCenter/Panel/VBox/SpeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.86, 0.8, 1)
+theme_override_font_sizes/font_size = 15
+text = "km/h"
+
+[node name="GearBadge" type="Label" parent="TopCenter/Panel/VBox/SpeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 26
+text = "N"
+
+[node name="RpmBar" type="ProgressBar" parent="TopCenter/Panel/VBox"]
+custom_minimum_size = Vector2(180, 10)
+layout_mode = 2
+value = 12.0
+show_percentage = false
+
+[node name="TopRight" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 18.0
+offset_right = -20.0
+offset_bottom = 72.0
+grow_horizontal = 0
+
+[node name="HBox" type="HBoxContainer" parent="TopRight"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 10
+
+[node name="CameraBtn" type="Button" parent="TopRight/HBox"]
+custom_minimum_size = Vector2(130, 42)
+layout_mode = 2
+focus_mode = 0
+text = "CAM: Chase Cam"
+
+[node name="ResetBtn" type="Button" parent="TopRight/HBox"]
+custom_minimum_size = Vector2(84, 42)
+layout_mode = 2
+focus_mode = 0
+text = "RESET"
+
+[node name="TouchLeft" type="HBoxContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -132.0
+offset_right = 268.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="LeftBtn" type="Button" parent="TouchLeft"]
+custom_minimum_size = Vector2(104, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 34
+text = "<"
+
+[node name="RightBtn" type="Button" parent="TouchLeft"]
+custom_minimum_size = Vector2(104, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 34
+text = ">"
+
+[node name="TouchRight" type="HBoxContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -276.0
+offset_top = -132.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="BrakeBtn" type="Button" parent="TouchRight"]
+custom_minimum_size = Vector2(108, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 18
+text = "BRAKE"
+
+[node name="GasBtn" type="Button" parent="TouchRight"]
+custom_minimum_size = Vector2(116, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 20
+text = "GAS"

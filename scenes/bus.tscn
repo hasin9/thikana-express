@@ -1,0 +1,91 @@
+[gd_scene load_steps=4 format=3 uid="uid://bus_scene_thikana"]
+
+[ext_resource type="Script" path="res://scripts/bus_controller.gd" id="1_bus_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/models/Thikana_Express_bus.glb" id="2_bus_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bus_body"]
+size = Vector3(3.05, 3.05, 9.2)
+
+[node name="ThikanaBus" type="VehicleBody3D"]
+mass = 4500.0
+script = ExtResource("1_bus_ctrl")
+max_engine_force = 3200.0
+max_reverse_force = 1600.0
+max_brake_force = 140.0
+handbrake_force = 300.0
+max_speed_kmh = 110.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+shape = SubResource("BoxShape3D_bus_body")
+
+[node name="BusVisual" type="Node3D" parent="."]
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0.52)
+
+[node name="Model" parent="BusVisual" instance=ExtResource("2_bus_glb")]
+
+[node name="WheelFL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, -2.75)
+use_as_traction = false
+use_as_steering = true
+wheel_radius = 0.52
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.2
+suspension_travel = 0.35
+suspension_stiffness = 48.0
+suspension_max_force = 22000.0
+damping_compression = 3.5
+damping_relaxation = 4.2
+
+[node name="WheelFR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, -2.75)
+use_as_traction = false
+use_as_steering = true
+wheel_radius = 0.52
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.2
+suspension_travel = 0.35
+suspension_stiffness = 48.0
+suspension_max_force = 22000.0
+damping_compression = 3.5
+damping_relaxation = 4.2
+
+[node name="WheelRL" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, 2.75)
+use_as_traction = true
+use_as_steering = false
+wheel_radius = 0.52
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.6
+suspension_travel = 0.35
+suspension_stiffness = 52.0
+suspension_max_force = 24000.0
+damping_compression = 3.8
+damping_relaxation = 4.5
+
+[node name="WheelRR" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, 2.75)
+use_as_traction = true
+use_as_steering = false
+wheel_radius = 0.52
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.6
+suspension_travel = 0.35
+suspension_stiffness = 52.0
+suspension_max_force = 24000.0
+damping_compression = 3.8
+damping_relaxation = 4.5
+
+[node name="HeadlightLeft" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -1.05, 1.15, -4.65)
+light_color = Color(1, 0.95, 0.82, 1)
+light_energy = 3.5
+spot_range = 38.0
+spot_angle = 32.0
+
+[node name="HeadlightRight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 1.05, 1.15, -4.65)
+light_color = Color(1, 0.95, 0.82, 1)
+light_energy = 3.5
+spot_range = 38.0
+spot_angle = 32.0
