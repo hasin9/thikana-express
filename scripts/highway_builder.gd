@@ -206,3 +206,40 @@ func _build_roadside_props() -> void:
 
 		add_child(shelter)
 		z -= stop_spacing
+
+	# Physical roadside guardrails / barriers (for realistic collision damage)
+	var rail_mat := _make_mat(Color(0.76, 0.78, 0.80), 0.5)
+	var post_mat := _make_mat(Color(0.32, 0.34, 0.36), 0.7)
+	var rail_box := BoxMesh.new()
+	rail_box.size = Vector3(0.28, 0.55, 18.0)
+	var post_box := BoxMesh.new()
+	post_box.size = Vector3(0.22, 0.9, 0.22)
+	var rail_col_shape := BoxShape3D.new()
+	rail_col_shape.size = Vector3(0.35, 1.0, 18.0)
+
+	var rz: float = -70.0
+	while rz > z_end + 30.0:
+		for side in [-1.0, 1.0]:
+			var rx: float = side * (road_width * 0.5 + 3.6)
+			var rail_body := StaticBody3D.new()
+			rail_body.position = Vector3(rx, 0.5, rz)
+
+			var rm := MeshInstance3D.new()
+			rm.mesh = rail_box
+			rm.material_override = rail_mat
+			rm.position = Vector3(0.0, 0.2, 0.0)
+			rail_body.add_child(rm)
+
+			for pz in [-7.5, 0.0, 7.5]:
+				var pm := MeshInstance3D.new()
+				pm.mesh = post_box
+				pm.material_override = post_mat
+				pm.position = Vector3(0.0, -0.05, pz)
+				rail_body.add_child(pm)
+
+			var col := CollisionShape3D.new()
+			col.shape = rail_col_shape
+			rail_body.add_child(col)
+			add_child(rail_body)
+		rz -= 75.0
+

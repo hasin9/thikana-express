@@ -1,131 +1,403 @@
 extends VehicleBody3D
 class_name BusController
 
-## Driving controller for Thikana Express.
-## Supports both Keyboard (WASD / Arrow keys / Space) and Mobile Touch UI inputs.
+## Full-featured Bus Controller for Thikana Express.
+## - Real manual gear system (R, N, 1-5): Brake ONLY brakes, never reverses!
+## - Engine ON/OFF with start/stop/running loop audio
+## - Horn, Dipper flasher, Headlights (OFF/Low/High), Left/Right/Hazard indicators
+## - Animated passenger door, visible rotating wheels, real collision damage & wear
 
-signal speed_changed(speed_kmh: float, gear_label: String, rpm_ratio: float)
-signal camera_mode_changed(mode_name: String)
+signal state_updated(data: Dictionary)
+signal impact_occurred(intensity: float)
+
+const GEARS: Array[String] = ["R", "N", "1", "2", "3", "4", "5"]
+const GEAR_MAX_SPEED := {
+	"R": 22.0,
+	"N": 0.0,
+	"1": 24.0,
+	"2": 45.0,
+	"3": 68.0,
+	"4": 90.0,
+	"5": 115.0,
+}
+const GEAR_TORQUE_MULT := {
+	"R": 0.65,
+	"N": 0.0,
+	"1": 1.45,
+	"2": 1.15,
+	"3": 0.92,
+	"4": 0.78,
+	"5": 0.66,
+}
 
 @export_group("Engine & Physics")
-@export var max_engine_force: float = 2600.0
-@export var max_reverse_force: float = 1400.0
-@export var max_brake_force: float = 120.0
-@export var handbrake_force: float = 260.0
-@export var max_speed_kmh: float = 110.0
-@export var max_steer_angle_deg: float = 30.0
-@export var steer_response: float = 5.5
+@export var base_engine_force: float = 3600.0
+@export var max_brake_force: float = 190.0
+@export var handbrake_force: float = 320.0
+@export var max_steer_angle_deg: float = 32.0
+@export var steer_response: float = 6.0
 
 @export_group("Model Alignment")
-## Change to 180 if the bus model faces backwards relative to driving direction.
-@export var visual_yaw_offset_deg: float = 0.0
+## 180 fixes GLB exported facing +Z instead of Godot's -Z forward.
+@export var visual_yaw_offset_deg: float = 180.0
 
 @onready var bus_visual: Node3D = $BusVisual
-@onready var spawn_transform: Transform3D = global_transform
+@onready var door_pivot: Node3D = $DoorPivot
+@onready var hl_left: SpotLight3D = $HeadlightLeft
+@onready var hl_right: SpotLight3D = $HeadlightRight
+@onready var brake_light_l: MeshInstance3D = $BrakeLightL
+@onready var brake_light_r: MeshInstance3D = $BrakeLightR
+@onready var ind_fl: OmniLight3D = $IndicatorFL
+@onready var ind_fr: OmniLight3D = $IndicatorFR
+@onready var ind_rl: OmniLight3D = $IndicatorRL
+@onready var ind_rr: OmniLight3D = $IndicatorRR
+@onready var damage_smoke: CPUParticles3D = $DamageSmoke
 
-# Touch input state set by HUD buttons (-1.0 to 1.0)
+@onready var sfx_horn: AudioStreamPlayer = $Audio/HornPlayer
+@onready var sfx_start: AudioStreamPlayer = $Audio/StartPlayer
+@onready var sfx_off: AudioStreamPlayer = $Audio/OffPlayer
+@onready var sfx_loop: AudioStreamPlayer = $Audio/LoopPlayer
+@onready var sfx_gear: AudioStreamPlayer = $Audio/GearPlayer
+@onready var sfx_brake: AudioStreamPlayer = $Audio/BrakePlayer
+@onready var sfx_door: AudioStreamPlayer = $Audio/DoorPlayer
+@onready var sfx_crash: AudioStreamPlayer = $Audio/CrashPlayer
+@onready var sfx_tick: AudioStreamPlayer = $Audio/TickPlayer
+
+var _spawn_transform: Transform3D
+var _body_materials: Array[StandardMaterial3D] = []
+var _orig_albedos: Array[Color] = []
+var _orig_roughness: Array[float] = []
+
+# State
+var engine_on: bool = true
+var gear_index: int = 1 # Start in Neutral ("N"), user can shift to 1..5 or R
+var headlight_mode: int = 0 # 0=OFF, 1=LOW, 2=HIGH
+var dipper_active: bool = false
+var indicator_mode: int = 0 # 0=OFF, 1=LEFT, 2=RIGHT, 3=HAZARD
+var door_open: bool = false
+var handbrake_on: bool = false
+var damage: float = 0.0 # 0.0 to 100.0
+
+# Inputs (from HUD touch/steering wheel)
 var touch_throttle: float = 0.0
 var touch_brake: float = 0.0
 var touch_steer: float = 0.0
-var touch_handbrake: bool = false
 
 var _current_steer: float = 0.0
-var _current_gear: String = "N"
 var _speed_kmh: float = 0.0
+var _rpm_ratio: float = 0.12
+var _blink_timer: float = 0.0
+var _blink_on: bool = false
+var _door_anim: float = 0.0
+var _was_braking: bool = false
+var _crash_cooldown: float = 0.0
+var _last_speed_ms: float = 0.0
+var _brake_mat_on: StandardMaterial3D
+var _brake_mat_off: StandardMaterial3D
 
 func _ready() -> void:
+	_spawn_transform = global_transform
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = Vector3(0.0, 0.45, 0.0)
+	contact_monitor = true
+	max_contacts_reported = 4
+	body_entered.connect(_on_body_entered)
+
 	if bus_visual:
 		bus_visual.rotation_degrees.y = visual_yaw_offset_deg
+		_collect_materials(bus_visual)
+
+	_brake_mat_off = StandardMaterial3D.new()
+	_brake_mat_off.albedo_color = Color(0.35, 0.05, 0.05)
+	_brake_mat_on = StandardMaterial3D.new()
+	_brake_mat_on.albedo_color = Color(1.0, 0.12, 0.08)
+	_brake_mat_on.emission_enabled = true
+	_brake_mat_on.emission = Color(1.0, 0.15, 0.08)
+	_brake_mat_on.emission_energy_multiplier = 3.2
+
+	# Set loop flag on engine audio
+	if sfx_loop and sfx_loop.stream is AudioStreamWAV:
+		var wav := sfx_loop.stream as AudioStreamWAV
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = int(wav.get_length() * wav.mix_rate)
+	if engine_on and sfx_loop:
+		sfx_loop.volume_db = -15.0
+		sfx_loop.play()
+
+	_update_lights()
+
+func _collect_materials(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh:
+			for s in range(mi.mesh.get_surface_count()):
+				var mat := mi.get_active_material(s)
+				if mat is StandardMaterial3D:
+					var dup := mat.duplicate() as StandardMaterial3D
+					mi.set_surface_override_material(s, dup)
+					_body_materials.append(dup)
+					_orig_albedos.append(dup.albedo_color)
+					_orig_roughness.append(dup.roughness)
+	for child in node.get_children():
+		_collect_materials(child)
 
 func _physics_process(delta: float) -> void:
+	_crash_cooldown = maxf(0.0, _crash_cooldown - delta)
+
+	# Keyboard fallbacks
 	var kb_accel: float = Input.get_action_strength("accelerate")
 	var kb_brake: float = Input.get_action_strength("brake")
 	var kb_steer: float = Input.get_action_strength("steer_left") - Input.get_action_strength("steer_right")
-	var kb_handbrake: bool = Input.is_action_pressed("handbrake")
+	var kb_hb: bool = Input.is_action_pressed("handbrake")
 
-	var accel_input: float = clampf(maxf(kb_accel, touch_throttle), 0.0, 1.0)
-	var brake_input: float = clampf(maxf(kb_brake, touch_brake), 0.0, 1.0)
-	var steer_input: float = clampf(kb_steer + touch_steer, -1.0, 1.0)
-	var is_handbrake: bool = kb_handbrake or touch_handbrake
+	var throttle: float = clampf(maxf(kb_accel, touch_throttle), 0.0, 1.0)
+	var brake_in: float = clampf(maxf(kb_brake, touch_brake), 0.0, 1.0)
+	var steer_in: float = clampf(kb_steer + touch_steer, -1.0, 1.0)
+	var is_hb: bool = kb_hb or handbrake_on
 
-	# Calculate forward speed in km/h (Godot forward is -Z)
+	# Forward speed along bus forward (-Z)
 	var forward_dir: Vector3 = -global_transform.basis.z
 	var forward_speed_ms: float = linear_velocity.dot(forward_dir)
 	_speed_kmh = absf(forward_speed_ms) * 3.6
+	_last_speed_ms = linear_velocity.length()
 
-	# Speed-sensitive steering so high-speed driving stays smooth
-	var speed_factor: float = clampf(1.0 - (_speed_kmh / 140.0), 0.35, 1.0)
-	var target_steer: float = deg_to_rad(max_steer_angle_deg) * steer_input * speed_factor
+	# Steering (speed sensitive)
+	var speed_factor: float = clampf(1.0 - (_speed_kmh / 160.0), 0.35, 1.0)
+	var target_steer: float = deg_to_rad(max_steer_angle_deg) * steer_in * speed_factor
 	_current_steer = move_toward(_current_steer, target_steer, steer_response * delta)
 	steering = _current_steer
 
-	# Engine & Braking logic
+	# Current gear & damage speed cap
+	var gear: String = GEARS[gear_index]
+	var health_ratio: float = clampf(1.0 - (damage / 100.0) * 0.65, 0.35, 1.0)
+	var max_gear_spd: float = GEAR_MAX_SPEED[gear] * health_ratio
+	var torque_mult: float = GEAR_TORQUE_MULT[gear] * health_ratio
+
+	# Engine & braking (BRAKE NEVER REVERSES!)
 	engine_force = 0.0
 	brake = 0.0
 
-	if is_handbrake:
+	if is_hb:
 		brake = handbrake_force
-		_current_gear = "P"
-	elif accel_input > 0.01:
-		if forward_speed_ms < -0.5:
-			# Moving backwards -> brake first
-			brake = max_brake_force * accel_input
-			_current_gear = "R"
-		elif _speed_kmh < max_speed_kmh:
-			engine_force = -max_engine_force * accel_input
-			_update_forward_gear()
+	elif brake_in > 0.01:
+		# Pure braking only! Holds bus still, never goes backwards.
+		brake = max_brake_force * brake_in
+		if not _was_braking and _speed_kmh > 8.0 and sfx_brake:
+			sfx_brake.play()
+	elif engine_on and throttle > 0.01:
+		if gear == "R":
+			# Reverse only when in R gear
+			if _speed_kmh < max_gear_spd or forward_speed_ms > 0.2:
+				engine_force = base_engine_force * torque_mult * throttle
+		elif gear == "N":
+			# Neutral: just revs engine sound
+			engine_force = 0.0
 		else:
-			_update_forward_gear()
-	elif brake_input > 0.01:
-		if forward_speed_ms > 0.8:
-			# Moving forward -> apply brake
-			brake = max_brake_force * brake_input
-			_update_forward_gear()
-		else:
-			# Stopped or reversing -> reverse gear
-			engine_force = max_reverse_force * brake_input
-			_current_gear = "R"
+			# Forward gears 1..5
+			if _speed_kmh < max_gear_spd or forward_speed_ms < -0.2:
+				engine_force = -base_engine_force * torque_mult * throttle
 	else:
-		# Gentle rolling drag
-		brake = 10.0
-		if _speed_kmh < 1.0:
-			_current_gear = "N"
-		elif forward_speed_ms < -0.5:
-			_current_gear = "R"
-		else:
-			_update_forward_gear()
+		# Gentle coast drag
+		brake = 6.0 if not door_open else 40.0
 
-	var rpm_ratio: float = clampf(fmod(_speed_kmh, 22.0) / 22.0, 0.15, 0.98) if _speed_kmh > 2.0 else 0.12
-	speed_changed.emit(_speed_kmh, _current_gear, rpm_ratio)
+	# Keep bus safely slowed if door is left open
+	if door_open and _speed_kmh > 15.0:
+		brake = maxf(brake, 85.0)
+
+	_was_braking = brake_in > 0.05
+
+	# Update brake lights
+	var brk_on: bool = brake_in > 0.05 or is_hb
+	if brake_light_l:
+		brake_light_l.material_override = _brake_mat_on if brk_on else _brake_mat_off
+	if brake_light_r:
+		brake_light_r.material_override = _brake_mat_on if brk_on else _brake_mat_off
+
+	# Update RPM & engine audio pitch
+	if not engine_on:
+		_rpm_ratio = move_toward(_rpm_ratio, 0.0, delta * 1.8)
+		if sfx_loop and sfx_loop.playing:
+			sfx_loop.stop()
+	else:
+		var target_rpm: float = 0.14
+		if gear == "N":
+			target_rpm = 0.14 + throttle * 0.72
+		elif max_gear_spd > 1.0:
+			target_rpm = clampf(0.15 + (_speed_kmh / max_gear_spd) * 0.78 + throttle * 0.12, 0.15, 1.0)
+		_rpm_ratio = move_toward(_rpm_ratio, target_rpm, delta * 3.5)
+		if sfx_loop:
+			if not sfx_loop.playing and (not sfx_start or not sfx_start.playing):
+				sfx_loop.play()
+			sfx_loop.pitch_scale = 0.78 + _rpm_ratio * 0.92
+			sfx_loop.volume_db = -18.0 + _rpm_ratio * 9.0
+
+	# Blinking indicators
+	if indicator_mode != 0:
+		_blink_timer += delta
+		if _blink_timer >= 0.42:
+			_blink_timer = 0.0
+			_blink_on = not _blink_on
+			if _blink_on and sfx_tick:
+				sfx_tick.play()
+	else:
+		_blink_on = false
+		_blink_timer = 0.0
+	_update_indicator_lights()
+
+	# Smooth door open/close animation
+	var door_target: float = 1.0 if door_open else 0.0
+	_door_anim = move_toward(_door_anim, door_target, delta * 2.2)
+	if door_pivot:
+		door_pivot.rotation_degrees.y = _door_anim * -78.0
+		door_pivot.position.x = -1.52 - _door_anim * 0.06
+
+	# Damage smoke when heavily damaged
+	if damage_smoke:
+		damage_smoke.emitting = damage >= 50.0 and engine_on
 
 	if Input.is_action_just_pressed("reset_bus"):
-		reset_bus()
+		reset_and_repair()
 
-func _update_forward_gear() -> void:
-	if _speed_kmh < 1.0:
-		_current_gear = "1"
-	elif _speed_kmh < 22.0:
-		_current_gear = "1"
-	elif _speed_kmh < 42.0:
-		_current_gear = "2"
-	elif _speed_kmh < 64.0:
-		_current_gear = "3"
-	elif _speed_kmh < 85.0:
-		_current_gear = "4"
+	state_updated.emit({
+		"speed_kmh": _speed_kmh,
+		"gear": gear,
+		"gear_index": gear_index,
+		"rpm": _rpm_ratio,
+		"engine_on": engine_on,
+		"headlight_mode": headlight_mode,
+		"dipper": dipper_active,
+		"indicator_mode": indicator_mode,
+		"blink_on": _blink_on,
+		"door_open": door_open,
+		"handbrake": handbrake_on,
+		"damage": damage,
+		"max_speed": max_gear_spd,
+		"pos": global_position,
+		"yaw": rotation.y,
+	})
+
+func _on_body_entered(body: Node) -> void:
+	if _crash_cooldown > 0.0:
+		return
+	if body.name == "Ground":
+		return
+	var impact_spd: float = _last_speed_ms
+	if impact_spd < 2.2:
+		return
+	_crash_cooldown = 0.45
+	var dmg_add: float = clampf((impact_spd - 1.5) * 3.8, 3.0, 28.0)
+	damage = clampf(damage + dmg_add, 0.0, 100.0)
+	_apply_damage_visuals()
+	if sfx_crash:
+		sfx_crash.volume_db = clampf(-12.0 + impact_spd * 0.7, -12.0, 2.0)
+		sfx_crash.play()
+	impact_occurred.emit(clampf(impact_spd / 18.0, 0.2, 1.0))
+
+func _apply_damage_visuals() -> void:
+	var t: float = damage / 100.0
+	for i in range(_body_materials.size()):
+		var mat := _body_materials[i]
+		var orig_c := _orig_albedos[i]
+		# Darken and scuff bus body surface as damage increases
+		mat.albedo_color = orig_c.lerp(Color(0.28, 0.24, 0.20, orig_c.a), t * 0.48)
+		mat.roughness = clampf(_orig_roughness[i] + t * 0.55, 0.0, 1.0)
+
+func _update_lights() -> void:
+	var beam_energy: float = 0.0
+	var beam_range: float = 35.0
+	var beam_angle: float = 30.0
+	if dipper_active:
+		beam_energy = 7.5
+		beam_range = 70.0
+		beam_angle = 40.0
+	elif headlight_mode == 1:
+		beam_energy = 3.2
+		beam_range = 38.0
+		beam_angle = 30.0
+	elif headlight_mode == 2:
+		beam_energy = 5.8
+		beam_range = 62.0
+		beam_angle = 36.0
+	for hl in [hl_left, hl_right]:
+		if hl:
+			hl.light_energy = beam_energy
+			hl.spot_range = beam_range
+			hl.spot_angle = beam_angle
+
+func _update_indicator_lights() -> void:
+	var left_on: bool = _blink_on and (indicator_mode == 1 or indicator_mode == 3)
+	var right_on: bool = _blink_on and (indicator_mode == 2 or indicator_mode == 3)
+	if ind_fl: ind_fl.visible = left_on
+	if ind_rl: ind_rl.visible = left_on
+	if ind_fr: ind_fr.visible = right_on
+	if ind_rr: ind_rr.visible = right_on
+
+# --- Public API called by HUD ---
+
+func toggle_engine() -> void:
+	engine_on = not engine_on
+	if engine_on:
+		if sfx_off: sfx_off.stop()
+		if sfx_start: sfx_start.play()
 	else:
-		_current_gear = "5"
+		if sfx_loop: sfx_loop.stop()
+		if sfx_start: sfx_start.stop()
+		if sfx_off: sfx_off.play()
 
-func reset_bus() -> void:
+func shift_gear_to(idx: int) -> void:
+	var clamped: int = clampi(idx, 0, GEARS.size() - 1)
+	if clamped == gear_index:
+		return
+	gear_index = clamped
+	if sfx_gear:
+		sfx_gear.play()
+
+func shift_up() -> void:
+	shift_gear_to(gear_index + 1)
+
+func shift_down() -> void:
+	shift_gear_to(gear_index - 1)
+
+func play_horn() -> void:
+	if sfx_horn and not sfx_horn.playing:
+		sfx_horn.play()
+
+func stop_horn() -> void:
+	if sfx_horn and sfx_horn.playing:
+		sfx_horn.stop()
+
+func cycle_headlights() -> void:
+	headlight_mode = (headlight_mode + 1) % 3
+	_update_lights()
+
+func set_dipper(active: bool) -> void:
+	dipper_active = active
+	_update_lights()
+
+func set_indicator(mode: int) -> void:
+	indicator_mode = 0 if indicator_mode == mode else mode
+
+func toggle_door() -> void:
+	door_open = not door_open
+	if sfx_door:
+		sfx_door.play()
+
+func toggle_handbrake() -> void:
+	handbrake_on = not handbrake_on
+	if sfx_brake:
+		sfx_brake.play()
+
+func set_touch_controls(throttle: float, brake_val: float, steer: float) -> void:
+	touch_throttle = clampf(throttle, 0.0, 1.0)
+	touch_brake = clampf(brake_val, 0.0, 1.0)
+	touch_steer = clampf(steer, -1.0, 1.0)
+
+func reset_and_repair() -> void:
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
-	global_transform = Transform3D(spawn_transform.basis, Vector3(global_position.x, spawn_transform.origin.y + 0.6, global_position.z))
+	damage = 0.0
+	_apply_damage_visuals()
+	global_transform = Transform3D(_spawn_transform.basis, Vector3(global_position.x, _spawn_transform.origin.y + 0.65, global_position.z))
 	rotation.x = 0.0
 	rotation.z = 0.0
-
-func set_touch_controls(throttle: float, brake_val: float, steer: float, handbrake: bool = false) -> void:
-	touch_throttle = throttle
-	touch_brake = brake_val
-	touch_steer = steer
-	touch_handbrake = handbrake

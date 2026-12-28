@@ -1,153 +1,214 @@
-[gd_scene load_steps=2 format=3 uid="uid://hud_scene_thikana"]
+[gd_scene load_steps=7 format=3 uid="uid://hud_scene_thikana"]
 
 [ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/steering_wheel.gd" id="2_wheel"]
+[ext_resource type="Script" path="res://scripts/speedometer.gd" id="3_speedo"]
+[ext_resource type="Script" path="res://scripts/minimap.gd" id="4_map"]
+
+[sub_resource type="StyleBoxFlat" id="Style_brake"]
+bg_color = Color(0.58, 0.12, 0.12, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.36, 0.30, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_gas"]
+bg_color = Color(0.06, 0.50, 0.30, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.22, 0.95, 0.58, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
-[node name="TopLeft" type="MarginContainer" parent="."]
-offset_left = 20.0
-offset_top = 18.0
-offset_right = 280.0
-offset_bottom = 80.0
+[node name="Minimap" type="Control" parent="."]
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 152.0
+offset_bottom = 168.0
+script = ExtResource("4_map")
 
-[node name="TitleLabel" type="Label" parent="TopLeft"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.85, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.65)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 22
-text = "THIKANA EXPRESS"
-
-[node name="TopCenter" type="Control" parent="."]
+[node name="Speedometer" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -120.0
-offset_top = 16.0
-offset_right = 120.0
-offset_bottom = 96.0
+offset_left = -74.0
+offset_top = 8.0
+offset_right = 74.0
+offset_bottom = 156.0
 grow_horizontal = 2
-
-[node name="Panel" type="PanelContainer" parent="TopCenter"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBox" type="VBoxContainer" parent="TopCenter/Panel"]
-layout_mode = 2
-alignment = 1
-
-[node name="SpeedRow" type="HBoxContainer" parent="TopCenter/Panel/VBox"]
-layout_mode = 2
-alignment = 1
-theme_override_constants/separation = 12
-
-[node name="SpeedValue" type="Label" parent="TopCenter/Panel/VBox/SpeedRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 1, 0.95, 1)
-theme_override_font_sizes/font_size = 34
-text = "000"
-
-[node name="UnitLabel" type="Label" parent="TopCenter/Panel/VBox/SpeedRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.78, 0.86, 0.8, 1)
-theme_override_font_sizes/font_size = 15
-text = "km/h"
-
-[node name="GearBadge" type="Label" parent="TopCenter/Panel/VBox/SpeedRow"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
-theme_override_font_sizes/font_size = 26
-text = "N"
-
-[node name="RpmBar" type="ProgressBar" parent="TopCenter/Panel/VBox"]
-custom_minimum_size = Vector2(180, 10)
-layout_mode = 2
-value = 12.0
-show_percentage = false
+script = ExtResource("3_speedo")
 
 [node name="TopRight" type="MarginContainer" parent="."]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -280.0
-offset_top = 18.0
-offset_right = -20.0
-offset_bottom = 72.0
+offset_left = -356.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 62.0
 grow_horizontal = 0
 
 [node name="HBox" type="HBoxContainer" parent="TopRight"]
 layout_mode = 2
 alignment = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 8
 
-[node name="CameraBtn" type="Button" parent="TopRight/HBox"]
-custom_minimum_size = Vector2(130, 42)
+[node name="EngineBtn" type="Button" parent="TopRight/HBox"]
+custom_minimum_size = Vector2(114, 42)
 layout_mode = 2
 focus_mode = 0
-text = "CAM: Chase Cam"
+theme_override_font_sizes/font_size = 13
+text = "ENGINE ON"
 
-[node name="ResetBtn" type="Button" parent="TopRight/HBox"]
-custom_minimum_size = Vector2(84, 42)
+[node name="CamBtn" type="Button" parent="TopRight/HBox"]
+custom_minimum_size = Vector2(112, 42)
 layout_mode = 2
 focus_mode = 0
-text = "RESET"
+theme_override_font_sizes/font_size = 13
+text = "CAM: REAR"
 
-[node name="TouchLeft" type="HBoxContainer" parent="."]
+[node name="RepairBtn" type="Button" parent="TopRight/HBox"]
+custom_minimum_size = Vector2(82, 42)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "REPAIR"
+
+[node name="QuickBar" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -456.0
+offset_top = 66.0
+offset_right = -16.0
+offset_bottom = 112.0
+grow_horizontal = 0
+
+[node name="HBox" type="HBoxContainer" parent="QuickBar"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="IndLeftBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(44, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "◀"
+
+[node name="HazardBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(46, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 15
+text = "▲"
+
+[node name="IndRightBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(44, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 16
+text = "▶"
+
+[node name="LightBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(86, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "LIGHT OFF"
+
+[node name="DipperBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(64, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "DIPPER"
+
+[node name="DoorBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(66, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "DOOR"
+
+[node name="HandbrakeBtn" type="Button" parent="QuickBar/HBox"]
+custom_minimum_size = Vector2(42, 38)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 14
+text = "P"
+
+[node name="SteeringWheel" type="Control" parent="."]
+layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 28.0
-offset_top = -132.0
-offset_right = 268.0
-offset_bottom = -28.0
+offset_left = 22.0
+offset_top = -238.0
+offset_right = 248.0
+offset_bottom = -12.0
 grow_vertical = 0
-theme_override_constants/separation = 16
+script = ExtResource("2_wheel")
 
-[node name="LeftBtn" type="Button" parent="TouchLeft"]
-custom_minimum_size = Vector2(104, 96)
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 34
-text = "<"
-
-[node name="RightBtn" type="Button" parent="TouchLeft"]
-custom_minimum_size = Vector2(104, 96)
-layout_mode = 2
-focus_mode = 0
-theme_override_font_sizes/font_size = 34
-text = ">"
-
-[node name="TouchRight" type="HBoxContainer" parent="."]
+[node name="GearPanel" type="PanelContainer" parent="."]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -276.0
-offset_top = -132.0
-offset_right = -28.0
-offset_bottom = -28.0
+offset_left = -326.0
+offset_top = -318.0
+offset_right = -256.0
+offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/separation = 16
 
-[node name="BrakeBtn" type="Button" parent="TouchRight"]
-custom_minimum_size = Vector2(108, 96)
+[node name="VBox" type="VBoxContainer" parent="GearPanel"]
 layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 5
+
+[node name="Pedals" type="HBoxContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -242.0
+offset_top = -172.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 14
+
+[node name="BrakeBtn" type="Button" parent="Pedals"]
+custom_minimum_size = Vector2(96, 128)
+layout_mode = 2
+size_flags_vertical = 8
 focus_mode = 0
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_brake")
 text = "BRAKE"
 
-[node name="GasBtn" type="Button" parent="TouchRight"]
-custom_minimum_size = Vector2(116, 96)
+[node name="GasBtn" type="Button" parent="Pedals"]
+custom_minimum_size = Vector2(106, 152)
 layout_mode = 2
+size_flags_vertical = 8
 focus_mode = 0
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Style_gas")
 text = "GAS"

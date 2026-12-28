@@ -1,26 +1,78 @@
-[gd_scene load_steps=4 format=3 uid="uid://bus_scene_thikana"]
+[gd_scene load_steps=21 format=3 uid="uid://bus_scene_thikana"]
 
 [ext_resource type="Script" path="res://scripts/bus_controller.gd" id="1_bus_ctrl"]
 [ext_resource type="PackedScene" path="res://assets/models/Thikana_Express_bus.glb" id="2_bus_glb"]
+[ext_resource type="AudioStream" path="res://assets/audio/horn.wav" id="3_horn"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_start.wav" id="4_start"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_off.wav" id="5_off"]
+[ext_resource type="AudioStream" path="res://assets/audio/engine_loop.wav" id="6_loop"]
+[ext_resource type="AudioStream" path="res://assets/audio/gear_shift.wav" id="7_gear"]
+[ext_resource type="AudioStream" path="res://assets/audio/air_brake.wav" id="8_brake"]
+[ext_resource type="AudioStream" path="res://assets/audio/door.wav" id="9_door"]
+[ext_resource type="AudioStream" path="res://assets/audio/crash.wav" id="10_crash"]
+[ext_resource type="AudioStream" path="res://assets/audio/indicator_tick.wav" id="11_tick"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bus_body"]
 size = Vector3(3.05, 3.05, 9.2)
 
+[sub_resource type="StandardMaterial3D" id="Mat_tire"]
+albedo_color = Color(0.09, 0.09, 0.1, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="Mesh_tire"]
+material = SubResource("Mat_tire")
+top_radius = 0.52
+bottom_radius = 0.52
+height = 0.36
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="Mat_rim"]
+albedo_color = Color(0.76, 0.79, 0.84, 1)
+metallic = 0.75
+roughness = 0.25
+
+[sub_resource type="CylinderMesh" id="Mesh_rim"]
+material = SubResource("Mat_rim")
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.38
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="Mat_door"]
+albedo_color = Color(0.14, 0.44, 0.38, 0.88)
+transparency = 1
+roughness = 0.25
+metallic = 0.35
+
+[sub_resource type="BoxMesh" id="Mesh_door"]
+material = SubResource("Mat_door")
+size = Vector3(0.08, 2.05, 0.95)
+
+[sub_resource type="BoxMesh" id="Mesh_brake_bulb"]
+size = Vector3(0.38, 0.18, 0.08)
+
+[sub_resource type="SphereMesh" id="Mesh_smoke"]
+radius = 0.28
+height = 0.56
+radial_segments = 6
+rings = 4
+
 [node name="ThikanaBus" type="VehicleBody3D"]
 mass = 4500.0
+contact_monitor = true
+max_contacts_reported = 4
 script = ExtResource("1_bus_ctrl")
-max_engine_force = 3200.0
-max_reverse_force = 1600.0
-max_brake_force = 140.0
-handbrake_force = 300.0
-max_speed_kmh = 110.0
+base_engine_force = 3800.0
+max_brake_force = 210.0
+handbrake_force = 340.0
+visual_yaw_offset_deg = 180.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 shape = SubResource("BoxShape3D_bus_body")
 
 [node name="BusVisual" type="Node3D" parent="."]
-transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0.52)
+transform = Transform3D(-0.085, 0, 0, 0, 0.085, 0, 0, 0, -0.085, 0, 0, -0.52)
 
 [node name="Model" parent="BusVisual" instance=ExtResource("2_bus_glb")]
 
@@ -37,6 +89,14 @@ suspension_max_force = 22000.0
 damping_compression = 3.5
 damping_relaxation = 4.2
 
+[node name="Tire" type="MeshInstance3D" parent="WheelFL"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_tire")
+
+[node name="Rim" type="MeshInstance3D" parent="WheelFL"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_rim")
+
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, -2.75)
 use_as_traction = false
@@ -49,6 +109,14 @@ suspension_stiffness = 48.0
 suspension_max_force = 22000.0
 damping_compression = 3.5
 damping_relaxation = 4.2
+
+[node name="Tire" type="MeshInstance3D" parent="WheelFR"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_tire")
+
+[node name="Rim" type="MeshInstance3D" parent="WheelFR"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_rim")
 
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, 2.75)
@@ -63,6 +131,14 @@ suspension_max_force = 24000.0
 damping_compression = 3.8
 damping_relaxation = 4.5
 
+[node name="Tire" type="MeshInstance3D" parent="WheelRL"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_tire")
+
+[node name="Rim" type="MeshInstance3D" parent="WheelRL"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_rim")
+
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, 2.75)
 use_as_traction = true
@@ -76,16 +152,112 @@ suspension_max_force = 24000.0
 damping_compression = 3.8
 damping_relaxation = 4.5
 
+[node name="Tire" type="MeshInstance3D" parent="WheelRR"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_tire")
+
+[node name="Rim" type="MeshInstance3D" parent="WheelRR"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Mesh_rim")
+
+[node name="DoorPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 1.55, -2.05)
+
+[node name="DoorPanel" type="MeshInstance3D" parent="DoorPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.47)
+mesh = SubResource("Mesh_door")
+
 [node name="HeadlightLeft" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -1.05, 1.15, -4.65)
-light_color = Color(1, 0.95, 0.82, 1)
-light_energy = 3.5
+light_color = Color(1, 0.96, 0.85, 1)
+light_energy = 0.0
 spot_range = 38.0
-spot_angle = 32.0
+spot_angle = 30.0
 
 [node name="HeadlightRight" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 1.05, 1.15, -4.65)
-light_color = Color(1, 0.95, 0.82, 1)
-light_energy = 3.5
+light_color = Color(1, 0.96, 0.85, 1)
+light_energy = 0.0
 spot_range = 38.0
-spot_angle = 32.0
+spot_angle = 30.0
+
+[node name="BrakeLightL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.15, 4.62)
+mesh = SubResource("Mesh_brake_bulb")
+
+[node name="BrakeLightR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.15, 4.62)
+mesh = SubResource("Mesh_brake_bulb")
+
+[node name="IndicatorFL" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, -4.55)
+visible = false
+light_color = Color(1, 0.68, 0.08, 1)
+light_energy = 3.2
+omni_range = 6.0
+
+[node name="IndicatorFR" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, -4.55)
+visible = false
+light_color = Color(1, 0.68, 0.08, 1)
+light_energy = 3.2
+omni_range = 6.0
+
+[node name="IndicatorRL" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, 4.55)
+visible = false
+light_color = Color(1, 0.68, 0.08, 1)
+light_energy = 3.2
+omni_range = 6.0
+
+[node name="IndicatorRR" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 4.55)
+visible = false
+light_color = Color(1, 0.68, 0.08, 1)
+light_energy = 3.2
+omni_range = 6.0
+
+[node name="DamageSmoke" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -3.9)
+emitting = false
+amount = 14
+lifetime = 1.6
+mesh = SubResource("Mesh_smoke")
+direction = Vector3(0, 1, 0.3)
+spread = 22.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, 1.2, 0)
+scale_amount_min = 0.6
+scale_amount_max = 1.6
+color = Color(0.22, 0.22, 0.24, 0.55)
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="HornPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("3_horn")
+
+[node name="StartPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("4_start")
+
+[node name="OffPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_off")
+
+[node name="LoopPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_loop")
+volume_db = -15.0
+
+[node name="GearPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7_gear")
+
+[node name="BrakePlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_brake")
+
+[node name="DoorPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("9_door")
+
+[node name="CrashPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("10_crash")
+
+[node name="TickPlayer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("11_tick")
