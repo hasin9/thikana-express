@@ -58,13 +58,13 @@ radial_segments = 6
 rings = 4
 
 [node name="ThikanaBus" type="VehicleBody3D"]
-mass = 4500.0
+mass = 3200.0
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_bus_ctrl")
-base_engine_force = 3800.0
-max_brake_force = 210.0
-handbrake_force = 340.0
+base_engine_force = 18500.0
+max_brake_force = 280.0
+handbrake_force = 420.0
 visual_yaw_offset_deg = 180.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -78,16 +78,16 @@ transform = Transform3D(-0.085, 0, 0, 0, 0.085, 0, 0, 0, -0.085, 0, 0, -0.52)
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, -2.75)
-use_as_traction = false
+use_as_traction = true
 use_as_steering = true
 wheel_radius = 0.52
-wheel_rest_length = 0.22
-wheel_friction_slip = 3.2
-suspension_travel = 0.35
-suspension_stiffness = 48.0
-suspension_max_force = 22000.0
-damping_compression = 3.5
-damping_relaxation = 4.2
+wheel_rest_length = 0.20
+wheel_friction_slip = 3.0
+suspension_travel = 0.30
+suspension_stiffness = 44.0
+suspension_max_force = 45000.0
+damping_compression = 3.0
+damping_relaxation = 3.8
 
 [node name="Tire" type="MeshInstance3D" parent="WheelFL"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
@@ -99,16 +99,16 @@ mesh = SubResource("Mesh_rim")
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, -2.75)
-use_as_traction = false
+use_as_traction = true
 use_as_steering = true
 wheel_radius = 0.52
-wheel_rest_length = 0.22
-wheel_friction_slip = 3.2
-suspension_travel = 0.35
-suspension_stiffness = 48.0
-suspension_max_force = 22000.0
-damping_compression = 3.5
-damping_relaxation = 4.2
+wheel_rest_length = 0.20
+wheel_friction_slip = 3.0
+suspension_travel = 0.30
+suspension_stiffness = 44.0
+suspension_max_force = 45000.0
+damping_compression = 3.0
+damping_relaxation = 3.8
 
 [node name="Tire" type="MeshInstance3D" parent="WheelFR"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
@@ -123,13 +123,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, 2.75)
 use_as_traction = true
 use_as_steering = false
 wheel_radius = 0.52
-wheel_rest_length = 0.22
-wheel_friction_slip = 3.6
-suspension_travel = 0.35
-suspension_stiffness = 52.0
-suspension_max_force = 24000.0
-damping_compression = 3.8
-damping_relaxation = 4.5
+wheel_rest_length = 0.20
+wheel_friction_slip = 3.4
+suspension_travel = 0.30
+suspension_stiffness = 48.0
+suspension_max_force = 45000.0
+damping_compression = 3.4
+damping_relaxation = 4.2
 
 [node name="Tire" type="MeshInstance3D" parent="WheelRL"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
@@ -144,13 +144,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, 2.75)
 use_as_traction = true
 use_as_steering = false
 wheel_radius = 0.52
-wheel_rest_length = 0.22
-wheel_friction_slip = 3.6
-suspension_travel = 0.35
-suspension_stiffness = 52.0
-suspension_max_force = 24000.0
-damping_compression = 3.8
-damping_relaxation = 4.5
+wheel_rest_length = 0.20
+wheel_friction_slip = 3.4
+suspension_travel = 0.30
+suspension_stiffness = 48.0
+suspension_max_force = 45000.0
+damping_compression = 3.4
+damping_relaxation = 4.2
 
 [node name="Tire" type="MeshInstance3D" parent="WheelRR"]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)

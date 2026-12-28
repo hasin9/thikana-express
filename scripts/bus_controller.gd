@@ -31,11 +31,11 @@ const GEAR_TORQUE_MULT := {
 }
 
 @export_group("Engine & Physics")
-@export var base_engine_force: float = 3600.0
-@export var max_brake_force: float = 190.0
-@export var handbrake_force: float = 320.0
-@export var max_steer_angle_deg: float = 32.0
-@export var steer_response: float = 6.0
+@export var base_engine_force: float = 18500.0
+@export var max_brake_force: float = 280.0
+@export var handbrake_force: float = 420.0
+@export var max_steer_angle_deg: float = 34.0
+@export var steer_response: float = 6.5
 
 @export_group("Model Alignment")
 ## 180 fixes GLB exported facing +Z instead of Godot's -Z forward.
@@ -70,7 +70,7 @@ var _orig_roughness: Array[float] = []
 
 # State
 var engine_on: bool = true
-var gear_index: int = 1 # Start in Neutral ("N"), user can shift to 1..5 or R
+var gear_index: int = 2 # Start in Gear "1" so GAS drives forward immediately!
 var headlight_mode: int = 0 # 0=OFF, 1=LOW, 2=HIGH
 var dipper_active: bool = false
 var indicator_mode: int = 0 # 0=OFF, 1=LEFT, 2=RIGHT, 3=HAZARD
@@ -85,7 +85,7 @@ var touch_steer: float = 0.0
 
 var _current_steer: float = 0.0
 var _speed_kmh: float = 0.0
-var _rpm_ratio: float = 0.12
+var _rpm_ratio: float = 0.14
 var _blink_timer: float = 0.0
 var _blink_on: bool = false
 var _door_anim: float = 0.0
@@ -98,7 +98,7 @@ var _brake_mat_off: StandardMaterial3D
 func _ready() -> void:
 	_spawn_transform = global_transform
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-	center_of_mass = Vector3(0.0, 0.45, 0.0)
+	center_of_mass = Vector3(0.0, 0.55, 0.0)
 	contact_monitor = true
 	max_contacts_reported = 4
 	body_entered.connect(_on_body_entered)
@@ -163,7 +163,7 @@ func _physics_process(delta: float) -> void:
 	_last_speed_ms = linear_velocity.length()
 
 	# Steering (speed sensitive)
-	var speed_factor: float = clampf(1.0 - (_speed_kmh / 160.0), 0.35, 1.0)
+	var speed_factor: float = clampf(1.0 - (_speed_kmh / 160.0), 0.38, 1.0)
 	var target_steer: float = deg_to_rad(max_steer_angle_deg) * steer_in * speed_factor
 	_current_steer = move_toward(_current_steer, target_steer, steer_response * delta)
 	steering = _current_steer
@@ -181,29 +181,25 @@ func _physics_process(delta: float) -> void:
 	if is_hb:
 		brake = handbrake_force
 	elif brake_in > 0.01:
-		# Pure braking only! Holds bus still, never goes backwards.
+		# Pure braking only! Stops bus cleanly, never goes backwards.
 		brake = max_brake_force * brake_in
-		if not _was_braking and _speed_kmh > 8.0 and sfx_brake:
+		if not _was_braking and _speed_kmh > 6.0 and sfx_brake:
 			sfx_brake.play()
 	elif engine_on and throttle > 0.01:
 		if gear == "R":
-			# Reverse only when in R gear
+			# Reverse only when in R gear (+Z)
 			if _speed_kmh < max_gear_spd or forward_speed_ms > 0.2:
 				engine_force = base_engine_force * torque_mult * throttle
 		elif gear == "N":
 			# Neutral: just revs engine sound
 			engine_force = 0.0
 		else:
-			# Forward gears 1..5
+			# Forward gears 1..5 (-Z)
 			if _speed_kmh < max_gear_spd or forward_speed_ms < -0.2:
 				engine_force = -base_engine_force * torque_mult * throttle
 	else:
-		# Gentle coast drag
-		brake = 6.0 if not door_open else 40.0
-
-	# Keep bus safely slowed if door is left open
-	if door_open and _speed_kmh > 15.0:
-		brake = maxf(brake, 85.0)
+		# Very gentle coast drag so bus rolls smoothly
+		brake = 1.8
 
 	_was_braking = brake_in > 0.05
 
