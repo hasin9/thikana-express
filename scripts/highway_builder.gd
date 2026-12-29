@@ -14,6 +14,32 @@ func _ready() -> void:
 	_build_ground_and_road()
 	_build_road_markings()
 	_build_roadside_props()
+	_flush_batches()
+
+## Static props are grouped into MultiMeshes (per 150 m chunk, so far chunks get culled).
+var _batches: Dictionary = {}
+
+func _queue(mesh: Mesh, mat: Material, pos: Vector3) -> void:
+	var key := [mesh, mat, floori(pos.z / 150.0)]
+	if not _batches.has(key):
+		_batches[key] = []
+	_batches[key].append(pos)
+
+func _flush_batches() -> void:
+	for key in _batches:
+		var points: Array = _batches[key]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = key[0]
+		mm.instance_count = points.size()
+		for i in points.size():
+			mm.set_instance_transform(i, Transform3D(Basis(), points[i]))
+		var node := MultiMeshInstance3D.new()
+		node.multimesh = mm
+		node.material_override = key[1]
+		node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(node)
+	_batches.clear()
 
 func _make_mat(color: Color, roughness: float = 0.9) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -84,11 +110,7 @@ func _build_road_markings() -> void:
 	dash_box.size = Vector3(0.18, 0.02, 4.0)
 	var z: float = z_start
 	while z > z_end:
-		var dash := MeshInstance3D.new()
-		dash.mesh = dash_box
-		dash.material_override = yellow_mat
-		dash.position = Vector3(0.0, 0.052, z)
-		add_child(dash)
+		_queue(dash_box, yellow_mat, Vector3(0.0, 0.052, z))
 		z -= 10.0
 
 func _build_roadside_props() -> void:
@@ -137,17 +159,9 @@ func _build_roadside_props() -> void:
 		# Trees on both sides
 		for side in [-1.0, 1.0]:
 			var offset_x: float = side * (road_width * 0.5 + 6.5 + (idx % 3) * 2.2)
-			var trunk := MeshInstance3D.new()
-			trunk.mesh = trunk_mesh
-			trunk.material_override = trunk_mat
-			trunk.position = Vector3(offset_x, 1.6, z)
-			add_child(trunk)
+			_queue(trunk_mesh, trunk_mat, Vector3(offset_x, 1.6, z))
 
-			var crown := MeshInstance3D.new()
-			crown.mesh = crown_mesh
-			crown.material_override = leaf_mat
-			crown.position = Vector3(offset_x, 4.1, z)
-			add_child(crown)
+			_queue(crown_mesh, leaf_mat, Vector3(offset_x, 4.1, z))
 		idx += 1
 		z -= tree_spacing
 
@@ -157,23 +171,11 @@ func _build_roadside_props() -> void:
 	while z > z_end:
 		var side: float = -1.0 if p_idx % 2 == 0 else 1.0
 		var px: float = side * (road_width * 0.5 + 2.6)
-		var pole := MeshInstance3D.new()
-		pole.mesh = pole_mesh
-		pole.material_override = pole_mat
-		pole.position = Vector3(px, 3.25, z)
-		add_child(pole)
+		_queue(pole_mesh, pole_mat, Vector3(px, 3.25, z))
 
-		var arm := MeshInstance3D.new()
-		arm.mesh = arm_mesh
-		arm.material_override = pole_mat
-		arm.position = Vector3(px - side * 0.85, 6.45, z)
-		add_child(arm)
+		_queue(arm_mesh, pole_mat, Vector3(px - side * 0.85, 6.45, z))
 
-		var lamp := MeshInstance3D.new()
-		lamp.mesh = lamp_mesh
-		lamp.material_override = lamp_mat
-		lamp.position = Vector3(px - side * 1.55, 6.38, z)
-		add_child(lamp)
+		_queue(lamp_mesh, lamp_mat, Vector3(px - side * 1.55, 6.38, z))
 
 		p_idx += 1
 		z -= pole_spacing
@@ -224,18 +226,9 @@ func _build_roadside_props() -> void:
 			var rail_body := StaticBody3D.new()
 			rail_body.position = Vector3(rx, 0.5, rz)
 
-			var rm := MeshInstance3D.new()
-			rm.mesh = rail_box
-			rm.material_override = rail_mat
-			rm.position = Vector3(0.0, 0.2, 0.0)
-			rail_body.add_child(rm)
-
+			_queue(rail_box, rail_mat, Vector3(rx, 0.7, rz))
 			for pz in [-7.5, 0.0, 7.5]:
-				var pm := MeshInstance3D.new()
-				pm.mesh = post_box
-				pm.material_override = post_mat
-				pm.position = Vector3(0.0, -0.05, pz)
-				rail_body.add_child(pm)
+				_queue(post_box, post_mat, Vector3(rx, 0.45, rz + pz))
 
 			var col := CollisionShape3D.new()
 			col.shape = rail_col_shape

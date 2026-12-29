@@ -318,6 +318,7 @@ func _update_lights() -> void:
 	for hl in [hl_left, hl_right]:
 		if hl:
 			hl.light_energy = beam_energy
+			hl.visible = beam_energy > 0.0
 			hl.spot_range = beam_range
 			hl.spot_angle = beam_angle
 

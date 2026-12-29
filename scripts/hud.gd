@@ -40,6 +40,7 @@ var _brake_touch_id: int = -1
 var _gas_mouse: bool = false
 var _brake_mouse: bool = false
 var _wheel_steer: float = 0.0
+var _gauge_tick: int = 0
 
 var _style_active_green: StyleBoxFlat
 var _style_active_amber: StyleBoxFlat
@@ -132,6 +133,10 @@ func _make_style(bg: Color, border: Color, radius: int = 10) -> StyleBoxFlat:
 	return sb
 
 func _apply_all_states(btn: Button, sb: StyleBoxFlat) -> void:
+	# Re-applying a theme override every tick is costly, so only apply changes.
+	if btn.has_meta("sb") and btn.get_meta("sb") == sb:
+		return
+	btn.set_meta("sb", sb)
 	btn.add_theme_stylebox_override("normal", sb)
 	btn.add_theme_stylebox_override("hover", sb)
 	btn.add_theme_stylebox_override("pressed", sb)
@@ -259,9 +264,10 @@ func _on_brake_gui_input(ev: InputEvent) -> void:
 		brake_btn.modulate = Color(1.28, 0.94, 0.94, 1.0) if ev.pressed else Color.WHITE
 
 func _on_bus_state_updated(d: Dictionary) -> void:
-	if speedo:
+	_gauge_tick = (_gauge_tick + 1) % 3 # redraw gauges at 20 Hz
+	if speedo and _gauge_tick == 0:
 		speedo.update_values(d["speed_kmh"], d["rpm"], d["gear"], d["damage"], d["engine_on"])
-	if minimap:
+	if minimap and _gauge_tick == 1:
 		minimap.update_bus(d["pos"], d["yaw"])
 
 	if engine_btn:
