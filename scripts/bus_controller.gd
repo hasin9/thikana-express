@@ -12,13 +12,13 @@ signal impact_occurred(intensity: float)
 
 const GEARS: Array[String] = ["R", "N", "1", "2", "3", "4", "5"]
 const GEAR_MAX_SPEED := {
-	"R": 22.0,
+	"R": 15.0,
 	"N": 0.0,
-	"1": 24.0,
-	"2": 45.0,
-	"3": 68.0,
-	"4": 90.0,
-	"5": 115.0,
+	"1": 18.0,
+	"2": 32.0,
+	"3": 50.0,
+	"4": 70.0,
+	"5": 90.0,
 }
 const GEAR_TORQUE_MULT := {
 	"R": 0.65,
@@ -32,10 +32,10 @@ const GEAR_TORQUE_MULT := {
 
 @export_group("Engine & Physics")
 @export var base_engine_force: float = 18500.0
-@export var max_brake_force: float = 280.0
+@export var max_brake_force: float = 165.0
 @export var handbrake_force: float = 420.0
 @export var max_steer_angle_deg: float = 34.0
-@export var steer_response: float = 6.5
+@export var steer_response: float = 0.9
 
 @export_group("Model Alignment")
 ## 180 fixes GLB exported facing +Z instead of Godot's -Z forward.
@@ -92,6 +92,16 @@ var touch_brake: float = 0.0
 var touch_steer: float = 0.0
 
 var _current_steer: float = 0.0
+var _pedal: float = 0.0
+var _shift_timer: float = 0.0
+var _shift_anim: float = 0.0
+
+# Drivetrain of a loaded city bus (index 0 = 1st gear)
+const DRIVE_FORCE: Array[float] = [20000.0, 13500.0, 9200.0, 7000.0, 5600.0]
+const GEAR_MIN_KMH: Array[float] = [0.0, 7.0, 18.0, 32.0, 48.0]
+const UPSHIFT_KMH: Array[float] = [15.0, 28.0, 44.0, 62.0]
+const DOWNSHIFT_KMH: Array[float] = [10.0, 22.0, 36.0, 52.0]
+const ENGINE_POWER_W := 120000.0
 var _speed_kmh: float = 0.0
 var _rpm_ratio: float = 0.14
 var _blink_timer: float = 0.0
@@ -176,6 +186,7 @@ func _setup_model_parts() -> void:
 
 ## Hands turn with the wheel; past 70 degrees one hand lifts and takes a new grip.
 func _update_hands(delta: float) -> void:
+	_shift_anim = maxf(0.0, _shift_anim - delta / 0.9)
 	if _hands.size() < 2:
 		return
 	var angle := _current_steer * 6.0
@@ -198,6 +209,10 @@ func _update_hands(delta: float) -> void:
 		var hand := _hands[i]
 		hand.position = Vector3(cos(a) * 0.25, lift, -sin(a) * 0.25)
 		hand.rotation = Vector3(0.0, a, 0.0)
+		if i == 1 and _shift_anim > 0.0:
+			var w := smoothstep(0.0, 1.0, minf(1.0, sin(_shift_anim * PI) * 1.8))
+			var knob := to_global(Vector3(0.33, 1.72, -3.5))
+			hand.global_position = hand.global_position.lerp(knob, w)
 		# Arm from shoulder to wrist
 		var wrist_local := Vector3(0.098, 0.071, 0.098 if i == 0 else -0.098)
 		var wrist := to_local(hand.to_global(wrist_local))
@@ -258,9 +273,15 @@ func _physics_process(delta: float) -> void:
 
 	# Current gear & damage speed cap
 	var gear: String = GEARS[gear_index]
-	var health_ratio: float = clampf(1.0 - (damage / 100.0) * 0.65, 0.35, 1.0)
+	var health_ratio: float = clampf(1.0 - (damage / 100.0) * 0.7, 0.3, 1.0)
+	_auto_shift(delta, throttle)
+	gear = GEARS[gear_index]
 	var max_gear_spd: float = GEAR_MAX_SPEED[gear] * health_ratio
-	var torque_mult: float = GEAR_TORQUE_MULT[gear] * health_ratio
+	# The accelerator takes time to build up and releases quickly
+	_pedal = move_toward(_pedal, throttle, delta * (0.8 if throttle > _pedal else 3.0))
+	# Rolling resistance and air drag
+	if linear_velocity.length() > 0.3:
+		apply_central_force(-linear_velocity.normalized() * (1100.0 + 2.9 * linear_velocity.length_squared()))
 
 	# Engine & braking (BRAKE NEVER REVERSES!)
 	engine_force = 0.0
@@ -273,21 +294,16 @@ func _physics_process(delta: float) -> void:
 		brake = max_brake_force * brake_in
 		if not _was_braking and _speed_kmh > 6.0 and sfx_brake:
 			sfx_brake.play()
-	elif engine_on and throttle > 0.01:
-		if gear == "R":
-			# Reverse only when in R gear (+Z)
-			if _speed_kmh < max_gear_spd or forward_speed_ms > 0.2:
-				engine_force = base_engine_force * torque_mult * throttle
-		elif gear == "N":
-			# Neutral: just revs engine sound
-			engine_force = 0.0
-		else:
-			# Forward gears 1..5 (-Z)
-			if _speed_kmh < max_gear_spd or forward_speed_ms < -0.2:
-				engine_force = -base_engine_force * torque_mult * throttle
-	else:
-		# Very gentle coast drag so bus rolls smoothly
-		brake = 1.8
+	elif engine_on and _pedal > 0.01 and gear != "N" and _shift_timer <= 0.0:
+		var g: int = maxi(gear_index - 2, 0)
+		var v: float = maxf(absf(forward_speed_ms), 1.0)
+		var force: float = minf(DRIVE_FORCE[g], ENGINE_POWER_W / v)
+		# A high gear at low speed has almost no pull
+		if GEAR_MIN_KMH[g] > 0.0:
+			force *= clampf(_speed_kmh / GEAR_MIN_KMH[g], 0.12, 1.0)
+		force *= _pedal * health_ratio * clampf((max_gear_spd - _speed_kmh) / 4.0, 0.0, 1.0)
+		# engine_force is applied by each of the two driven wheels
+		engine_force = force * 0.5 * (1.0 if gear == "R" else -1.0)
 
 	_was_braking = brake_in > 0.05
 
@@ -429,11 +445,24 @@ func toggle_engine() -> void:
 		if sfx_start: sfx_start.stop()
 		if sfx_off: sfx_off.play()
 
+## Moves through 1-5 by itself; R and N stay manual.
+func _auto_shift(delta: float, throttle: float) -> void:
+	_shift_timer = maxf(0.0, _shift_timer - delta)
+	if gear_index < 2 or not engine_on or _shift_timer > 0.0 or _shift_anim > 0.0:
+		return
+	var g: int = gear_index - 2
+	if g < 4 and throttle > 0.05 and _speed_kmh > UPSHIFT_KMH[g] * clampf(1.0 - damage / 160.0, 0.4, 1.0):
+		shift_gear_to(gear_index + 1)
+	elif g > 0 and _speed_kmh < DOWNSHIFT_KMH[g - 1] * clampf(1.0 - damage / 160.0, 0.4, 1.0):
+		shift_gear_to(gear_index - 1)
+
 func shift_gear_to(idx: int) -> void:
 	var clamped: int = clampi(idx, 0, GEARS.size() - 1)
 	if clamped == gear_index:
 		return
 	gear_index = clamped
+	_shift_timer = 0.7
+	_shift_anim = 1.0
 	if sfx_gear:
 		sfx_gear.play()
 

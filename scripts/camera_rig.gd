@@ -31,6 +31,12 @@ var _orbit_yaw: float = 0.45
 var _orbit_pitch: float = 0.24
 var _orbit_dist: float = 11.5
 var _dragging: bool = false
+var _head_yaw: float = 0.0
+var _head_pitch: float = 0.0
+var _looking: bool = false
+var _mirrors: Array[SubViewport] = []
+var _mirror_cams: Array[Camera3D] = []
+var _mirror_tick: int = 0
 
 func _ready() -> void:
 	_rng.randomize()
@@ -45,6 +51,19 @@ func _ready() -> void:
 		look_at(_current_look_at, Vector3.UP)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _mode == Mode.DRIVER:
+		var rel := Vector2.ZERO
+		if event is InputEventScreenTouch:
+			_looking = event.pressed
+		elif event is InputEventScreenDrag:
+			rel = event.relative
+		elif event is InputEventMouseButton and not DisplayServer.is_touchscreen_available():
+			_looking = event.pressed
+		elif event is InputEventMouseMotion and _looking and not DisplayServer.is_touchscreen_available():
+			rel = event.relative
+		_head_yaw = clampf(_head_yaw - rel.x * 0.005, -1.9, 1.9)
+		_head_pitch = clampf(_head_pitch - rel.y * 0.003, -0.5, 0.3)
+		return
 	if _mode != Mode.ORBIT:
 		return
 	if event is InputEventScreenTouch:
@@ -77,8 +96,14 @@ func _physics_process(delta: float) -> void:
 		Mode.DRIVER:
 			desired_pos = _target.to_global(Vector3(0.62, 2.55, -2.95))
 			desired_look = _target.to_global(Vector3(0.38, 1.35, -6.0))
+			if not _looking:
+				_head_yaw = lerpf(_head_yaw, 0.0, clampf(3.0 * delta, 0.0, 1.0))
+				_head_pitch = lerpf(_head_pitch, 0.0, clampf(3.0 * delta, 0.0, 1.0))
+			var pitch := -0.17 + _head_pitch
+			var dir := Vector3(-sin(_head_yaw) * cos(pitch), sin(pitch), -cos(_head_yaw) * cos(pitch))
+			desired_pos = _target.to_global(Vector3(0.65, 2.5, -3.15))
 			global_position = desired_pos
-			_current_look_at = desired_look
+			_current_look_at = desired_pos + _target.global_transform.basis * dir * 5.0
 		Mode.ORBIT:
 			var center: Vector3 = _target.to_global(Vector3(0.0, 2.0, 0.0))
 			var offset := Vector3(
@@ -89,6 +114,8 @@ func _physics_process(delta: float) -> void:
 			desired_pos = center + offset
 			global_position = global_position.lerp(desired_pos, clampf(10.0 * delta, 0.0, 1.0))
 			_current_look_at = center
+
+	_update_mirrors()
 
 	if global_position.distance_squared_to(_current_look_at) > 0.001:
 		look_at(_current_look_at, Vector3.UP)
@@ -105,10 +132,49 @@ func _physics_process(delta: float) -> void:
 func _on_impact(intensity: float) -> void:
 	_shake = maxf(_shake, intensity)
 
+## Two small cameras drawn onto the side mirrors, only in driver view.
+func _build_mirrors() -> void:
+	for side in [-1.0, 1.0]:
+		var vp := SubViewport.new()
+		vp.size = Vector2i(128, 288)
+		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(vp)
+		var cam := Camera3D.new()
+		cam.fov = 48.0
+		cam.far = 150.0
+		vp.add_child(cam)
+		_mirrors.append(vp)
+		_mirror_cams.append(cam)
+		var quad := MeshInstance3D.new()
+		var mesh := QuadMesh.new()
+		mesh.size = Vector2(0.2, 0.5)
+		quad.mesh = mesh
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_texture = vp.get_texture()
+		mat.uv1_scale = Vector3(-1.0, 1.0, 1.0) # mirror image
+		mat.uv1_offset = Vector3(1.0, 0.0, 0.0)
+		quad.material_override = mat
+		quad.position = Vector3(side * 1.41, 2.19, -4.25)
+		_target.add_child(quad)
+		quad.look_at(_target.to_global(Vector3(0.65, 2.5, -3.15)), Vector3.UP, true)
+
+func _update_mirrors() -> void:
+	if _mirrors.is_empty():
+		_build_mirrors()
+	_mirror_tick = (_mirror_tick + 1) % 4
+	for i in 2:
+		var side := -1.0 if i == 0 else 1.0
+		_mirror_cams[i].global_transform = Transform3D(_target.global_transform.basis * Basis(Vector3.UP, PI + side * 0.2), _target.to_global(Vector3(side * 1.55, 2.2, -4.2)))
+		# Each mirror redraws at 15 Hz, on different frames
+		if _mode == Mode.DRIVER and _mirror_tick == i * 2:
+			_mirrors[i].render_target_update_mode = SubViewport.UPDATE_ONCE
+
 func cycle_camera() -> String:
 	_mode = ((_mode + 1) % 3) as Mode
 	if camera:
-		camera.fov = 76.0 if _mode == Mode.DRIVER else 62.0
+		camera.near = 0.05
+		camera.fov = 72.0 if _mode == Mode.DRIVER else 62.0
 	return MODE_NAMES[_mode]
 
 func get_mode_name() -> String:
