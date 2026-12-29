@@ -75,8 +75,8 @@ func _physics_process(delta: float) -> void:
 			global_position = global_position.lerp(desired_pos, clampf(follow_speed * delta, 0.0, 1.0))
 			_current_look_at = _current_look_at.lerp(desired_look, clampf(look_speed * delta, 0.0, 1.0))
 		Mode.DRIVER:
-			desired_pos = _target.to_global(Vector3(0.65, 2.52, -3.15))
-			desired_look = _target.to_global(Vector3(0.45, 1.75, -18.0))
+			desired_pos = _target.to_global(Vector3(0.62, 2.55, -2.95))
+			desired_look = _target.to_global(Vector3(0.38, 1.35, -6.0))
 			global_position = desired_pos
 			_current_look_at = desired_look
 		Mode.ORBIT:
@@ -108,7 +108,7 @@ func _on_impact(intensity: float) -> void:
 func cycle_camera() -> String:
 	_mode = ((_mode + 1) % 3) as Mode
 	if camera:
-		camera.fov = 72.0 if _mode == Mode.DRIVER else 62.0
+		camera.fov = 76.0 if _mode == Mode.DRIVER else 62.0
 	return MODE_NAMES[_mode]
 
 func get_mode_name() -> String:

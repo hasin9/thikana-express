@@ -44,6 +44,13 @@ const GEAR_TORQUE_MULT := {
 @onready var bus_visual: Node3D = $BusVisual
 var door_pivot: Node3D
 var steering_wheel: Node3D
+var _hands: Array[Node3D] = []
+var _hand_home: Array[float] = [deg_to_rad(20.0), deg_to_rad(160.0)]
+var _hand_offset: Array[float] = [0.0, 0.0]
+var _regrip: Array[float] = [0.0, 0.0]
+var _regrip_from: Array[float] = [0.0, 0.0]
+var _wheel_angle: float = 0.0
+var _arms: Array[MeshInstance3D] = []
 @onready var hl_left: SpotLight3D = $HeadlightLeft
 @onready var hl_right: SpotLight3D = $HeadlightRight
 @onready var brake_light_l: MeshInstance3D = $BrakeLightL
@@ -133,6 +140,32 @@ func _ready() -> void:
 func _setup_model_parts() -> void:
 	door_pivot = bus_visual.find_child("Door", true, false) as Node3D
 	steering_wheel = bus_visual.find_child("SteeringWheel", true, false) as Node3D
+	for n in ["Hand_R", "Hand_L"]:
+		var h := bus_visual.find_child(n, true, false) as Node3D
+		if h:
+			_hands.append(h)
+	var skin := StandardMaterial3D.new()
+	skin.albedo_color = Color(0.63, 0.45, 0.33)
+	var shirt := StandardMaterial3D.new()
+	shirt.albedo_color = Color(0.55, 0.62, 0.68)
+	for i in 4: # forearm + upper arm per side
+		var arm := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.height = 1.0
+		cyl.radial_segments = 10
+		cyl.bottom_radius = 0.047 if i % 2 == 0 else 0.062
+		cyl.top_radius = 0.028 if i % 2 == 0 else 0.047
+		arm.mesh = cyl
+		arm.material_override = skin if i % 2 == 0 else shirt
+		add_child(arm)
+		_arms.append(arm)
+	# Warm cabin fill so the interior is not tinted by the sky.
+	var cabin := OmniLight3D.new()
+	cabin.light_color = Color(1.0, 0.76, 0.52)
+	cabin.light_energy = 0.9
+	cabin.omni_range = 2.4
+	cabin.position = Vector3(0.35, 2.7, -3.0)
+	add_child(cabin)
 	# Wheel meshes follow the physics wheels, so they spin, steer and ride the suspension.
 	for id in ["FL", "FR", "RL", "RR"]:
 		var mesh_root := bus_visual.find_child("Wheel_" + id, true, false) as Node3D
@@ -140,6 +173,44 @@ func _setup_model_parts() -> void:
 		if mesh_root and wheel:
 			mesh_root.reparent(wheel, false)
 			mesh_root.transform = Transform3D.IDENTITY
+
+## Hands turn with the wheel; past 70 degrees one hand lifts and takes a new grip.
+func _update_hands(delta: float) -> void:
+	if _hands.size() < 2:
+		return
+	var angle := _current_steer * 6.0
+	var turned := angle - _wheel_angle
+	_wheel_angle = angle
+	for i in 2:
+		var lift := 0.0
+		if _regrip[i] > 0.0:
+			_regrip[i] = maxf(0.0, _regrip[i] - delta / 0.22)
+			_hand_offset[i] = _regrip_from[i] * _regrip[i]
+			lift = sin(_regrip[i] * PI) * 0.06
+		else:
+			_hand_offset[i] += turned
+			if absf(_hand_offset[i]) > deg_to_rad(70.0):
+				_hand_offset[i] = clampf(_hand_offset[i], -deg_to_rad(70.0), deg_to_rad(70.0))
+				if _regrip[1 - i] <= 0.0:
+					_regrip[i] = 1.0
+					_regrip_from[i] = _hand_offset[i]
+		var a := _hand_home[i] + _hand_offset[i]
+		var hand := _hands[i]
+		hand.position = Vector3(cos(a) * 0.25, lift, -sin(a) * 0.25)
+		hand.rotation = Vector3(0.0, a, 0.0)
+		# Arm from shoulder to wrist
+		var wrist_local := Vector3(0.098, 0.071, 0.098 if i == 0 else -0.098)
+		var wrist := to_local(hand.to_global(wrist_local))
+		var shoulder := Vector3(0.93 if i == 0 else 0.37, 2.02, -3.22)
+		var elbow := shoulder.lerp(wrist, 0.5) + Vector3(0.1 if i == 0 else -0.1, -0.17, 0.0)
+		_place_limb(_arms[i * 2], elbow, wrist)
+		_place_limb(_arms[i * 2 + 1], shoulder, elbow)
+
+func _place_limb(limb: MeshInstance3D, from: Vector3, to: Vector3) -> void:
+	var d := to - from
+	var b := Basis(Quaternion(Vector3.UP, d.normalized()))
+	b.y *= d.length()
+	limb.transform = Transform3D(b, (from + to) * 0.5)
 
 func _collect_materials(node: Node) -> void:
 	if node is MeshInstance3D:
@@ -183,6 +254,7 @@ func _physics_process(delta: float) -> void:
 	steering = _current_steer
 	if steering_wheel:
 		steering_wheel.rotation.y = _current_steer * 6.0
+	_update_hands(delta)
 
 	# Current gear & damage speed cap
 	var gear: String = GEARS[gear_index]
