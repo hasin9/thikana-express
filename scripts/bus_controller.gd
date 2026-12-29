@@ -42,7 +42,8 @@ const GEAR_TORQUE_MULT := {
 @export var visual_yaw_offset_deg: float = 180.0
 
 @onready var bus_visual: Node3D = $BusVisual
-@onready var door_pivot: Node3D = $DoorPivot
+var door_pivot: Node3D
+var steering_wheel: Node3D
 @onready var hl_left: SpotLight3D = $HeadlightLeft
 @onready var hl_right: SpotLight3D = $HeadlightRight
 @onready var brake_light_l: MeshInstance3D = $BrakeLightL
@@ -106,6 +107,7 @@ func _ready() -> void:
 	if bus_visual:
 		bus_visual.rotation_degrees.y = visual_yaw_offset_deg
 		_collect_materials(bus_visual)
+		_setup_model_parts()
 
 	_brake_mat_off = StandardMaterial3D.new()
 	_brake_mat_off.albedo_color = Color(0.35, 0.05, 0.05)
@@ -126,6 +128,18 @@ func _ready() -> void:
 		sfx_loop.play()
 
 	_update_lights()
+
+## Hooks up the separate parts of the bus model.
+func _setup_model_parts() -> void:
+	door_pivot = bus_visual.find_child("Door", true, false) as Node3D
+	steering_wheel = bus_visual.find_child("SteeringWheel", true, false) as Node3D
+	# Wheel meshes follow the physics wheels, so they spin, steer and ride the suspension.
+	for id in ["FL", "FR", "RL", "RR"]:
+		var mesh_root := bus_visual.find_child("Wheel_" + id, true, false) as Node3D
+		var wheel := get_node_or_null("Wheel" + id) as Node3D
+		if mesh_root and wheel:
+			mesh_root.reparent(wheel, false)
+			mesh_root.transform = Transform3D.IDENTITY
 
 func _collect_materials(node: Node) -> void:
 	if node is MeshInstance3D:
@@ -167,6 +181,8 @@ func _physics_process(delta: float) -> void:
 	var target_steer: float = deg_to_rad(max_steer_angle_deg) * steer_in * speed_factor
 	_current_steer = move_toward(_current_steer, target_steer, steer_response * delta)
 	steering = _current_steer
+	if steering_wheel:
+		steering_wheel.rotation.y = _current_steer * 6.0
 
 	# Current gear & damage speed cap
 	var gear: String = GEARS[gear_index]
@@ -246,7 +262,6 @@ func _physics_process(delta: float) -> void:
 	_door_anim = move_toward(_door_anim, door_target, delta * 2.2)
 	if door_pivot:
 		door_pivot.rotation_degrees.y = _door_anim * -78.0
-		door_pivot.position.x = -1.52 - _door_anim * 0.06
 
 	# Damage smoke when heavily damaged
 	if damage_smoke:

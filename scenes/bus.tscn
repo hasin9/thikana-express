@@ -15,39 +15,6 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_bus_body"]
 size = Vector3(3.05, 3.05, 9.2)
 
-[sub_resource type="StandardMaterial3D" id="Mat_tire"]
-albedo_color = Color(0.09, 0.09, 0.1, 1)
-roughness = 0.88
-
-[sub_resource type="CylinderMesh" id="Mesh_tire"]
-material = SubResource("Mat_tire")
-top_radius = 0.52
-bottom_radius = 0.52
-height = 0.36
-radial_segments = 16
-
-[sub_resource type="StandardMaterial3D" id="Mat_rim"]
-albedo_color = Color(0.76, 0.79, 0.84, 1)
-metallic = 0.75
-roughness = 0.25
-
-[sub_resource type="CylinderMesh" id="Mesh_rim"]
-material = SubResource("Mat_rim")
-top_radius = 0.28
-bottom_radius = 0.28
-height = 0.38
-radial_segments = 10
-
-[sub_resource type="StandardMaterial3D" id="Mat_door"]
-albedo_color = Color(0.14, 0.44, 0.38, 0.88)
-transparency = 1
-roughness = 0.25
-metallic = 0.35
-
-[sub_resource type="BoxMesh" id="Mesh_door"]
-material = SubResource("Mat_door")
-size = Vector3(0.08, 2.05, 0.95)
-
 [sub_resource type="BoxMesh" id="Mesh_brake_bulb"]
 size = Vector3(0.38, 0.18, 0.08)
 
@@ -65,22 +32,22 @@ script = ExtResource("1_bus_ctrl")
 base_engine_force = 18500.0
 max_brake_force = 280.0
 handbrake_force = 420.0
-visual_yaw_offset_deg = 180.0
+visual_yaw_offset_deg = 0.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
 shape = SubResource("BoxShape3D_bus_body")
 
 [node name="BusVisual" type="Node3D" parent="."]
-transform = Transform3D(-0.085, 0, 0, 0, 0.085, 0, 0, 0, -0.085, 0, 0, -0.52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
 
 [node name="Model" parent="BusVisual" instance=ExtResource("2_bus_glb")]
 
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, -2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.52, -2.68)
 use_as_traction = true
 use_as_steering = true
-wheel_radius = 0.52
+wheel_radius = 0.48
 wheel_rest_length = 0.20
 wheel_friction_slip = 3.0
 suspension_travel = 0.30
@@ -88,20 +55,12 @@ suspension_stiffness = 44.0
 suspension_max_force = 45000.0
 damping_compression = 3.0
 damping_relaxation = 3.8
-
-[node name="Tire" type="MeshInstance3D" parent="WheelFL"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_tire")
-
-[node name="Rim" type="MeshInstance3D" parent="WheelFL"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_rim")
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, -2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.52, -2.68)
 use_as_traction = true
 use_as_steering = true
-wheel_radius = 0.52
+wheel_radius = 0.48
 wheel_rest_length = 0.20
 wheel_friction_slip = 3.0
 suspension_travel = 0.30
@@ -110,19 +69,11 @@ suspension_max_force = 45000.0
 damping_compression = 3.0
 damping_relaxation = 3.8
 
-[node name="Tire" type="MeshInstance3D" parent="WheelFR"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_tire")
-
-[node name="Rim" type="MeshInstance3D" parent="WheelFR"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_rim")
-
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 0.52, 2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 0.52, 1.86)
 use_as_traction = true
 use_as_steering = false
-wheel_radius = 0.52
+wheel_radius = 0.48
 wheel_rest_length = 0.20
 wheel_friction_slip = 3.4
 suspension_travel = 0.30
@@ -130,20 +81,12 @@ suspension_stiffness = 48.0
 suspension_max_force = 45000.0
 damping_compression = 3.4
 damping_relaxation = 4.2
-
-[node name="Tire" type="MeshInstance3D" parent="WheelRL"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_tire")
-
-[node name="Rim" type="MeshInstance3D" parent="WheelRL"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_rim")
 
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.52, 2.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0.52, 1.86)
 use_as_traction = true
 use_as_steering = false
-wheel_radius = 0.52
+wheel_radius = 0.48
 wheel_rest_length = 0.20
 wheel_friction_slip = 3.4
 suspension_travel = 0.30
@@ -152,41 +95,26 @@ suspension_max_force = 45000.0
 damping_compression = 3.4
 damping_relaxation = 4.2
 
-[node name="Tire" type="MeshInstance3D" parent="WheelRR"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_tire")
-
-[node name="Rim" type="MeshInstance3D" parent="WheelRR"]
-transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("Mesh_rim")
-
-[node name="DoorPivot" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.52, 1.55, -2.05)
-
-[node name="DoorPanel" type="MeshInstance3D" parent="DoorPivot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.47)
-mesh = SubResource("Mesh_door")
-
 [node name="HeadlightLeft" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -1.05, 1.15, -4.65)
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -1.05, 1.15, -4.78)
 light_color = Color(1, 0.96, 0.85, 1)
 light_energy = 0.0
 spot_range = 38.0
 spot_angle = 30.0
 
 [node name="HeadlightRight" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 1.05, 1.15, -4.65)
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 1.05, 1.15, -4.78)
 light_color = Color(1, 0.96, 0.85, 1)
 light_energy = 0.0
 spot_range = 38.0
 spot_angle = 30.0
 
 [node name="BrakeLightL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.15, 4.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.5, 4.73)
 mesh = SubResource("Mesh_brake_bulb")
 
 [node name="BrakeLightR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.15, 4.62)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.5, 4.73)
 mesh = SubResource("Mesh_brake_bulb")
 
 [node name="IndicatorFL" type="OmniLight3D" parent="."]
