@@ -505,14 +505,15 @@ func _build_cityscape() -> void:
 	var z := 60.0
 	var i := 0
 	while z >= DhakaRoute.ROAD_MIN_Z + 20.0:
-		for side in [-1.0, 1.0]:
+		for side_v in [-1.0, 1.0]:
+			var side: float = float(side_v)
 			var s_idx := float(i * 7 + (3 if side > 0.0 else 0))
 			var r1 := _seeded(s_idx)
 			var r2 := _seeded(s_idx + 1.0)
 			var w := 13.0 + r1 * 8.0
 			var h := 11.0 + pow(r2, 0.85) * 30.0
 			var d := 18.0 + r1 * 5.0
-			var bx := side * (DhakaRoute.ROAD_HALF + 10.5 + w * 0.5)
+			var bx: float = side * (DhakaRoute.ROAD_HALF + 10.5 + w * 0.5)
 			var style := int(floor(_seeded(s_idx + 2.0) * 4.0)) % 4
 
 			var near_stop := false
@@ -539,7 +540,7 @@ func _build_cityscape() -> void:
 			if not near_stop and r2 > 0.30:
 				var shop_idx := int(floor(_seeded(s_idx + 3.0) * float(DhakaRoute.SHOP_SIGNS.size()))) % DhakaRoute.SHOP_SIGNS.size()
 				var s_info: Dictionary = DhakaRoute.SHOP_SIGNS[shop_idx]
-				var sx := bx - side * (w * 0.5 + 0.16)
+				var sx: float = bx - side * (w * 0.5 + 0.16)
 				var s_quad := MeshInstance3D.new()
 				var sb := BoxMesh.new()
 				sb.size = Vector3(0.22, 2.2, minf(11.0, d * 0.65))
@@ -564,7 +565,7 @@ func _build_cityscape() -> void:
 			# Sidewalk trees + Krishnachura orange blooms
 			if not near_stop and i % 2 == 0:
 				var sc := 0.9 + _seeded(s_idx + 4.0) * 0.55
-				var tx := side * (DhakaRoute.ROAD_HALF + 2.6)
+				var tx: float = side * (DhakaRoute.ROAD_HALF + 2.6)
 				_queue(trunk_mesh, trunk_mat, Vector3(tx, 2.1 * sc, z - 6.0), 0.0, Vector3.ONE * sc)
 				_queue(canopy_mesh, leaf_mat, Vector3(tx, 4.8 * sc, z - 6.0), 0.0, Vector3(1.0, 0.85, 1.0) * sc)
 				var has_flower := _seeded(s_idx + 5.0) > 0.68
