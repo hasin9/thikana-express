@@ -51,6 +51,8 @@ var _regrip: Array[float] = [0.0, 0.0]
 var _regrip_from: Array[float] = [0.0, 0.0]
 var _wheel_angle: float = 0.0
 var _arms: Array[MeshInstance3D] = []
+var _driver_hands: Array[MeshInstance3D] = []
+var _driver_head: MeshInstance3D
 @onready var hl_left: SpotLight3D = $HeadlightLeft
 @onready var hl_right: SpotLight3D = $HeadlightRight
 @onready var brake_light_l: MeshInstance3D = $BrakeLightL
@@ -154,21 +156,7 @@ func _setup_model_parts() -> void:
 		var h := bus_visual.find_child(n, true, false) as Node3D
 		if h:
 			_hands.append(h)
-	var skin := StandardMaterial3D.new()
-	skin.albedo_color = Color(0.63, 0.45, 0.33)
-	var shirt := StandardMaterial3D.new()
-	shirt.albedo_color = Color(0.55, 0.62, 0.68)
-	for i in 4: # forearm + upper arm per side
-		var arm := MeshInstance3D.new()
-		var cyl := CylinderMesh.new()
-		cyl.height = 1.0
-		cyl.radial_segments = 10
-		cyl.bottom_radius = 0.047 if i % 2 == 0 else 0.062
-		cyl.top_radius = 0.028 if i % 2 == 0 else 0.047
-		arm.mesh = cyl
-		arm.material_override = skin if i % 2 == 0 else shirt
-		add_child(arm)
-		_arms.append(arm)
+	_build_driver()
 	# Warm cabin fill so the interior is not tinted by the sky.
 	var cabin := OmniLight3D.new()
 	cabin.light_color = Color(1.0, 0.76, 0.52)
@@ -183,6 +171,26 @@ func _setup_model_parts() -> void:
 		if mesh_root and wheel:
 			mesh_root.reparent(wheel, false)
 			mesh_root.transform = Transform3D.IDENTITY
+
+## Seated driver built from the human model: body, head, two-part arms and hands.
+func _build_driver() -> void:
+	var src: Node3D = (load("res://assets/models/driver.glb") as PackedScene).instantiate()
+	var parts := {}
+	for n in ["Body", "Head", "UpperR", "ForeR", "HandR", "UpperL", "ForeL", "HandL"]:
+		var node := src.find_child(n, true, false) as MeshInstance3D
+		var m := MeshInstance3D.new()
+		m.mesh = node.mesh
+		add_child(m)
+		parts[n] = m
+	src.free()
+	parts["Body"].position = Vector3(0.65, 1.68, -3.2)
+	parts["Head"].position = Vector3(0.65, 1.68, -3.2)
+	_driver_head = parts["Head"]
+	_arms.assign([parts["ForeR"], parts["UpperR"], parts["ForeL"], parts["UpperL"]])
+	_driver_hands.assign([parts["HandR"], parts["HandL"]])
+	for h in _hands: # the old stand-in hands stay only as grip points
+		for c in h.find_children("*", "MeshInstance3D", true, false):
+			(c as MeshInstance3D).visible = false
 
 ## Hands turn with the wheel; past 70 degrees one hand lifts and takes a new grip.
 func _update_hands(delta: float) -> void:
@@ -213,19 +221,26 @@ func _update_hands(delta: float) -> void:
 			var w := smoothstep(0.0, 1.0, minf(1.0, sin(_shift_anim * PI) * 1.8))
 			var knob := to_global(Vector3(0.33, 1.72, -3.5))
 			hand.global_position = hand.global_position.lerp(knob, w)
-		# Arm from shoulder to wrist
-		var wrist_local := Vector3(0.098, 0.071, 0.098 if i == 0 else -0.098)
-		var wrist := to_local(hand.to_global(wrist_local))
-		var shoulder := Vector3(0.93 if i == 0 else 0.37, 2.02, -3.22)
-		var elbow := shoulder.lerp(wrist, 0.5) + Vector3(0.1 if i == 0 else -0.1, -0.17, 0.0)
+		# Arm from shoulder to wrist, hand wrapped round the rim
+		var side := 1.0 if i == 0 else -1.0
+		var rim := to_local(hand.global_position)
+		var shoulder := Vector3(0.65 + side * 0.2, 2.17, -3.18)
+		var wrist := rim + (shoulder - rim).normalized() * 0.11
+		var elbow := shoulder.lerp(wrist, 0.5) + Vector3(side * 0.11, -0.15, 0.0)
 		_place_limb(_arms[i * 2], elbow, wrist)
 		_place_limb(_arms[i * 2 + 1], shoulder, elbow)
+		var fingers := (rim - wrist).normalized()
+		var back := Vector3(side, 0.35, 0.25)
+		back = (back - fingers * back.dot(fingers)).normalized()
+		var thumb := back.cross(fingers) * side
+		var rest := Basis(Vector3(side, 0, 0), Vector3.DOWN, Vector3.FORWARD)
+		_driver_hands[i].transform = Transform3D(Basis(back, fingers, thumb) * rest.inverse(), wrist)
 
 func _place_limb(limb: MeshInstance3D, from: Vector3, to: Vector3) -> void:
 	var d := to - from
 	var b := Basis(Quaternion(Vector3.UP, d.normalized()))
 	b.y *= d.length()
-	limb.transform = Transform3D(b, (from + to) * 0.5)
+	limb.transform = Transform3D(b, from) # limb meshes start at their joint
 
 func _collect_materials(node: Node) -> void:
 	if node is MeshInstance3D:
@@ -270,6 +285,9 @@ func _physics_process(delta: float) -> void:
 	if steering_wheel:
 		steering_wheel.rotation.y = _current_steer * 6.0
 	_update_hands(delta)
+	if _driver_head: # the camera sits where the head is
+		var cam := get_viewport().get_camera_3d()
+		_driver_head.visible = not cam or cam.global_position.distance_to(_driver_head.to_global(Vector3(0.0, 0.75, 0.0))) > 0.45
 
 	# Current gear & damage speed cap
 	var gear: String = GEARS[gear_index]

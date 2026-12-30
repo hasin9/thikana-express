@@ -99,9 +99,9 @@ func _physics_process(delta: float) -> void:
 			if not _looking:
 				_head_yaw = lerpf(_head_yaw, 0.0, clampf(3.0 * delta, 0.0, 1.0))
 				_head_pitch = lerpf(_head_pitch, 0.0, clampf(3.0 * delta, 0.0, 1.0))
-			var pitch := -0.17 + _head_pitch
+			var pitch := -0.3 + _head_pitch
 			var dir := Vector3(-sin(_head_yaw) * cos(pitch), sin(pitch), -cos(_head_yaw) * cos(pitch))
-			desired_pos = _target.to_global(Vector3(0.65, 2.5, -3.15))
+			desired_pos = _target.to_global(Vector3(0.65, 2.56, -3.17))
 			global_position = desired_pos
 			_current_look_at = desired_pos + _target.global_transform.basis * dir * 5.0
 		Mode.ORBIT:
@@ -157,7 +157,7 @@ func _build_mirrors() -> void:
 		quad.material_override = mat
 		quad.position = Vector3(side * 1.41, 2.19, -4.25)
 		_target.add_child(quad)
-		quad.look_at(_target.to_global(Vector3(0.65, 2.5, -3.15)), Vector3.UP, true)
+		quad.look_at(_target.to_global(Vector3(0.65, 2.56, -3.17)), Vector3.UP, true)
 
 func _update_mirrors() -> void:
 	if _mirrors.is_empty():
