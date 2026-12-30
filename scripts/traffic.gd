@@ -1,19 +1,30 @@
 extends Node3D
 ## AI traffic: lane keeping, overtaking, horn, knock-about on impact.
 
-const LANE := 2.5
-# mass kg, cruise km/h, accel m/s2, model yaw deg, model scale, box (w, h, l)
+const LANE := -2.5 # keep left, as in Bangladesh
+# mass kg, cruise km/h, accel m/s2, model yaw deg, length m, horn pitch
 const KINDS := {
-	"rickshaw": [200.0, 11.0, 0.5, 180.0, 1.0, Vector3(1.15, 1.7, 2.4)],
-	"cng": [550.0, 36.0, 1.4, 90.0, 1.0, Vector3(1.3, 1.6, 2.5)],
-	"car": [1200.0, 62.0, 2.4, 180.0, 0.49, Vector3(1.8, 1.45, 4.4)],
-	"truck": [15000.0, 44.0, 0.7, 180.0, 0.9, Vector3(2.3, 3.3, 13.6)],
+	"rickshaw": [200.0, 11.0, 0.5, 180.0, 2.5, 2.1],
+	"cng": [550.0, 36.0, 1.4, 90.0, 2.6, 1.5],
+	"car": [1200.0, 62.0, 2.4, 180.0, 4.4, 1.15],
+	"corx": [1200.0, 60.0, 2.3, 180.0, 4.4, 1.2],
+	"e180": [1300.0, 66.0, 2.6, 180.0, 4.6, 1.1],
+	"cross": [1500.0, 68.0, 2.7, 180.0, 4.5, 1.05],
+	"police": [2100.0, 56.0, 2.0, 90.0, 5.2, 1.3],
+	"fuso": [4500.0, 46.0, 1.1, 180.0, 5.9, 0.9],
+	"btruck": [12000.0, 42.0, 0.8, 180.0, 8.5, 0.75],
+	"truck": [15000.0, 44.0, 0.7, 180.0, 13.7, 0.7],
+	"ena": [11000.0, 58.0, 1.0, 180.0, 12.0, 0.85],
 }
 # Seated rider per vehicle: hip position and hand height/reach
 const RIDERS := {
 	"rickshaw": [Vector3(0.0, 0.92, -0.02), Vector3(0.22, 1.05, -0.52)],
 	"cng": [Vector3(0.0, 0.62, -0.45), Vector3(0.2, 0.95, -0.88)],
 	"car": [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.5)],
+	"corx": [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.5)],
+	"e180": [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.5)],
+	"cross": [Vector3(0.4, 0.8, -0.05), Vector3(0.17, 1.07, -0.5)],
+	"police": [Vector3(0.42, 0.95, -0.5), Vector3(0.17, 1.22, -0.95)],
 }
 
 var _cars: Array[RigidBody3D] = []
@@ -25,8 +36,9 @@ func _ready() -> void:
 	_bus = get_parent().get_parent().get_node_or_null("ThikanaBus")
 	_driver = (load("res://assets/models/driver.glb") as PackedScene).instantiate()
 	_horn = load("res://assets/audio/horn.wav")
-	var plan := [["rickshaw", 1, -28.0], ["cng", 1, -55.0], ["car", -1, -80.0], ["truck", -1, -150.0],
-		["car", 1, -120.0], ["cng", -1, -45.0], ["rickshaw", -1, -100.0], ["truck", 1, -200.0], ["car", 1, 35.0]]
+	var plan := [["rickshaw", 1, -28.0], ["cng", 1, -55.0], ["car", -1, -80.0], ["truck", -1, -160.0],
+		["corx", 1, -120.0], ["cng", -1, -45.0], ["rickshaw", -1, -100.0], ["btruck", 1, -175.0], ["e180", 1, 35.0],
+		["ena", -1, -260.0], ["police", -1, -30.0], ["fuso", 1, -230.0], ["cross", -1, -210.0]]
 	for p in plan:
 		_spawn(p[0], p[1], p[2])
 	_driver.free()
@@ -42,13 +54,10 @@ func _spawn(kind: String, side: int, z: float) -> void:
 	body.physics_material_override = mat
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = k[5]
 	shape.shape = box
-	shape.position.y = k[5].y * 0.5
 	body.add_child(shape)
 	var model: Node3D = (load("res://assets/models/traffic/%s.glb" % kind) as PackedScene).instantiate()
 	model.rotation_degrees.y = k[3]
-	model.scale = Vector3.ONE * k[4]
 	body.add_child(model)
 	# Source models have arbitrary origins: centre them with the wheels on the ground
 	var bounds := AABB()
@@ -62,15 +71,20 @@ func _spawn(kind: String, side: int, z: float) -> void:
 		var bb: AABB = xf * (mi as MeshInstance3D).get_aabb()
 		bounds = bb if first else bounds.merge(bb)
 		first = false
-	model.position -= Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)
+	# Scale to the real vehicle length
+	var ratio: float = k[4] / bounds.size.z
+	model.scale = Vector3.ONE * ratio
+	model.position = -Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * ratio
+	box.size = bounds.size * ratio
+	shape.position.y = box.size.y * 0.5
 	if RIDERS.has(kind):
 		_seat_rider(body, RIDERS[kind][0], RIDERS[kind][1])
 	var horn := AudioStreamPlayer3D.new()
 	horn.stream = _horn
-	horn.pitch_scale = {"rickshaw": 2.1, "cng": 1.5, "car": 1.15, "truck": 0.75}[kind]
+	horn.pitch_scale = k[5]
 	horn.max_distance = 80.0
 	body.add_child(horn)
-	var lane := LANE * side + (1.4 * side if kind == "rickshaw" else 0.0)
+	var lane := LANE * side + (signf(LANE * side) * 1.4 if kind == "rickshaw" else 0.0)
 	body.position = Vector3(lane, 0.1, z)
 	body.rotation.y = 0.0 if side > 0 else PI
 	body.set_meta("d", {"kind": kind, "side": side, "lane": lane, "x": lane, "v": 0.0,
