@@ -109,80 +109,169 @@ func _init_shared_materials() -> void:
 	_lamp_pool_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_lamp_pool_mat.albedo_color = Color(1.0, 0.82, 0.45, 0.16)
 
+	# Ground & sidewalk realistic matte textures (NO blinding white blowout!)
 	for style in range(4):
 		var dm := StandardMaterial3D.new()
 		dm.albedo_texture = _make_building_tex(style, false)
-		dm.roughness = 0.86
+		dm.roughness = 0.82
+		dm.metallic = 0.14 if style == 0 else 0.02
+		dm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		_bld_day_mats.append(dm)
 
 		var nm := StandardMaterial3D.new()
 		nm.albedo_texture = _make_building_tex(style, true)
-		nm.roughness = 0.86
+		nm.roughness = 0.82
 		nm.emission_enabled = true
 		nm.emission_texture = nm.albedo_texture
-		nm.emission_energy_multiplier = 0.58
+		nm.emission_energy_multiplier = 0.56
+		nm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		_bld_night_mats.append(nm)
 
 func _make_asphalt_tex() -> ImageTexture:
-	var w := 64; var h := 64
+	# High-res 256x256 weathered realistic Dhaka asphalt with aggregate grain & tire wear!
+	var w := 256; var h := 256
 	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
 	var rng := RandomNumberGenerator.new(); rng.seed = 2026
 	for y in range(h):
+		var fy: float = float(y) / float(h)
+		var patch: float = sin(fy * TAU * 2.0) * 0.012
 		for x in range(w):
-			var n: float = rng.randf_range(-0.024, 0.024)
-			var u: float = float(x) / float(w) # 0..1 across 27m road width
-			var wear: float = -0.028 if (absf(u - 0.18) < 0.04 or absf(u - 0.35) < 0.04 or absf(u - 0.65) < 0.04 or absf(u - 0.82) < 0.04) else 0.0
-			var v: float = clampf(0.19 + n + wear, 0.12, 0.27)
-			img.set_pixel(x, y, Color(v, v + 0.005, v + 0.012, 1.0))
+			var u: float = float(x) / float(w)
+			var n: float = rng.randf_range(-0.045, 0.045)
+			var fine: float = sin(float(x) * 0.45 + float(y) * 0.25) * 0.009
+			# Darker polished tire-wear tracks in all 6 Dhaka lanes
+			var wear: float = 0.0
+			for tr_u in [0.12, 0.22, 0.34, 0.42, 0.58, 0.66, 0.78, 0.88]:
+				var d: float = absf(u - tr_u)
+				if d < 0.032:
+					wear = minf(wear, -0.052 * (1.0 - d / 0.032))
+			# Dusty gritty edges near sidewalks & median
+			var dust: float = 0.0
+			if u < 0.055 or u > 0.945: dust = 0.065
+			elif absf(u - 0.5) < 0.065: dust = 0.038
+			var base: float = clampf(0.20 + n + fine + patch + wear + dust * 0.45, 0.09, 0.36)
+			img.set_pixel(x, y, Color(base + dust * 0.25, base + dust * 0.18, base + 0.006, 1.0))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+func _make_sidewalk_tex() -> ImageTexture:
+	# Realistic dusty warm-grey concrete Dhaka paving blocks (never blinding white!)
+	var w := 128; var h := 128
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new(); rng.seed = 909
+	for y in range(h):
+		for x in range(w):
+			var seam: bool = (x % 32 < 2) or (y % 32 < 2)
+			var n: float = rng.randf_range(-0.035, 0.035)
+			var tile_var: float = float(((x / 32) * 7 + (y / 32) * 13) % 5) * 0.012
+			var v: float = (0.28 if seam else 0.44 + tile_var) + n
+			img.set_pixel(x, y, Color(v, v * 0.96, v * 0.89, 1.0))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+func _make_concrete_tex() -> ImageTexture:
+	# Realistic precast segmental viaduct concrete with joints & subtle rain weathering
+	var w := 128; var h := 128
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new(); rng.seed = 777
+	for y in range(h):
+		var streak: float = sin(float(y) * 0.14) * 0.018
+		for x in range(w):
+			var joint: bool = (y % 64 < 2) or (x % 64 == 0)
+			var n: float = rng.randf_range(-0.025, 0.025)
+			var v: float = (0.34 if joint else 0.56 + streak) + n
+			img.set_pixel(x, y, Color(v, v + 0.008, v, 1.0))
+	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
 
 func _make_building_tex(style: int, is_night: bool) -> ImageTexture:
-	var w := 64; var h := 128
+	# Crisp high-res 256x512 realistic Dhaka building facades!
+	var w := 256; var h := 512
 	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
 	var rng := RandomNumberGenerator.new(); rng.seed = 400 + style * 77
 	if style == 0:
-		var base := Color(0.08, 0.13, 0.22) if is_night else Color(0.21, 0.38, 0.52)
-		var bar := Color(0.12, 0.16, 0.23) if is_night else Color(0.15, 0.26, 0.37)
-		img.fill(base)
+		# Modern Dhaka Glass Corporate Tower (teal-blue curtain wall + aluminum mullions + spandrels)
+		img.fill(Color(0.06, 0.10, 0.16) if is_night else Color(0.14, 0.25, 0.36))
 		for r in range(14):
-			var y0 := r * 9
-			img.fill_rect(Rect2i(0, y0, w, 1), bar)
-			for col in range(6):
-				var lit := is_night and rng.randf() > 0.44
-				var wc := Color(0.99, 0.90, 0.54) if (lit and rng.randf() > 0.3) else (Color(0.72, 0.90, 0.99) if lit else (Color(0.06, 0.10, 0.17) if is_night else Color(0.32, 0.52, 0.68)))
-				img.fill_rect(Rect2i(col * 10 + 2, y0 + 2, 7, 5), wc)
-	elif style == 1:
-		img.fill(Color(0.85, 0.81, 0.74))
-		for r in range(10):
-			var y0 := r * 12 + 2
-			img.fill_rect(Rect2i(0, y0, w, 1), Color(0.54, 0.50, 0.46))
-			for col in range(4):
-				var x0 := col * 15 + 3
-				var lit := is_night and rng.randf() > 0.48
-				img.fill_rect(Rect2i(x0, y0 + 2, 8, 6), Color(0.99, 0.84, 0.62) if lit else Color(0.15, 0.20, 0.27))
-				img.fill_rect(Rect2i(x0 - 1, y0 + 8, 10, 1), Color(0.32, 0.32, 0.35))
-		img.fill_rect(Rect2i(0, 114, w, 14), Color(0.20, 0.25, 0.33))
-		for s in range(4):
-			img.fill_rect(Rect2i(s * 16 + 2, 116, 12, 10), Color(0.12, 0.23, 0.37) if s % 2 == 1 else Color(0.12, 0.32, 0.23))
-	elif style == 2:
-		img.fill(Color(0.54, 0.27, 0.23))
-		for y in range(0, h, 4):
-			img.fill_rect(Rect2i(0, y, w, 1), Color(0.45, 0.21, 0.17))
-		for r in range(8):
-			var y0 := r * 15 + 4
-			img.fill_rect(Rect2i(0, y0, w, 1), Color(0.84, 0.83, 0.82))
-			for col in range(4):
-				var lit := is_night and rng.randf() > 0.45
-				img.fill_rect(Rect2i(col * 15 + 4, y0 + 2, 8, 8), Color(0.99, 0.94, 0.54) if lit else Color(0.12, 0.16, 0.22))
-	else:
-		img.fill(Color(0.79, 0.83, 0.88))
-		for r in range(9):
-			var y0 := r * 13 + 3
-			for col in range(5):
+			var y0 := r * 36
+			img.fill_rect(Rect2i(0, y0, w, 7), Color(0.10, 0.13, 0.18) if is_night else Color(0.24, 0.29, 0.35))
+			img.fill_rect(Rect2i(0, y0 + 7, w, 2), Color(0.32, 0.38, 0.44))
+			for col in range(8):
+				var x0 := col * 32 + 3
 				var lit := is_night and rng.randf() > 0.42
-				img.fill_rect(Rect2i(col * 12 + 2, y0 + 2, 9, 7), Color(0.99, 0.90, 0.54) if lit else Color(0.12, 0.23, 0.37))
-			if r == 6: img.fill_rect(Rect2i(2, y0 + 10, w - 4, 2), Color(0.72, 0.11, 0.11))
-			elif r == 7: img.fill_rect(Rect2i(2, y0 + 10, w - 4, 2), Color(0.02, 0.47, 0.34))
+				var sky_var := rng.randf_range(-0.05, 0.08)
+				var wc: Color
+				if lit:
+					wc = Color(0.99, 0.88, 0.56) if rng.randf() > 0.32 else Color(0.66, 0.86, 0.98)
+				elif is_night:
+					wc = Color(0.05, 0.08, 0.14)
+				else:
+					wc = Color(0.18 + sky_var, 0.34 + sky_var, 0.49 + sky_var)
+				img.fill_rect(Rect2i(x0, y0 + 10, 26, 23), wc)
+				# Subtle diagonal sky reflection glint on glass pane
+				if not is_night:
+					img.fill_rect(Rect2i(x0 + 2, y0 + 12, 6, 19), wc.lightened(0.22))
+					img.fill_rect(Rect2i(x0 + 11, y0 + 11, 13, 7), wc.darkened(0.16))
+	elif style == 1:
+		# Classic Dhaka Cream/Warm Plaster Apartment with recessed balconies & AC units
+		img.fill(Color(0.22, 0.20, 0.18) if is_night else Color(0.66, 0.61, 0.54))
+		for r in range(10):
+			var y0 := r * 48 + 4
+			img.fill_rect(Rect2i(0, y0, w, 4), Color(0.46, 0.42, 0.37))
+			img.fill_rect(Rect2i(0, y0 + 44, w, 3), Color(0.52, 0.48, 0.42))
+			for col in range(4):
+				var x0 := col * 62 + 8
+				var lit := is_night and rng.randf() > 0.45
+				# Recessed dark balcony shadow
+				img.fill_rect(Rect2i(x0 - 2, y0 + 8, 48, 32), Color(0.14, 0.14, 0.16) if is_night else Color(0.30, 0.28, 0.26))
+				# Glass window / door
+				img.fill_rect(Rect2i(x0 + 4, y0 + 12, 34, 24), Color(0.98, 0.84, 0.54) if lit else Color(0.11, 0.15, 0.21))
+				img.fill_rect(Rect2i(x0 + 20, y0 + 12, 2, 24), Color(0.34, 0.32, 0.30))
+				# Steel balcony railing bars
+				img.fill_rect(Rect2i(x0 - 2, y0 + 28, 48, 2), Color(0.22, 0.24, 0.26))
+				for b_i in range(0, 48, 6):
+					img.fill_rect(Rect2i(x0 - 2 + b_i, y0 + 28, 2, 12), Color(0.20, 0.22, 0.24))
+				# Concrete balcony slab + tiny AC unit
+				img.fill_rect(Rect2i(x0 - 5, y0 + 38, 54, 5), Color(0.56, 0.52, 0.46))
+				if rng.randf() > 0.45:
+					img.fill_rect(Rect2i(x0 + 36, y0 + 16, 8, 8), Color(0.76, 0.77, 0.75))
+		# Ground floor shop arcade
+		img.fill_rect(Rect2i(0, 466, w, 46), Color(0.18, 0.20, 0.24))
+		for s in range(4):
+			img.fill_rect(Rect2i(s * 64 + 6, 474, 52, 38), Color(0.10, 0.26, 0.22) if s % 2 == 0 else Color(0.14, 0.20, 0.32))
+			img.fill_rect(Rect2i(s * 64 + 4, 468, 56, 6), Color(0.78, 0.18, 0.16) if s % 2 == 0 else Color(0.06, 0.44, 0.30))
+	elif style == 2:
+		# Classic Dhaka Red-Brick Commercial Building with mortar courses & framed windows
+		img.fill(Color(0.22, 0.11, 0.09) if is_night else Color(0.46, 0.23, 0.19))
+		for y in range(0, h, 8):
+			img.fill_rect(Rect2i(0, y, w, 1), Color(0.32, 0.17, 0.14))
+			var ox := 0 if ((y / 8) % 2 == 0) else 10
+			for x in range(ox, w, 20):
+				img.fill_rect(Rect2i(x, y, 1, 8), Color(0.30, 0.16, 0.13))
+		for r in range(9):
+			var y0 := r * 54 + 10
+			img.fill_rect(Rect2i(0, y0 - 4, w, 5), Color(0.56, 0.54, 0.50))
+			for col in range(4):
+				var x0 := col * 62 + 12
+				var lit := is_night and rng.randf() > 0.44
+				img.fill_rect(Rect2i(x0 - 3, y0 + 2, 42, 34), Color(0.58, 0.56, 0.52))
+				img.fill_rect(Rect2i(x0, y0 + 5, 36, 28), Color(0.99, 0.90, 0.54) if lit else Color(0.09, 0.13, 0.18))
+				img.fill_rect(Rect2i(x0 + 17, y0 + 5, 2, 28), Color(0.42, 0.40, 0.38))
+				img.fill_rect(Rect2i(x0, y0 + 18, 36, 2), Color(0.42, 0.40, 0.38))
+	else:
+		# Warm Stone/Concrete Dhaka Shopping Plaza with wide ribbon glass & signage bands
+		img.fill(Color(0.18, 0.20, 0.24) if is_night else Color(0.60, 0.62, 0.60))
+		for r in range(10):
+			var y0 := r * 50 + 4
+			img.fill_rect(Rect2i(0, y0, w, 4), Color(0.42, 0.44, 0.45))
+			for col in range(4):
+				var x0 := col * 62 + 6
+				var lit := is_night and rng.randf() > 0.40
+				img.fill_rect(Rect2i(x0, y0 + 8, 52, 28), Color(0.99, 0.88, 0.56) if lit else Color(0.12, 0.21, 0.29))
+				img.fill_rect(Rect2i(x0 + 25, y0 + 8, 2, 28), Color(0.50, 0.52, 0.52))
+			if r == 7: img.fill_rect(Rect2i(6, y0 + 38, w - 12, 9), Color(0.66, 0.14, 0.14))
+			elif r == 8: img.fill_rect(Rect2i(6, y0 + 38, w - 12, 9), Color(0.03, 0.44, 0.30))
+	img.generate_mipmaps()
 	return ImageTexture.create_from_image(img)
 
 func _make_metro_tex() -> ImageTexture:
@@ -224,7 +313,15 @@ func _add_ribbon(s_from: float, s_to: float, step: float, lat_l: float, lat_r: f
 				var pb_r: Vector3 = prev_r - Vector3(0.0, thick, 0.0)
 				var cb_l: Vector3 = pl - Vector3(0.0, thick, 0.0)
 				var cb_r: Vector3 = pr - Vector3(0.0, thick, 0.0)
-				# Left vertical skirt
+				# SOLID bottom soffit face (so Metro viaduct NEVER disappears from underneath!)
+				var n_dn := Vector3.DOWN
+				st.set_normal(n_dn); st.set_uv(Vector2(0, prev_v)); st.add_vertex(pb_l)
+				st.set_normal(n_dn); st.set_uv(Vector2(1, prev_v)); st.add_vertex(pb_r)
+				st.set_normal(n_dn); st.set_uv(Vector2(1, v));      st.add_vertex(cb_r)
+				st.set_normal(n_dn); st.set_uv(Vector2(0, prev_v)); st.add_vertex(pb_l)
+				st.set_normal(n_dn); st.set_uv(Vector2(1, v));      st.add_vertex(cb_r)
+				st.set_normal(n_dn); st.set_uv(Vector2(0, v));      st.add_vertex(cb_l)
+				# Left vertical skirt (outward normal = -rt)
 				var nl: Vector3 = -rt
 				st.set_normal(nl); st.set_uv(Vector2(0, prev_v)); st.add_vertex(pb_l)
 				st.set_normal(nl); st.set_uv(Vector2(0, v));      st.add_vertex(cb_l)
@@ -232,7 +329,7 @@ func _add_ribbon(s_from: float, s_to: float, step: float, lat_l: float, lat_r: f
 				st.set_normal(nl); st.set_uv(Vector2(0, prev_v)); st.add_vertex(pb_l)
 				st.set_normal(nl); st.set_uv(Vector2(1, v));      st.add_vertex(pl)
 				st.set_normal(nl); st.set_uv(Vector2(1, prev_v)); st.add_vertex(prev_l)
-				# Right vertical skirt
+				# Right vertical skirt (outward normal = +rt)
 				st.set_normal(rt); st.set_uv(Vector2(0, prev_v)); st.add_vertex(prev_r)
 				st.set_normal(rt); st.set_uv(Vector2(1, v));      st.add_vertex(pr)
 				st.set_normal(rt); st.set_uv(Vector2(1, v));      st.add_vertex(cb_r)
@@ -275,14 +372,19 @@ func _build_curved_road_and_viaduct() -> void:
 	var s0: float = DhakaRoute.ROAD_MIN_S
 	var s1: float = DhakaRoute.ROAD_MAX_S
 
-	var road_mat := _make_mat(Color(1.0, 1.0, 1.0), 0.88)
+	var road_mat := _make_mat(Color(1.0, 1.0, 1.0), 0.90)
 	road_mat.albedo_texture = _make_asphalt_tex()
-	var sw_mat := _make_mat(Color(0.70, 0.68, 0.64), 0.92)
-	var med_mat := _make_mat(Color(0.32, 0.34, 0.36), 0.92)
-	var white_mat := _make_mat(Color(0.92, 0.94, 0.96), 0.78)
-	var yellow_mat := _make_mat(Color(0.96, 0.78, 0.16), 0.72)
-	var mrt_mat := _make_mat(Color(0.74, 0.75, 0.73), 0.88)
-	var mrt_green := _make_mat(Color(0.02, 0.47, 0.34), 0.62)
+	road_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var sw_mat := _make_mat(Color(1.0, 1.0, 1.0), 0.94)
+	sw_mat.albedo_texture = _make_sidewalk_tex()
+	sw_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var med_mat := _make_mat(Color(0.30, 0.32, 0.33), 0.94)
+	var white_mat := _make_mat(Color(0.86, 0.87, 0.85), 0.82)
+	var yellow_mat := _make_mat(Color(0.92, 0.72, 0.14), 0.78)
+	var mrt_mat := _make_mat(Color(1.0, 1.0, 1.0), 0.88)
+	mrt_mat.albedo_texture = _make_concrete_tex()
+	mrt_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	var mrt_green := _make_mat(Color(0.02, 0.44, 0.30), 0.60)
 
 	# 1. Main 27m curved asphalt road!
 	_add_ribbon(s0, s1, 18.0, -DhakaRoute.ROAD_HALF, DhakaRoute.ROAD_HALF, 0.03, 14.0, road_mat)
@@ -370,20 +472,28 @@ func _build_curved_road_and_viaduct() -> void:
 	_make_mm(bulb_mesh, _lamp_bulb_mat, bulb_xfs)
 	_make_mm(sleeper_mesh, _make_mat(Color(0.46, 0.45, 0.43), 0.90), sleeper_xfs)
 
-	# 6. Gorgeous Curved Dhaka MRT Line-6 Box-Girder Viaduct Deck (Farmgate -> Mirpur 10!)
-	var conc_light := _make_mat(Color(0.80, 0.81, 0.79), 0.80)
-	var conc_soffit := _make_mat(Color(0.58, 0.60, 0.59), 0.88)
+	# 6. Gorgeous SOLID Curved Dhaka MRT Line-6 Box-Girder Viaduct Deck (Farmgate -> Mirpur 10!)
+	var conc_light := mrt_mat
+	var conc_soffit := _make_mat(Color(0.50, 0.52, 0.51), 0.90)
 	var glass_parapet := StandardMaterial3D.new()
-	glass_parapet.albedo_color = Color(0.28, 0.66, 0.62, 0.42)
+	glass_parapet.albedo_color = Color(0.24, 0.58, 0.56, 0.48)
 	glass_parapet.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	glass_parapet.metallic = 0.25; glass_parapet.roughness = 0.14
 	glass_parapet.cull_mode = BaseMaterial3D.CULL_DISABLED
-	var ballast_mat := _make_mat(Color(0.25, 0.24, 0.23), 0.96)
+	var ballast_mat := _make_mat(Color(0.22, 0.21, 0.20), 0.96)
 	var rail_mat := _make_mat(Color(0.56, 0.58, 0.62), 0.34, 0.82)
 
-	# Lower box-girder spine + wide upper cantilevered deck slab
-	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -2.55, 2.55, 8.68, 12.0, conc_soffit, 0.42)
-	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.15, 4.15, 9.15, 12.0, conc_light, 0.48)
+	# Solid textured lower box-girder spine + wide upper cantilevered deck slab (ALL faces solid!)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -2.55, 2.55, 8.68, 12.0, conc_soffit, 0.52)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.15, 4.15, 9.15, 12.0, conc_light, 0.50)
+	# Solid end-cap abutment pier right where MRT-6 starts at Farmgate so deck never floats!
+	if pier_sc:
+		var fr_ab: Dictionary = DhakaRoute.sample(DhakaRoute.MRT_START_S)
+		var abut := pier_sc.instantiate() as Node3D
+		abut.position = fr_ab["pos"]
+		abut.rotation.y = float(fr_ab["yaw"])
+		_opt_static(abut, 220.0)
+		add_child(abut)
 	# Signature Dhaka Metro teal fascia ribbon + translucent acoustic noise barriers + coping cap!
 	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.24, -4.02, 9.62, 12.0, mrt_green, 0.52)
 	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0,  4.02,  4.24, 9.62, 12.0, mrt_green, 0.52)
@@ -660,11 +770,11 @@ func _build_real_landmarks_and_trees() -> void:
 		_opt_static(nm, 200.0)
 		add_child(nm)
 
-	# 2. 5 MRT Line-6 Elevated Stations aligned cleanly along curve!
+	# 2. 5 MRT Line-6 Elevated Stations aligned cleanly along curve (offset clear of bus shelters!)
 	var mrt_sc := load("res://assets/models/landmarks/mrt_station.glb") as PackedScene
 	if mrt_sc:
 		for st_info in DhakaRoute.MRT_STATIONS:
-			var fr_m: Dictionary = DhakaRoute.sample(float(st_info["s"]))
+			var fr_m: Dictionary = DhakaRoute.sample(float(st_info["s"]) + 28.0)
 			var st := mrt_sc.instantiate() as Node3D
 			st.position = fr_m["pos"]
 			st.rotation.y = float(fr_m["yaw"])

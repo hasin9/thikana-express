@@ -278,42 +278,61 @@ func _build_gear_shifter() -> void:
 	knob.position = Vector3(0.0, 0.35, 0.0)
 	_shifter_pivot.add_child(knob)
 
-## Classic hanging miniature Bangladesh flag swaying inside top windshield!
+## Solidly anchored miniature Bangladesh flag hanging from the interior windshield roof header (NOT floating!)
 func _build_hanging_bd_flag() -> void:
+	var header_mat := StandardMaterial3D.new()
+	header_mat.albedo_color = Color(0.08, 0.09, 0.11)
+	header_mat.roughness = 0.65
+
+	# Matte-black interior windshield top sun-visor / molding bar & rubber A-pillar trims!
+	var visor := MeshInstance3D.new()
+	var vm := BoxMesh.new(); vm.size = Vector3(2.48, 0.18, 0.14)
+	visor.mesh = vm; visor.material_override = header_mat
+	visor.position = Vector3(0.0, 2.66, -4.18)
+	visor.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(visor)
+
+	for side_v in [-1.0, 1.0]:
+		var side: float = float(side_v)
+		var trim := MeshInstance3D.new()
+		var tm := BoxMesh.new(); tm.size = Vector3(0.085, 0.92, 0.11)
+		trim.mesh = tm; trim.material_override = header_mat
+		trim.position = Vector3(side * 1.24, 2.22, -4.18)
+		trim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(trim)
+
+	# Chrome mounting base bolted straight into the upper windshield header bar!
+	var mount := MeshInstance3D.new()
+	var mm := CylinderMesh.new(); mm.top_radius = 0.022; mm.bottom_radius = 0.016; mm.height = 0.05; mm.radial_segments = 8
+	mount.mesh = mm; mount.material_override = header_mat
+	mount.position = Vector3(0.0, 2.57, -4.16)
+	add_child(mount)
+
 	_bd_flag_pivot = Node3D.new()
-	_bd_flag_pivot.position = Vector3(0.56, 2.52, -4.18)
+	_bd_flag_pivot.position = Vector3(0.0, 2.56, -4.16)
 	add_child(_bd_flag_pivot)
 
 	var cord := MeshInstance3D.new()
-	var cm := CylinderMesh.new()
-	cm.top_radius = 0.004
-	cm.bottom_radius = 0.004
-	cm.height = 0.16
-	cord.mesh = cm
-	cord.position = Vector3(0.0, -0.08, 0.0)
+	var cm := CylinderMesh.new(); cm.top_radius = 0.004; cm.bottom_radius = 0.004; cm.height = 0.14
+	cord.mesh = cm; cord.material_override = header_mat
+	cord.position = Vector3(0.0, -0.07, 0.0)
 	_bd_flag_pivot.add_child(cord)
 
 	var green_mat := StandardMaterial3D.new()
-	green_mat.albedo_color = Color(0.0, 0.42, 0.30)
+	green_mat.albedo_color = Color(0.0, 0.42, 0.28)
 	var red_mat := StandardMaterial3D.new()
-	red_mat.albedo_color = Color(0.95, 0.16, 0.25)
+	red_mat.albedo_color = Color(0.92, 0.16, 0.22)
 
 	var flag := MeshInstance3D.new()
-	var fm := BoxMesh.new()
-	fm.size = Vector3(0.14, 0.088, 0.008)
-	flag.mesh = fm
-	flag.material_override = green_mat
-	flag.position = Vector3(0.0, -0.19, 0.0)
+	var fm := BoxMesh.new(); fm.size = Vector3(0.11, 0.068, 0.006)
+	flag.mesh = fm; flag.material_override = green_mat
+	flag.position = Vector3(0.0, -0.17, 0.0)
 	_bd_flag_pivot.add_child(flag)
 
 	var disc := MeshInstance3D.new()
-	var dm := CylinderMesh.new()
-	dm.top_radius = 0.025
-	dm.bottom_radius = 0.025
-	dm.height = 0.012
-	disc.mesh = dm
-	disc.material_override = red_mat
-	disc.position = Vector3(-0.01, -0.19, 0.0)
+	var dm := CylinderMesh.new(); dm.top_radius = 0.020; dm.bottom_radius = 0.020; dm.height = 0.010
+	disc.mesh = dm; disc.material_override = red_mat
+	disc.position = Vector3(-0.008, -0.17, 0.0)
 	disc.rotation_degrees.x = 90.0
 	_bd_flag_pivot.add_child(disc)
 

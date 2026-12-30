@@ -450,6 +450,14 @@ func _process(delta: float) -> void:
 			_apply_helper_hang_pose(_helper, wind)
 
 		elif _helper_state == "step_down":
+			# Immediately grab back onto the bus pole if driver accelerates away!
+			if _bus.linear_velocity.length() * 3.6 > 2.5:
+				_helper_state = "hanging"
+				h_root.position = HELPER_HANG_LOCAL
+				h_root.rotation = Vector3(0.0, -0.22, 0.0)
+				_helper["base_y"] = HELPER_HANG_LOCAL.y
+				_apply_helper_hang_pose(_helper, 0.0)
+				return
 			_helper_t += delta / 0.72
 			var t_dn: float = clampf(_helper_t, 0.0, 1.0)
 			h_root.position = HELPER_HANG_LOCAL.lerp(HELPER_ROAD_LOCAL, t_dn)
@@ -464,6 +472,11 @@ func _process(delta: float) -> void:
 				_helper_call_timer = 0.0
 
 		elif _helper_state == "calling":
+			# NEVER stand frozen on the road while the bus moves away!
+			if _bus.linear_velocity.length() * 3.6 > 2.5:
+				_helper_state = "climbing_in"
+				_helper_t = 0.45
+				return
 			_helper_call_timer += delta
 			h_root.position = HELPER_ROAD_LOCAL
 			_helper["base_y"] = HELPER_ROAD_LOCAL.y
