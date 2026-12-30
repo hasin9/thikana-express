@@ -44,6 +44,8 @@ var _is_night: bool = false
 var _lamps_on: bool = false
 var _is_rain: bool = false
 var _pulse_time: float = 0.0
+var _day_sky_mat: PanoramaSkyMaterial
+var _proc_sky_mat: ProceduralSkyMaterial
 
 func _ready() -> void:
 	_world_env = get_parent().get_node_or_null("WorldEnvironment") as WorldEnvironment
@@ -51,7 +53,9 @@ func _ready() -> void:
 	_bus = get_parent().get_node_or_null("ThikanaBus") as Node3D
 
 	_init_shared_materials()
+	_init_skies()
 	_build_ground_plane()
+	_build_azimpur_terminal()
 	_build_curved_road_and_viaduct()
 	_build_curved_barriers()
 	_build_metro_trains()
@@ -525,10 +529,75 @@ func _make_mm(mesh: Mesh, mat: Material, xfs: Array[Transform3D]) -> void:
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
 
+func _init_skies() -> void:
+	var sky_tex := load("res://assets/ui/dhaka_sky_day.png") as Texture2D
+	if sky_tex:
+		_day_sky_mat = PanoramaSkyMaterial.new()
+		_day_sky_mat.panorama = sky_tex
+	if _world_env and _world_env.environment and _world_env.environment.sky:
+		if _world_env.environment.sky.sky_material is ProceduralSkyMaterial:
+			_proc_sky_mat = _world_env.environment.sky.sky_material as ProceduralSkyMaterial
+		if _day_sky_mat:
+			_world_env.environment.sky.sky_material = _day_sky_mat
+
+## GRAND AZIMPUR BUS TERMINAL (matching Image 1 & 2: blue arched skylight bays + green station + parked buses!)
+func _build_azimpur_terminal() -> void:
+	var term_sc := load("res://assets/models/landmarks/azimpur_terminal.glb") as PackedScene
+	if term_sc:
+		var term := term_sc.instantiate() as Node3D
+		# Center bay 2 lines up EXACTLY with ThikanaBus spawn at (-7.0, 0.15, 34.0) facing -Z!
+		term.position = Vector3(-7.0, 0.0, 18.0)
+		_opt_static(term, 280.0)
+		add_child(term)
+
+	# Crisp THIKANA EXPRESS • AZIMPUR TERMINAL overhead exit gantry signboard!
+	var title_lbl := Label3D.new()
+	title_lbl.text = "THIKANA EXPRESS  •  AZIMPUR TERMINAL"
+	title_lbl.font_size = 56
+	title_lbl.pixel_size = 0.015
+	title_lbl.modulate = Color(0.95, 1.0, 0.96)
+	title_lbl.outline_modulate = Color(0.02, 0.24, 0.12)
+	title_lbl.outline_size = 8
+	title_lbl.position = Vector3(-7.0, 7.65, -2.02)
+	title_lbl.visibility_range_end = 180.0
+	add_child(title_lbl)
+
+	# Park 5 realistic buses cleanly inside SIDE Bays 1 & 3 (keeping player's center Bay 2 WIDE OPEN!)
+	var coach_sc := load("res://assets/models/traffic/ena.glb") as PackedScene
+	var th_sc := load("res://assets/models/Thikana_Express_bus.glb") as PackedScene
+	var parked_defs: Array = [
+		[coach_sc, Vector3(-18.0, 0.06,  6.0), 0.0, 1.0],
+		[coach_sc, Vector3(-18.0, 0.06, 22.0), 0.0, 1.0],
+		[th_sc,    Vector3(-18.0, 0.06, 36.0), 180.0, 1.0],
+		[coach_sc, Vector3(  4.0, 0.06, 10.0), 0.0, 1.0],
+		[th_sc,    Vector3(  4.0, 0.06, 28.0), 180.0, 1.0],
+	]
+	for pd in parked_defs:
+		var sc_p: PackedScene = pd[0]
+		if sc_p == null: continue
+		var inst := sc_p.instantiate() as Node3D
+		inst.position = pd[1]
+		inst.rotation_degrees.y = float(pd[2])
+		inst.scale = Vector3.ONE * float(pd[3])
+		_opt_static(inst, 180.0)
+		add_child(inst)
+
+	# Terminal planter trees using ONLY user's real_tree_a.glb / real_tree_b.glb!
+	var ta := load("res://assets/models/landmarks/real_tree_a.glb") as PackedScene
+	var tb := load("res://assets/models/landmarks/real_tree_b.glb") as PackedScene
+	for tp in [Vector3(-23.2, 0.84, 1.5), Vector3(9.2, 0.84, 1.5)]:
+		var tsc: PackedScene = ta if tp.x < 0.0 else tb
+		if tsc:
+			var tnode := tsc.instantiate() as Node3D
+			tnode.position = tp
+			tnode.scale = Vector3.ONE * 0.72
+			_opt_static(tnode, 180.0)
+			add_child(tnode)
+
 func _build_curved_barriers() -> void:
-	# Continuous smooth physical curb & median walls following the real curve!
+	# Continuous smooth physical curb & median walls starting at s=12.0 so Azimpur Terminal yard stays WIDE OPEN!
 	var step: float = 36.0
-	var s: float = DhakaRoute.ROAD_MIN_S
+	var s: float = 12.0
 	var curb_body := StaticBody3D.new()
 	curb_body.name = "CurbBarrier"
 	add_child(curb_body)
@@ -1031,12 +1100,16 @@ func _apply_env_dict(p: Dictionary) -> void:
 		env.ambient_light_energy = float(p["amb_energy"])
 		env.fog_light_color = p["fog_color"]
 		env.fog_density = float(p["fog_density"])
-		if env.sky and env.sky.sky_material is ProceduralSkyMaterial:
-			var sky_mat := env.sky.sky_material as ProceduralSkyMaterial
-			sky_mat.sky_top_color = p["sky_top"]
-			sky_mat.sky_horizon_color = p["sky_horizon"]
-			sky_mat.ground_bottom_color = p["ground_bottom"]
-			sky_mat.ground_horizon_color = p["ground_horizon"]
+		if env.sky:
+			# Use gorgeous cloudy cumulus panorama sky during bright daytime; smooth procedural sky at sunset/night/rain!
+			if _day_sky_mat and not new_night and not new_rain and _current_env in ["day", "auto"] and float(p["sun_energy"]) > 0.82:
+				env.sky.sky_material = _day_sky_mat
+			elif _proc_sky_mat:
+				env.sky.sky_material = _proc_sky_mat
+				_proc_sky_mat.sky_top_color = p["sky_top"]
+				_proc_sky_mat.sky_horizon_color = p["sky_horizon"]
+				_proc_sky_mat.ground_bottom_color = p["ground_bottom"]
+				_proc_sky_mat.ground_horizon_color = p["ground_horizon"]
 
 	if _sun:
 		_sun.light_color = p["sun_color"]

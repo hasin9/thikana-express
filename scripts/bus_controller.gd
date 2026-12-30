@@ -50,6 +50,10 @@ var _shifter_pivot: Node3D
 var _dash_vp: SubViewport
 var _dash_widget: Control
 var _dash_tick: int = 0
+var _gps_vp: SubViewport
+var _gps_widget: Control
+var _wipers: Array[Node3D] = []
+var _wiper_phase: float = 0.0
 var _bd_flag_pivot: Node3D
 var _flag_phase: float = 0.0
 var _hands: Array[Node3D] = []
@@ -94,6 +98,8 @@ var dipper_active: bool = false
 var indicator_mode: int = 0 # 0=OFF, 1=LEFT, 2=RIGHT, 3=HAZARD
 var door_open: bool = false
 var handbrake_on: bool = false
+var wipers_on: bool = false
+var fuel: float = 92.0
 var damage: float = 0.0 # 0.0 to 100.0
 
 # Inputs (from HUD touch/steering wheel)
@@ -169,6 +175,8 @@ func _setup_model_parts() -> void:
 			_hands.append(h)
 	_build_driver()
 	_build_live_dash_cluster()
+	_build_dash_gps()
+	_build_cockpit_wipers()
 	_build_gear_shifter()
 	_build_hanging_bd_flag()
 	# Warm cabin fill so the interior is not tinted by the sky.
@@ -227,6 +235,63 @@ func _build_live_dash_cluster() -> void:
 	hood.position = Vector3(0.659, 1.892, -4.055)
 	hood.rotation_degrees = Vector3(-12.0, 0.0, 0.0)
 	add_child(hood)
+
+## Embedded In-Dash GPS Navigation Screen (matches Image 1 BUSSID center-left dashboard GPS!)
+func _build_dash_gps() -> void:
+	_gps_vp = SubViewport.new()
+	_gps_vp.size = Vector2i(192, 128)
+	_gps_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	add_child(_gps_vp)
+
+	var gps_script: Script = load("res://scripts/dash_gps.gd") as Script
+	_gps_widget = Control.new()
+	_gps_widget.set_script(gps_script)
+	_gps_widget.size = Vector2(192.0, 128.0)
+	_gps_vp.add_child(_gps_widget)
+
+	var bezel_mat := StandardMaterial3D.new()
+	bezel_mat.albedo_color = Color(0.08, 0.09, 0.11)
+	bezel_mat.roughness = 0.45
+
+	var frame := MeshInstance3D.new()
+	var fm := BoxMesh.new(); fm.size = Vector3(0.28, 0.19, 0.032)
+	frame.mesh = fm; frame.material_override = bezel_mat
+	frame.position = Vector3(0.06, 1.77, -4.02)
+	frame.rotation_degrees = Vector3(-18.0, 14.0, 0.0)
+	frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(frame)
+
+	var screen := MeshInstance3D.new()
+	var qm := QuadMesh.new(); qm.size = Vector2(0.245, 0.16)
+	screen.mesh = qm
+	var smat := StandardMaterial3D.new()
+	smat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	smat.albedo_texture = _gps_vp.get_texture()
+	screen.material_override = smat
+	screen.position = Vector3(0.0, 0.0, 0.018)
+	frame.add_child(screen)
+
+## Twin swept matte-black windshield wipers across bottom windshield (Image 1!)
+func _build_cockpit_wipers() -> void:
+	var w_mat := StandardMaterial3D.new()
+	w_mat.albedo_color = Color(0.06, 0.06, 0.07)
+	w_mat.roughness = 0.55; w_mat.metallic = 0.35
+	for wx in [-0.46, 0.38]:
+		var piv := Node3D.new()
+		piv.position = Vector3(float(wx), 1.88, -4.23)
+		add_child(piv)
+		var arm := MeshInstance3D.new()
+		var am := BoxMesh.new(); am.size = Vector3(0.018, 0.56, 0.016)
+		arm.mesh = am; arm.material_override = w_mat
+		arm.position = Vector3(0.0, 0.28, 0.0)
+		piv.add_child(arm)
+		var blade := MeshInstance3D.new()
+		var bm := BoxMesh.new(); bm.size = Vector3(0.024, 0.64, 0.022)
+		blade.mesh = bm; blade.material_override = w_mat
+		blade.position = Vector3(0.0, 0.34, -0.012)
+		piv.add_child(blade)
+		piv.rotation.z = -1.25
+		_wipers.append(piv)
 
 ## Real articulated H-gate Gear Shifter Lever that moves into R / N / 1..5!
 func _build_gear_shifter() -> void:
@@ -570,6 +635,20 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset_bus"):
 		reset_and_repair()
 
+	# Animate twin windshield wipers smoothly when wipers_on!
+	if not _wipers.is_empty():
+		if wipers_on:
+			_wiper_phase += delta * 4.2
+			var ang: float = -1.25 + (sin(_wiper_phase) * 0.5 + 0.5) * 1.15
+			for w in _wipers:
+				w.rotation.z = lerpf(w.rotation.z, ang, minf(1.0, delta * 14.0))
+		else:
+			for w in _wipers:
+				w.rotation.z = lerpf(w.rotation.z, -1.28, minf(1.0, delta * 5.0))
+
+	if engine_on and _speed_kmh > 1.0:
+		fuel = maxf(0.0, fuel - delta * (0.018 + _speed_kmh * 0.00055))
+
 	var state_dict := {
 		"speed_kmh": _speed_kmh,
 		"gear": gear,
@@ -582,17 +661,24 @@ func _physics_process(delta: float) -> void:
 		"blink_on": _blink_on,
 		"door_open": door_open,
 		"handbrake": handbrake_on,
+		"wipers_on": wipers_on,
+		"fuel": fuel,
 		"damage": damage,
 		"max_speed": max_gear_spd,
 		"pos": global_position,
 		"yaw": rotation.y,
 	}
-	# Update live dashboard instrument cluster cleanly (~10 Hz, ONLY redraw when needed!)
+	# Update live dashboard instrument cluster + embedded GPS (~10 Hz, minimal GPU cost!)
 	_dash_tick = (_dash_tick + 1) % 6
-	if _dash_widget and _dash_tick == 0 and _dash_widget.has_method("update_state"):
-		_dash_widget.call("update_state", state_dict)
-		if _dash_vp:
-			_dash_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	if _dash_tick == 0:
+		if _dash_widget and _dash_widget.has_method("update_state"):
+			_dash_widget.call("update_state", state_dict)
+			if _dash_vp:
+				_dash_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		if _gps_widget and _gps_widget.has_method("update_nav"):
+			_gps_widget.call("update_nav", global_position, rotation.y)
+			if _gps_vp:
+				_gps_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 	state_updated.emit(state_dict)
 
@@ -790,6 +876,9 @@ func toggle_handbrake() -> void:
 	handbrake_on = not handbrake_on
 	if sfx_brake:
 		sfx_brake.play()
+
+func toggle_wipers() -> void:
+	wipers_on = not wipers_on
 
 func set_touch_controls(throttle: float, brake_val: float, steer: float) -> void:
 	touch_throttle = clampf(throttle, 0.0, 1.0)
