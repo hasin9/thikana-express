@@ -33,6 +33,7 @@ var active_stop_idx: int = -1
 var _stop_boarded: Array[bool] = []
 var _sig_fined: Array[bool] = []
 var _last_stop_hint_time: float = -10.0
+var _last_auto_lamps: bool = false
 
 var _bus: BusController
 var _highway: HighwayBuilder
@@ -105,6 +106,8 @@ func start_trip() -> void:
 	_reset_route_flags()
 	if _highway:
 		_highway.reset_stops()
+		if _highway.npc_node and _highway.npc_node.has_method("reset_all"):
+			_highway.npc_node.call("reset_all", 6)
 	if _bus:
 		if _bus.has_method("reset_to_start"):
 			_bus.call("reset_to_start")
@@ -126,9 +129,10 @@ func return_to_menu() -> void:
 func set_env_preset(preset_key: String) -> void:
 	if _highway:
 		_highway.set_environment_preset(preset_key)
-	var p: Dictionary = DhakaRoute.ENV_PRESETS[preset_key]
-	if _bus and _bus.has_method("set_auto_headlights"):
-		_bus.call("set_auto_headlights", bool(p["lamps_on"]))
+		var lamps: bool = _highway.are_lamps_on()
+		_last_auto_lamps = lamps
+		if _bus and _bus.has_method("set_auto_headlights"):
+			_bus.call("set_auto_headlights", lamps)
 
 func cycle_env() -> String:
 	var cur: String = _highway.get_current_env() if _highway else "day"
@@ -195,6 +199,8 @@ func _on_bus_door_toggled(is_open: bool) -> void:
 			boarding = true
 			board_timer = 0.0
 			active_stop_idx = near_idx
+			if _highway and _highway.npc_node and _highway.npc_node.has_method("start_boarding"):
+				_highway.npc_node.call("start_boarding", near_idx)
 			var st: Dictionary = DhakaRoute.STOPS[near_idx]
 			toast_requested.emit("%s - Boarding passengers..." % String(st["name"]), "stop", 2.2)
 
@@ -241,6 +247,11 @@ func _process(delta: float) -> void:
 	sim_time += delta
 	if _highway:
 		_highway.sim_time = sim_time
+		var cur_lamps: bool = _highway.are_lamps_on()
+		if cur_lamps != _last_auto_lamps:
+			_last_auto_lamps = cur_lamps
+			if _bus and _bus.has_method("set_auto_headlights"):
+				_bus.call("set_auto_headlights", cur_lamps)
 
 	if mode != "playing" or _bus == null:
 		return
@@ -326,6 +337,7 @@ func _process(delta: float) -> void:
 		"board_pct": board_pct,
 		"board_stop_name": String(DhakaRoute.STOPS[active_stop_idx]["name"]) if active_stop_idx > 0 else "",
 		"signal_banner": sig_banner,
+		"env_label": _highway.get_env_label() if _highway else "AUTO",
 		"sim_time": sim_time,
 		"stop_boarded": _stop_boarded.duplicate(),
 		"safety": maxi(0, 100 - bumps * 7 - violations * 12),

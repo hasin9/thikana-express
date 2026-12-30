@@ -49,9 +49,29 @@ const BILLBOARDS: Array = [
 	{"bg": Color(0.12, 0.23, 0.54), "fg": Color(1.0, 1.0, 1.0), "t1": "DRIVE SAFE", "t2": "THIKANA EXPRESS"},
 ]
 
-const ENV_ORDER: Array[String] = ["day", "sunset", "night", "rain"]
+const ENV_ORDER: Array[String] = ["auto", "day", "sunset", "night", "rain"]
+
+const AUTO_CYCLE_SECONDS: float = 180.0 # Full Dhaka day -> sunset -> night -> dawn cycle!
 
 const ENV_PRESETS: Dictionary = {
+	"auto": {
+		"label": "AUTO",
+		"sky_top": Color(0.18, 0.50, 0.86),
+		"sky_horizon": Color(0.74, 0.85, 0.94),
+		"ground_bottom": Color(0.18, 0.26, 0.16),
+		"ground_horizon": Color(0.58, 0.66, 0.64),
+		"sun_color": Color(1.0, 0.96, 0.88),
+		"sun_energy": 1.25,
+		"sun_pitch_deg": -48.0,
+		"sun_yaw_deg": 35.0,
+		"amb_color": Color(0.72, 0.80, 0.90),
+		"amb_energy": 0.55,
+		"fog_color": Color(0.78, 0.84, 0.86),
+		"fog_density": 0.0028,
+		"night": false,
+		"lamps_on": false,
+		"rain": false,
+	},
 	"day": {
 		"label": "DAY",
 		"sky_top": Color(0.18, 0.50, 0.86),
@@ -135,3 +155,64 @@ static func get_signal_state(sig_idx: int, sim_time: float) -> String:
 	if cyc < 11.5:
 		return "yellow"
 	return "green"
+
+## Smoothly interpolates Day -> Sunset -> Night -> Dawn from normalized day phase [0..1).
+## 0.00 = midnight, 0.25 = 06:00 sunrise, 0.50 = 12:00 noon, 0.75 = 18:00 sunset.
+static func sample_auto_env(day_phase: float) -> Dictionary:
+	var p: float = fposmod(day_phase, 1.0)
+	var day_p: Dictionary = ENV_PRESETS["day"]
+	var set_p: Dictionary = ENV_PRESETS["sunset"]
+	var ngt_p: Dictionary = ENV_PRESETS["night"]
+
+	var a: Dictionary
+	var b: Dictionary
+	var t: float = 0.0
+
+	if p < 0.20:
+		a = ngt_p; b = ngt_p; t = 0.0
+	elif p < 0.29:
+		a = ngt_p; b = set_p; t = (p - 0.20) / 0.09
+	elif p < 0.37:
+		a = set_p; b = day_p; t = (p - 0.29) / 0.08
+	elif p < 0.68:
+		a = day_p; b = day_p; t = 0.0
+	elif p < 0.77:
+		a = day_p; b = set_p; t = (p - 0.68) / 0.09
+	elif p < 0.85:
+		a = set_p; b = ngt_p; t = (p - 0.77) / 0.08
+	else:
+		a = ngt_p; b = ngt_p; t = 0.0
+
+	# Smooth sun arc across the sky
+	var sun_elev: float = sin((p - 0.25) * TAU) # -1 midnight, +1 noon
+	var pitch_deg: float = -clampf(sun_elev * 68.0 + 12.0, 12.0, 74.0)
+	var yaw_deg: float = lerpf(-65.0, 65.0, p)
+
+	var night_factor: float = clampf((0.20 - sun_elev) / 0.45, 0.0, 1.0)
+	var lamps_on: bool = night_factor > 0.36
+	var is_night: bool = night_factor > 0.56
+
+	var total_mins: int = int(p * 1440.0) % 1440
+	var hh: int = total_mins / 60
+	var mm: int = total_mins % 60
+	var clock_str: String = "%02d:%02d" % [hh, mm]
+
+	return {
+		"label": "AUTO %s" % clock_str,
+		"clock": clock_str,
+		"sky_top": (a["sky_top"] as Color).lerp(b["sky_top"] as Color, t),
+		"sky_horizon": (a["sky_horizon"] as Color).lerp(b["sky_horizon"] as Color, t),
+		"ground_bottom": (a["ground_bottom"] as Color).lerp(b["ground_bottom"] as Color, t),
+		"ground_horizon": (a["ground_horizon"] as Color).lerp(b["ground_horizon"] as Color, t),
+		"sun_color": (a["sun_color"] as Color).lerp(b["sun_color"] as Color, t),
+		"sun_energy": lerpf(float(a["sun_energy"]), float(b["sun_energy"]), t),
+		"sun_pitch_deg": pitch_deg,
+		"sun_yaw_deg": yaw_deg,
+		"amb_color": (a["amb_color"] as Color).lerp(b["amb_color"] as Color, t),
+		"amb_energy": lerpf(float(a["amb_energy"]), float(b["amb_energy"]), t),
+		"fog_color": (a["fog_color"] as Color).lerp(b["fog_color"] as Color, t),
+		"fog_density": lerpf(float(a["fog_density"]), float(b["fog_density"]), t),
+		"night": is_night,
+		"lamps_on": lamps_on,
+		"rain": false,
+	}

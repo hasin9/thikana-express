@@ -7,7 +7,8 @@
 ### আপনার সকল আসল 3D মডেল (`assets/models/`)
 - **বাস:** `Thikana_Express_bus.glb` (Door, SteeringWheel, Hand_R/L, Wheel_FL/FR/RL/RR অ্যানিমেশনসহ)
 - **ড্রাইভার ও স্টপেজের যাত্রী:** `driver.glb` (স্টিয়ারিং ধরে ও গিয়ার বদলায়; ট্রাফিকের রাইডার এবং বাস স্টপের যাত্রী হিসেবেও ব্যবহৃত)
-- **১১টি AI ট্রাফিক 3D মডেল (`assets/models/traffic/`):** `rickshaw.glb`, `cng.glb`, `car.glb`, `corx.glb`, `e180.glb`, `cross.glb`, `police.glb`, `fuso.glb`, `btruck.glb`, `truck.glb`, `ena.glb`
+- **১২টি AI ট্রাফিক 3D মডেল (`assets/models/traffic/`):** `bike.glb` (আর্টিকুলেটেড চাকা, স্টিয়ারিং হ্যান্ডেল ও নাইট হেডলাইট), `rickshaw.glb`, `cng.glb`, `car.glb`, `corx.glb`, `e180.glb`, `cross.glb`, `police.glb`, `fuso.glb`, `btruck.glb`, `truck.glb`, `ena.glb` — **প্রত্যেকটি গাড়ির চাকা স্পিড অনুযায়ী ঘোরে!**
+- **৭টি আর্টিকুলেটেড NPC (`assets/models/npcs/`):** `npc_01..06.glb` (ফুটপাতে হাত-পা নাড়িয়ে হাঁটে, বাস স্টপে দাঁড়ায়, দরজা খুললে হেঁটে বাসে ওঠে এবং ভেতরের ১২টি সিটে বসে থাকে) এবং `npc_helper.glb` (হলুদ ভেস্ট ও সবুজ ক্যাপ পরা **বাস হেলপার**, দরজায় দাঁড়িয়ে যাত্রী ডাকে!)
 
 ### ঢাকা বাস সিমুলেটর গেমপ্লে (মার্জ করা হয়েছে `bus.html` থেকে)
 - **উত্তরা → মতিঝিল রুট (~২.৬ কিমি, ৬-লেন ২৭মি ঢাকা এভিনিউ, বাম-ঘেঁষে ড্রাইভিং)**

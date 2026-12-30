@@ -12,10 +12,11 @@ class_name HighwayBuilder
 ## - 4 Weather/Time presets (day, sunset, night, rain) + 3D rain streaks
 ## All static geometry is chunk-batched into MultiMeshes for smooth mobile FPS.
 
-@export var env_preset: String = "day"
+@export var env_preset: String = "auto"
 
 var sim_time: float = 0.0
 var traffic_node: Node3D
+var npc_node: Node3D
 var _world_env: WorldEnvironment
 var _sun: DirectionalLight3D
 var _bus: Node3D
@@ -24,7 +25,7 @@ var _bus: Node3D
 var _batches: Dictionary = {}
 var _metro_trains: Array[Dictionary] = []
 var _signal_lamps: Array[Dictionary] = []   # [{red, yellow, green}]
-var _stop_visuals: Array[Dictionary] = []   # [{bay, passengers}]
+var _stop_visuals: Array[Dictionary] = []   # [{bay}]
 var _bld_day_mats: Array[StandardMaterial3D] = []
 var _bld_night_mats: Array[StandardMaterial3D] = []
 var _bld_nodes: Array[Dictionary] = []      # [{mesh, style}]
@@ -40,7 +41,11 @@ var _mat_off_yel: StandardMaterial3D
 var _mat_on_grn: StandardMaterial3D
 var _mat_off_grn: StandardMaterial3D
 
-var _current_env: String = "day"
+var _current_env: String = "auto"
+var _auto_mode: bool = true
+var _day_phase: float = 0.42 # Start at pleasant Dhaka morning (~10:00 AM)
+var _auto_tick: float = 0.0
+var _auto_label: String = "AUTO 10:05"
 var _is_night: bool = false
 var _lamps_on: bool = false
 var _is_rain: bool = false
@@ -67,6 +72,12 @@ func _ready() -> void:
 	traffic_node.name = "Traffic"
 	traffic_node.set_script(traffic_script)
 	add_child(traffic_node)
+
+	var npc_script: Script = load("res://scripts/npc_manager.gd") as Script
+	npc_node = Node3D.new()
+	npc_node.name = "NPCs"
+	npc_node.set_script(npc_script)
+	add_child(npc_node)
 
 	set_environment_preset(env_preset)
 
@@ -649,15 +660,9 @@ func _build_bus_stops() -> void:
 	var bay_mesh := QuadMesh.new()
 	bay_mesh.size = Vector2(5.2, 18.0)
 
-	# Reuse user's real 3D human model (driver.glb) as waiting passengers at every stop!
-	var person_src: Node3D = (load("res://assets/models/driver.glb") as PackedScene).instantiate()
-	var body_mesh: Mesh = (person_src.find_child("Body", true, false) as MeshInstance3D).mesh
-	var head_mesh: Mesh = (person_src.find_child("Head", true, false) as MeshInstance3D).mesh
-	person_src.free()
-
 	for idx in range(DhakaRoute.STOPS.size()):
 		if idx == 0:
-			_stop_visuals.append({"bay": null, "passengers": null})
+			_stop_visuals.append({"bay": null})
 			continue
 		var st: Dictionary = DhakaRoute.STOPS[idx]
 		var sz: float = float(st["z"])
@@ -682,7 +687,7 @@ func _build_bus_stops() -> void:
 			var pil := MeshInstance3D.new()
 			pil.mesh = pil_mesh
 			pil.material_override = pillar_mat
-			pil.position = Vector3(-16.1, 1.65, sz + pz)
+			pil.position = Vector3(-16.1, 1.65, sz + float(pz))
 			add_child(pil)
 
 		# Stop signboard facing oncoming bus
@@ -704,30 +709,7 @@ func _build_bus_stops() -> void:
 		slbl.position = Vector3(-14.2, 4.35, sz + 0.11)
 		add_child(slbl)
 
-		# Waiting passengers using driver.glb meshes
-		var pax_group := Node3D.new()
-		var pax_count: int = mini(6, int(st["pax_wait"]))
-		for p_i in range(pax_count):
-			var p_root := Node3D.new()
-			var p_z := sz - 3.6 + float(p_i) * 1.45
-			p_root.position = Vector3(-14.2, 0.22, p_z)
-			p_root.rotation_degrees.y = 90.0 # face the road
-			var bm := MeshInstance3D.new()
-			bm.mesh = body_mesh
-			bm.position = Vector3(0.0, 0.78, 0.0)
-			bm.visibility_range_end = 130.0
-			bm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			p_root.add_child(bm)
-			var hm := MeshInstance3D.new()
-			hm.mesh = head_mesh
-			hm.position = Vector3(0.0, 0.78, 0.0)
-			hm.visibility_range_end = 130.0
-			hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			p_root.add_child(hm)
-			pax_group.add_child(p_root)
-		add_child(pax_group)
-
-		_stop_visuals.append({"bay": bay, "passengers": pax_group})
+		_stop_visuals.append({"bay": bay})
 
 func _build_traffic_signals() -> void:
 	var pole_mat := _make_mat(Color(0.32, 0.34, 0.38), 0.55)
@@ -838,6 +820,16 @@ func _process(delta: float) -> void:
 	if _rain_particles and _bus:
 		_rain_particles.global_position = _bus.global_position + Vector3(0.0, 14.0, -8.0)
 
+	# Smooth Auto Day/Night cycle progression!
+	if _auto_mode:
+		_day_phase = fposmod(_day_phase + delta / DhakaRoute.AUTO_CYCLE_SECONDS, 1.0)
+		_auto_tick += delta
+		if _auto_tick >= 0.25:
+			_auto_tick = 0.0
+			var sampled: Dictionary = DhakaRoute.sample_auto_env(_day_phase)
+			_auto_label = String(sampled["label"])
+			_apply_env_dict(sampled)
+
 # --- Public API called by GameManager ---
 
 func mark_stop_boarded(idx: int, boarded: bool) -> void:
@@ -846,8 +838,6 @@ func mark_stop_boarded(idx: int, boarded: bool) -> void:
 	var sv: Dictionary = _stop_visuals[idx]
 	if sv["bay"]:
 		(sv["bay"] as Node3D).visible = not boarded
-	if sv["passengers"]:
-		(sv["passengers"] as Node3D).visible = not boarded
 
 func reset_stops() -> void:
 	for i in range(1, _stop_visuals.size()):
@@ -857,10 +847,20 @@ func set_environment_preset(preset_key: String) -> void:
 	if not DhakaRoute.ENV_PRESETS.has(preset_key):
 		return
 	_current_env = preset_key
-	var p: Dictionary = DhakaRoute.ENV_PRESETS[preset_key]
-	_is_night = bool(p["night"])
-	_lamps_on = bool(p["lamps_on"])
-	_is_rain = bool(p["rain"])
+	_auto_mode = (preset_key == "auto")
+	if _auto_mode:
+		var sampled: Dictionary = DhakaRoute.sample_auto_env(_day_phase)
+		_auto_label = String(sampled["label"])
+		_apply_env_dict(sampled)
+	else:
+		var p: Dictionary = DhakaRoute.ENV_PRESETS[preset_key]
+		_auto_label = String(p["label"])
+		_apply_env_dict(p)
+
+func _apply_env_dict(p: Dictionary) -> void:
+	var new_night: bool = bool(p["night"])
+	var new_lamps: bool = bool(p["lamps_on"])
+	var new_rain: bool = bool(p["rain"])
 
 	if _world_env and _world_env.environment:
 		var env := _world_env.environment
@@ -880,29 +880,40 @@ func set_environment_preset(preset_key: String) -> void:
 		_sun.light_energy = float(p["sun_energy"])
 		_sun.rotation_degrees = Vector3(float(p["sun_pitch_deg"]), float(p["sun_yaw_deg"]), 0.0)
 
-	# Switch building facade day/night lit windows
-	for item in _bld_nodes:
-		var m: MeshInstance3D = item["mesh"]
-		var st: int = int(item["style"])
-		m.material_override = _bld_night_mats[st] if _is_night else _bld_day_mats[st]
+	# Switch building facade day/night lit windows only when state changes
+	if new_night != _is_night:
+		_is_night = new_night
+		for item in _bld_nodes:
+			var m: MeshInstance3D = item["mesh"]
+			var st: int = int(item["style"])
+			m.material_override = _bld_night_mats[st] if _is_night else _bld_day_mats[st]
 
-	# Toggle street lamp glow & warm pools
-	if _lamps_on:
-		_lamp_bulb_mat.albedo_color = Color(1.0, 0.90, 0.52)
-		_lamp_bulb_mat.emission_enabled = true
-		_lamp_bulb_mat.emission = Color(1.0, 0.85, 0.42)
-		_lamp_bulb_mat.emission_energy_multiplier = 2.6
-	else:
-		_lamp_bulb_mat.albedo_color = Color(0.55, 0.55, 0.58)
-		_lamp_bulb_mat.emission_enabled = false
-	for pool in _lamp_pools:
-		pool.visible = _lamps_on
+	# Toggle street lamp glow, warm pools & vehicle headlights only when state changes
+	if new_lamps != _lamps_on:
+		_lamps_on = new_lamps
+		if _lamps_on:
+			_lamp_bulb_mat.albedo_color = Color(1.0, 0.90, 0.52)
+			_lamp_bulb_mat.emission_enabled = true
+			_lamp_bulb_mat.emission = Color(1.0, 0.85, 0.42)
+			_lamp_bulb_mat.emission_energy_multiplier = 2.6
+		else:
+			_lamp_bulb_mat.albedo_color = Color(0.55, 0.55, 0.58)
+			_lamp_bulb_mat.emission_enabled = false
+		for pool in _lamp_pools:
+			pool.visible = _lamps_on
+		if traffic_node and traffic_node.has_method("set_lights_on"):
+			traffic_node.call("set_lights_on", _lamps_on)
 
-	if _rain_particles:
-		_rain_particles.emitting = _is_rain
-
-	if traffic_node and traffic_node.has_method("set_lights_on"):
-		traffic_node.call("set_lights_on", _lamps_on)
+	if new_rain != _is_rain:
+		_is_rain = new_rain
+		if _rain_particles:
+			_rain_particles.emitting = _is_rain
 
 func get_current_env() -> String:
 	return _current_env
+
+func get_env_label() -> String:
+	return _auto_label
+
+func are_lamps_on() -> bool:
+	return _lamps_on

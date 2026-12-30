@@ -269,9 +269,9 @@ func _build_trip_strip() -> void:
 	row2.add_child(route_lbl)
 
 	_btn_weather = Button.new()
-	_btn_weather.text = "DAY"
+	_btn_weather.text = "AUTO"
 	_btn_weather.focus_mode = Control.FOCUS_NONE
-	_btn_weather.custom_minimum_size = Vector2(68.0, 24.0)
+	_btn_weather.custom_minimum_size = Vector2(86.0, 24.0)
 	_btn_weather.add_theme_font_size_override("font_size", 10)
 	_apply_all_states(_btn_weather, _style_idle)
 	_btn_weather.pressed.connect(_on_weather_cycle_pressed)
@@ -428,8 +428,8 @@ func _build_title_modal() -> void:
 		var eb := Button.new()
 		eb.text = String(DhakaRoute.ENV_PRESETS[env_key]["label"])
 		eb.focus_mode = Control.FOCUS_NONE
-		eb.custom_minimum_size = Vector2(82.0, 36.0)
-		_apply_all_states(eb, _style_active_green if env_key == "day" else _style_idle)
+		eb.custom_minimum_size = Vector2(72.0, 36.0)
+		_apply_all_states(eb, _style_active_green if env_key == "auto" else _style_idle)
 		eb.pressed.connect(_on_env_chip_pressed.bind(env_key))
 		env_row.add_child(eb)
 		_env_chips[env_key] = eb
@@ -623,6 +623,8 @@ func _on_metrics_updated(m: Dictionary) -> void:
 		_lbl_dist.text = "%dm" % int(m.get("next_stop_dist", 0))
 	if _route_bar:
 		_route_bar.value = float(m.get("progress", 0.0)) * 100.0
+	if _btn_weather and m.has("env_label"):
+		_btn_weather.text = String(m["env_label"])
 
 	if minimap:
 		var boarded_arr: Array[bool] = []

@@ -1,45 +1,50 @@
 extends Node3D
-## AI Traffic using ALL 11 real 3D GLB models from assets/models/traffic/
-## plus seated human riders from driver.glb!
-## Adapted for the 27m 6-lane Dhaka avenue (keep-left Bangladesh driving):
+## AI Traffic using ALL 12 real 3D GLB models (11 original + new articulated bike.glb!)
+## plus seated human riders from driver.glb AND spinning wheels on EVERY vehicle!
 ## - Stops smoothly for red traffic lights on player carriageway
 ## - Yields out of the bus's path when player blows the horn
-## - Night/rain headlight glow quads toggled with environment preset
+## - Bike steers its real ForkPivot/handlebar left & right when changing lanes!
+## - Night/rain headlight glow quads + real bike SpotLight3D toggled automatically
 
-# mass kg, cruise km/h, accel m/s2, model yaw deg, length m, horn pitch
+# mass kg, cruise km/h, accel m/s2, model yaw deg, length m, horn pitch, wheel_radius_m, is_three_wheeler
 const KINDS := {
-	"rickshaw": [200.0, 12.0, 0.5, 180.0, 2.5, 2.1],
-	"cng": [550.0, 36.0, 1.4, 90.0, 2.6, 1.5],
-	"car": [1200.0, 58.0, 2.4, 180.0, 4.4, 1.15],
-	"corx": [1200.0, 56.0, 2.3, 180.0, 4.4, 1.2],
-	"e180": [1300.0, 62.0, 2.6, 180.0, 4.6, 1.1],
-	"cross": [1500.0, 64.0, 2.7, 180.0, 4.5, 1.05],
-	"police": [2100.0, 54.0, 2.0, 90.0, 5.2, 1.3],
-	"fuso": [4500.0, 44.0, 1.1, 180.0, 5.9, 0.9],
-	"btruck": [12000.0, 40.0, 0.8, 180.0, 8.5, 0.75],
-	"truck": [15000.0, 42.0, 0.7, 180.0, 13.7, 0.7],
-	"ena": [11000.0, 52.0, 1.0, 180.0, 12.0, 0.85],
+	"bike":     [180.0, 46.0, 3.0,   0.0, 2.05, 1.95, 0.31, false],
+	"rickshaw": [200.0, 12.0, 0.5, 180.0, 2.50, 2.10, 0.34, true],
+	"cng":      [550.0, 36.0, 1.4,  90.0, 2.60, 1.50, 0.28, true],
+	"car":     [1200.0, 58.0, 2.4, 180.0, 4.40, 1.15, 0.33, false],
+	"corx":    [1200.0, 56.0, 2.3, 180.0, 4.40, 1.20, 0.33, false],
+	"e180":    [1300.0, 62.0, 2.6, 180.0, 4.60, 1.10, 0.33, false],
+	"cross":   [1500.0, 64.0, 2.7, 180.0, 4.50, 1.05, 0.35, false],
+	"police":  [2100.0, 54.0, 2.0,  90.0, 5.20, 1.30, 0.35, false],
+	"fuso":    [4500.0, 44.0, 1.1, 180.0, 5.90, 0.90, 0.42, false],
+	"btruck": [12000.0, 40.0, 0.8, 180.0, 8.50, 0.75, 0.48, false],
+	"truck":  [15000.0, 42.0, 0.7, 180.0, 13.70, 0.70, 0.52, false],
+	"ena":    [11000.0, 52.0, 1.0, 180.0, 12.00, 0.85, 0.48, false],
 }
 
 # Seated rider per vehicle: hip position and hand height/reach
 const RIDERS := {
 	"rickshaw": [Vector3(0.0, 0.92, -0.02), Vector3(0.22, 1.05, -0.52)],
-	"cng": [Vector3(0.0, 0.62, -0.45), Vector3(0.2, 0.95, -0.88)],
-	"car": [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.5)],
-	"corx": [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.5)],
-	"e180": [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.5)],
-	"cross": [Vector3(0.4, 0.8, -0.05), Vector3(0.17, 1.07, -0.5)],
-	"police": [Vector3(0.42, 0.95, -0.5), Vector3(0.17, 1.22, -0.95)],
+	"cng":      [Vector3(0.0, 0.62, -0.45), Vector3(0.20, 0.95, -0.88)],
+	"car":      [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.50)],
+	"corx":     [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.50)],
+	"e180":     [Vector3(0.38, 0.68, -0.05), Vector3(0.17, 0.95, -0.50)],
+	"cross":    [Vector3(0.40, 0.80, -0.05), Vector3(0.17, 1.07, -0.50)],
+	"police":   [Vector3(0.42, 0.95, -0.50), Vector3(0.17, 1.22, -0.95)],
 }
 
 var _cars: Array[RigidBody3D] = []
 var _headlights: Array[Node3D] = []
+var _bike_spots: Array[Dictionary] = [] # [{mat, spot}]
 var _bus: Node3D
 var _highway: HighwayBuilder
 var _driver: Node3D
 var _horn: AudioStream
 var _lights_on: bool = false
 var _hl_mat: StandardMaterial3D
+var _wheel_rubber_mat: StandardMaterial3D
+var _wheel_alloy_mat: StandardMaterial3D
+var _wheel_spoke_mat: StandardMaterial3D
 
 func _ready() -> void:
 	_highway = get_parent() as HighwayBuilder
@@ -51,34 +56,166 @@ func _ready() -> void:
 	_hl_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_hl_mat.albedo_color = Color(1.0, 0.95, 0.72)
 
-	# Iconic Dhaka traffic lineup — ALL 11 user 3D models active on the avenue!
-	# side = +1 -> player carriageway (X < 0, moving toward -Z)
-	# side = -1 -> oncoming carriageway (X > 0, moving toward +Z)
+	_wheel_rubber_mat = StandardMaterial3D.new()
+	_wheel_rubber_mat.albedo_color = Color(0.08, 0.09, 0.10)
+	_wheel_rubber_mat.roughness = 0.92
+
+	_wheel_alloy_mat = StandardMaterial3D.new()
+	_wheel_alloy_mat.albedo_color = Color(0.32, 0.35, 0.40)
+	_wheel_alloy_mat.metallic = 0.78
+	_wheel_alloy_mat.roughness = 0.32
+
+	_wheel_spoke_mat = StandardMaterial3D.new()
+	_wheel_spoke_mat.albedo_color = Color(0.84, 0.87, 0.92)
+	_wheel_spoke_mat.metallic = 0.85
+	_wheel_spoke_mat.roughness = 0.22
+
+	# Iconic Dhaka traffic lineup — ALL 12 real 3D models active (including new bike.glb!)
 	var plan: Array = [
-		["rickshaw", 1, -26.0, 0],
-		["cng", 1, -48.0, 1],
-		["police", 1, -78.0, 2],
-		["car", -1, -34.0, 0],
-		["ena", -1, -68.0, 1],
-		["rickshaw", -1, -95.0, 2],
-		["corx", 1, -118.0, 2],
-		["fuso", 1, -150.0, 1],
-		["cng", -1, -135.0, 1],
-		["e180", 1, -188.0, 2],
-		["btruck", -1, -210.0, 1],
-		["cross", -1, -172.0, 0],
-		["truck", 1, -245.0, 0],
+		["bike",     1,  -20.0, 2],
+		["rickshaw", 1,  -28.0, 0],
+		["cng",      1,  -48.0, 1],
+		["police",   1,  -78.0, 2],
+		["bike",    -1,  -26.0, 0],
+		["car",     -1,  -38.0, 0],
+		["ena",     -1,  -70.0, 1],
+		["rickshaw",-1,  -95.0, 2],
+		["corx",     1, -118.0, 2],
+		["fuso",     1, -150.0, 1],
+		["cng",     -1, -135.0, 1],
+		["bike",     1, -162.0, 2],
+		["e180",     1, -190.0, 2],
+		["btruck",  -1, -210.0, 1],
+		["cross",   -1, -172.0, 0],
+		["truck",    1, -245.0, 0],
 		["rickshaw", 1, -295.0, 0],
-		["cng", 1, -330.0, 1],
-		["ena", 1, -390.0, 1],
-		["car", 1, -430.0, 2],
-		["truck", -1, -460.0, 1],
-		["cross", 1, -510.0, 2],
-		["cng", -1, -545.0, 1],
+		["bike",    -1, -312.0, 0],
+		["cng",      1, -330.0, 1],
+		["ena",      1, -390.0, 1],
+		["car",      1, -430.0, 2],
+		["truck",   -1, -460.0, 1],
+		["cross",    1, -510.0, 2],
 	]
 	for p in plan:
 		_spawn(String(p[0]), int(p[1]), float(p[2]), int(p[3]))
 	_driver.free()
+
+func _make_spinning_disc_wheel(radius: float, is_spoke_only: bool) -> Node3D:
+	var pivot := Node3D.new()
+	var tire_m := CylinderMesh.new()
+	tire_m.top_radius = radius
+	tire_m.bottom_radius = radius
+	tire_m.height = 0.055 if is_spoke_only else 0.075
+	tire_m.radial_segments = 16
+	var tire := MeshInstance3D.new()
+	tire.mesh = tire_m
+	tire.rotation_degrees.z = 90.0
+	tire.material_override = _wheel_rubber_mat
+	tire.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pivot.add_child(tire)
+
+	var rim_m := CylinderMesh.new()
+	rim_m.top_radius = radius * 0.62
+	rim_m.bottom_radius = radius * 0.62
+	rim_m.height = 0.068 if is_spoke_only else 0.088
+	rim_m.radial_segments = 12
+	var rim := MeshInstance3D.new()
+	rim.mesh = rim_m
+	rim.rotation_degrees.z = 90.0
+	rim.material_override = _wheel_alloy_mat
+	rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pivot.add_child(rim)
+
+	# High-contrast cross spokes so rotation is unmistakably visible at speed!
+	var spoke_m := BoxMesh.new()
+	spoke_m.size = Vector3(0.082 if is_spoke_only else 0.102, radius * 1.18, radius * 0.18)
+	for a_deg in [0.0, 60.0, 120.0]:
+		var sp := MeshInstance3D.new()
+		sp.mesh = spoke_m
+		sp.rotation_degrees.x = float(a_deg)
+		sp.material_override = _wheel_spoke_mat
+		sp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pivot.add_child(sp)
+	return pivot
+
+func _attach_wheels(body: Node3D, model: Node3D, kind: String, box_size: Vector3, wheel_r: float, is_three: bool) -> Dictionary:
+	var wheel_nodes: Array[Dictionary] = []
+	var fork_pivot: Node3D = null
+	var fork_base_basis := Basis.IDENTITY
+
+	if kind == "bike":
+		var rw := model.find_child("RearWheel", true, false) as Node3D
+		var fw := model.find_child("FrontWheel", true, false) as Node3D
+		fork_pivot = model.find_child("ForkPivot", true, false) as Node3D
+		if fork_pivot:
+			fork_base_basis = fork_pivot.basis
+		if rw:
+			wheel_nodes.append({"node": rw, "base": rw.basis, "axis": Vector3.RIGHT})
+		if fw:
+			wheel_nodes.append({"node": fw, "base": fw.basis, "axis": Vector3.RIGHT})
+		# Hook up glowing headlight lens + SpotLight3D beam for night!
+		var hl_mesh := model.find_child("HeadlightLens", true, false) as MeshInstance3D
+		var hl_mount := model.find_child("HeadlightMount", true, false) as Node3D
+		var hl_mat: StandardMaterial3D = null
+		if hl_mesh and hl_mesh.mesh:
+			var orig_m := hl_mesh.get_active_material(0)
+			if orig_m is StandardMaterial3D:
+				hl_mat = orig_m.duplicate() as StandardMaterial3D
+				hl_mat.emission_enabled = _lights_on
+				hl_mat.emission = Color(1.0, 0.95, 0.80)
+				hl_mat.emission_energy_multiplier = 4.5 if _lights_on else 0.0
+				hl_mesh.set_surface_override_material(0, hl_mat)
+		var spot: SpotLight3D = null
+		if hl_mount:
+			spot = SpotLight3D.new()
+			spot.light_color = Color(1.0, 0.94, 0.78)
+			spot.light_energy = 4.8
+			spot.spot_range = 20.0
+			spot.spot_angle = 30.0
+			spot.visible = _lights_on
+			hl_mount.add_child(spot)
+		_bike_spots.append({"mat": hl_mat, "spot": spot})
+		return {"wheels": wheel_nodes, "fork": fork_pivot, "fork_base": fork_base_basis}
+
+	if kind == "police":
+		for wn in ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]:
+			var n := model.find_child(wn, true, false) as Node3D
+			if n:
+				wheel_nodes.append({"node": n, "base": n.basis, "axis": Vector3.RIGHT})
+		if wheel_nodes.size() >= 2:
+			return {"wheels": wheel_nodes, "fork": null, "fork_base": Basis.IDENTITY}
+
+	if kind == "ena":
+		for wn in ["WHEEL_FL", "WHEEL_FR", "WHEEL_RL", "WHEEL_RR"]:
+			var n := model.find_child(wn, true, false) as Node3D
+			if n and not (n is MeshInstance3D):
+				wheel_nodes.append({"node": n, "base": n.basis, "axis": Vector3.RIGHT})
+		if wheel_nodes.size() >= 2:
+			return {"wheels": wheel_nodes, "fork": null, "fork_base": Basis.IDENTITY}
+
+	# Fallback that guarantees visible spinning wheels on EVERY remaining GLB!
+	var half_w: float = box_size.x * 0.5 - 0.03
+	var fz: float = -box_size.z * 0.31
+	var rz: float = box_size.z * 0.30
+	if is_three:
+		var front_w := _make_spinning_disc_wheel(wheel_r * 0.88, true)
+		front_w.position = Vector3(0.0, wheel_r * 0.88, -box_size.z * 0.36)
+		body.add_child(front_w)
+		wheel_nodes.append({"node": front_w, "base": front_w.basis, "axis": Vector3.RIGHT})
+		for sx_v in [-half_w, half_w]:
+			var rw_d := _make_spinning_disc_wheel(wheel_r, false)
+			rw_d.position = Vector3(float(sx_v), wheel_r, rz)
+			body.add_child(rw_d)
+			wheel_nodes.append({"node": rw_d, "base": rw_d.basis, "axis": Vector3.RIGHT})
+	else:
+		for wz in [fz, rz]:
+			for sx_v in [-half_w, half_w]:
+				var wd := _make_spinning_disc_wheel(wheel_r, false)
+				wd.position = Vector3(float(sx_v), wheel_r, float(wz))
+				body.add_child(wd)
+				wheel_nodes.append({"node": wd, "base": wd.basis, "axis": Vector3.RIGHT})
+
+	return {"wheels": wheel_nodes, "fork": null, "fork_base": Basis.IDENTITY}
 
 func _spawn(kind: String, side: int, z: float, lane_idx: int) -> void:
 	var k: Array = KINDS[kind]
@@ -121,21 +258,24 @@ func _spawn(kind: String, side: int, z: float, lane_idx: int) -> void:
 	if RIDERS.has(kind):
 		_seat_rider(body, RIDERS[kind][0], RIDERS[kind][1])
 
-	# Lightweight emissive front headlight quads for dusk/night/rain
-	var hl_group := Node3D.new()
-	hl_group.visible = _lights_on
-	var hl_mesh := BoxMesh.new()
-	hl_mesh.size = Vector3(0.24, 0.16, 0.08)
-	var hw := clampf(box.size.x * 0.34, 0.25, 1.0)
-	for s_x in [-hw, hw]:
-		var hm := MeshInstance3D.new()
-		hm.mesh = hl_mesh
-		hm.material_override = _hl_mat
-		hm.position = Vector3(s_x, clampf(box.size.y * 0.36, 0.5, 1.2), -box.size.z * 0.5 - 0.03)
-		hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		hl_group.add_child(hm)
-	body.add_child(hl_group)
-	_headlights.append(hl_group)
+	var w_info := _attach_wheels(body, model, kind, box.size, float(k[6]), bool(k[7]))
+
+	# Lightweight emissive front headlight quads for dusk/night/rain (non-bike vehicles)
+	if kind != "bike":
+		var hl_group := Node3D.new()
+		hl_group.visible = _lights_on
+		var hl_mesh := BoxMesh.new()
+		hl_mesh.size = Vector3(0.24, 0.16, 0.08)
+		var hw := clampf(box.size.x * 0.34, 0.25, 1.0)
+		for s_x in [-hw, hw]:
+			var hm := MeshInstance3D.new()
+			hm.mesh = hl_mesh
+			hm.material_override = _hl_mat
+			hm.position = Vector3(float(s_x), clampf(box.size.y * 0.36, 0.5, 1.2), -box.size.z * 0.5 - 0.03)
+			hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			hl_group.add_child(hm)
+		body.add_child(hl_group)
+		_headlights.append(hl_group)
 
 	var horn := AudioStreamPlayer3D.new()
 	horn.stream = _horn
@@ -146,7 +286,7 @@ func _spawn(kind: String, side: int, z: float, lane_idx: int) -> void:
 	var lanes: Array[float] = DhakaRoute.PLAYER_LANES if side > 0 else DhakaRoute.ONCOMING_LANES
 	var clamped_idx: int = clampi(lane_idx, 0, lanes.size() - 1)
 	var lane_x: float = lanes[clamped_idx]
-	body.position = Vector3(lane_x, 0.12, z)
+	body.position = Vector3(lane_x, 0.10, z)
 	body.rotation.y = 0.0 if side > 0 else PI
 
 	body.set_meta("d", {
@@ -163,6 +303,12 @@ func _spawn(kind: String, side: int, z: float, lane_idx: int) -> void:
 		"honk": 0.0,
 		"horn": horn,
 		"cruise": float(k[1]) / 3.6 * randf_range(0.9, 1.12),
+		"wheel_r": float(k[6]),
+		"wheel_spin": 0.0,
+		"wheels": w_info["wheels"],
+		"fork": w_info["fork"],
+		"fork_base": w_info["fork_base"],
+		"steer_ang": 0.0,
 	})
 	add_child(body)
 	_cars.append(body)
@@ -199,17 +345,27 @@ func _limb(limb: MeshInstance3D, from: Vector3, to: Vector3) -> void:
 	limb.transform = Transform3D(b, from)
 
 func set_lights_on(on: bool) -> void:
+	if _lights_on == on:
+		return
 	_lights_on = on
 	for hl in _headlights:
 		if hl:
 			hl.visible = on
+	for bs in _bike_spots:
+		var m: StandardMaterial3D = bs["mat"]
+		var sp: SpotLight3D = bs["spot"]
+		if m:
+			m.emission_enabled = on
+			m.emission_energy_multiplier = 4.5 if on else 0.0
+		if sp:
+			sp.visible = on
 
-## Dhaka horn realism: CNGs, rickshaws & cars ahead politely yield to outer lane!
 func yield_to_horn(bus_pos: Vector3) -> int:
 	var yielded := 0
 	for c in _cars:
 		var d: Dictionary = c.get_meta("d")
-		if int(d["side"]) <= 0 or String(d["kind"]) == "ena" or String(d["kind"]) == "truck" or String(d["kind"]) == "btruck":
+		var kd: String = String(d["kind"])
+		if int(d["side"]) <= 0 or kd == "ena" or kd == "truck" or kd == "btruck":
 			continue
 		var ahead: float = bus_pos.z - c.global_position.z
 		if ahead > 2.0 and ahead < 42.0 and absf(c.global_position.x - bus_pos.x) < 2.9:
@@ -249,12 +405,11 @@ func _physics_process(delta: float) -> void:
 		var d: Dictionary = c.get_meta("d")
 		var rel: float = c.global_position.z - bz
 
-		# Recycle vehicles seamlessly ahead of the player across the full 2.6 km Dhaka route
 		if rel > 85.0 or rel < -340.0 or c.global_position.y < -3.0:
 			var target_z := clampf(bz - randf_range(120.0, 310.0), DhakaRoute.ROAD_MIN_Z + 90.0, 60.0)
 			if absf(target_z - bz) > 38.0:
 				var lane_x: float = float(d["lane"])
-				c.global_position = Vector3(lane_x, 0.12, target_z)
+				c.global_position = Vector3(lane_x, 0.10, target_z)
 				c.rotation = Vector3(0.0, 0.0 if int(d["side"]) > 0 else PI, 0.0)
 				c.linear_velocity = Vector3.ZERO
 				c.angular_velocity = Vector3.ZERO
@@ -293,7 +448,6 @@ func _physics_process(delta: float) -> void:
 		var ahead := _gap(c, float(d["x"]), dir, 0.0)
 		var safe: float = 4.2 + float(d["v"]) * 1.3
 
-		# Stop politely at red traffic signals on player carriageway
 		if side > 0:
 			for s_i in range(DhakaRoute.SIGNALS.size()):
 				var sig_z: float = float(DhakaRoute.SIGNALS[s_i]["z"])
@@ -302,7 +456,6 @@ func _physics_process(delta: float) -> void:
 					want = 0.0
 					break
 
-		# Overtake ONLY within same carriageway (never clip MRT piers at X = 0!)
 		if String(d["kind"]) != "rickshaw" and float(d["dodge_timer"]) <= 0.0:
 			var alt_x: float = float(d["alt_lane"])
 			var lane_x: float = float(d["lane"])
@@ -322,7 +475,6 @@ func _physics_process(delta: float) -> void:
 		cur_v = move_toward(cur_v, want, accel * delta)
 		d["v"] = cur_v
 
-		# Clamp lane target strictly inside carriageway (away from median piers & sidewalks)
 		var min_x: float = -DhakaRoute.ROAD_HALF + 1.5 if side > 0 else DhakaRoute.MEDIAN_HALF + 1.4
 		var max_x: float = -DhakaRoute.MEDIAN_HALF - 1.4 if side > 0 else DhakaRoute.ROAD_HALF - 1.5
 		var target_x: float = clampf(float(d["x"]), min_x, max_x)
@@ -331,3 +483,22 @@ func _physics_process(delta: float) -> void:
 		c.angular_velocity = Vector3.ZERO
 		c.rotation.y = lerp_angle(c.rotation.y, atan2(-vx, -dir * maxf(cur_v, 4.0)), 4.0 * delta)
 		d["cmd"] = c.linear_velocity
+
+		# Spin EVERY wheel smoothly proportional to real forward travel speed!
+		var w_spin: float = float(d["wheel_spin"]) - (cur_v / maxf(0.15, float(d["wheel_r"]))) * delta
+		d["wheel_spin"] = w_spin
+		var wheels: Array = d["wheels"]
+		for wi in wheels:
+			var wn: Node3D = wi["node"]
+			var wb: Basis = wi["base"]
+			var ax: Vector3 = wi["axis"]
+			wn.basis = wb * Basis(ax, w_spin)
+
+		# Steer bike handlebar / ForkPivot left & right when changing lanes!
+		var fork: Node3D = d["fork"]
+		if fork:
+			var target_steer: float = clampf(-vx * 0.22 * (1.0 if side > 0 else -1.0), -0.42, 0.42)
+			var s_ang: float = lerpf(float(d["steer_ang"]), target_steer, minf(1.0, delta * 5.0))
+			d["steer_ang"] = s_ang
+			var fb: Basis = d["fork_base"]
+			fork.basis = fb * Basis(Vector3.UP, s_ang)
