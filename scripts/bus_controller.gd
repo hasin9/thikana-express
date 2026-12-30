@@ -9,6 +9,8 @@ class_name BusController
 
 signal state_updated(data: Dictionary)
 signal impact_occurred(intensity: float)
+signal horn_honked(pos: Vector3)
+signal door_toggled(is_open: bool)
 
 const GEARS: Array[String] = ["R", "N", "1", "2", "3", "4", "5"]
 const GEAR_MAX_SPEED := {
@@ -289,12 +291,14 @@ func _physics_process(delta: float) -> void:
 		var cam := get_viewport().get_camera_3d()
 		_driver_head.visible = not cam or cam.global_position.distance_to(_driver_head.to_global(Vector3(0.0, 0.75, 0.0))) > 0.45
 
-	# Current gear & damage speed cap
+	# Current gear & damage speed cap (safety limit while door is open)
 	var gear: String = GEARS[gear_index]
 	var health_ratio: float = clampf(1.0 - (damage / 100.0) * 0.7, 0.3, 1.0)
 	_auto_shift(delta, throttle)
 	gear = GEARS[gear_index]
 	var max_gear_spd: float = GEAR_MAX_SPEED[gear] * health_ratio
+	if door_open:
+		max_gear_spd = minf(max_gear_spd, 24.0)
 	# The accelerator takes time to build up and releases quickly
 	_pedal = move_toward(_pedal, throttle, delta * (0.8 if throttle > _pedal else 3.0))
 	# Rolling resistance and air drag
@@ -493,6 +497,7 @@ func shift_down() -> void:
 func play_horn() -> void:
 	if sfx_horn and not sfx_horn.playing:
 		sfx_horn.play()
+		horn_honked.emit(global_position)
 
 func stop_horn() -> void:
 	if sfx_horn and sfx_horn.playing:
@@ -500,6 +505,10 @@ func stop_horn() -> void:
 
 func cycle_headlights() -> void:
 	headlight_mode = (headlight_mode + 1) % 3
+	_update_lights()
+
+func set_auto_headlights(on: bool) -> void:
+	headlight_mode = 1 if on else 0
 	_update_lights()
 
 func set_dipper(active: bool) -> void:
@@ -513,6 +522,7 @@ func toggle_door() -> void:
 	door_open = not door_open
 	if sfx_door:
 		sfx_door.play()
+	door_toggled.emit(door_open)
 
 func toggle_handbrake() -> void:
 	handbrake_on = not handbrake_on
@@ -532,3 +542,17 @@ func reset_and_repair() -> void:
 	global_transform = Transform3D(_spawn_transform.basis, Vector3(global_position.x, _spawn_transform.origin.y + 0.65, global_position.z))
 	rotation.x = 0.0
 	rotation.z = 0.0
+
+func reset_to_start() -> void:
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	damage = 0.0
+	door_open = false
+	handbrake_on = false
+	indicator_mode = 0
+	gear_index = 2
+	_current_steer = 0.0
+	_pedal = 0.0
+	_apply_damage_visuals()
+	global_transform = Transform3D(_spawn_transform.basis, _spawn_transform.origin + Vector3(0.0, 0.35, 0.0))
+	rotation = Vector3.ZERO

@@ -1,21 +1,26 @@
 extends Node3D
-## AI traffic: lane keeping, overtaking, horn, knock-about on impact.
+## AI Traffic using ALL 11 real 3D GLB models from assets/models/traffic/
+## plus seated human riders from driver.glb!
+## Adapted for the 27m 6-lane Dhaka avenue (keep-left Bangladesh driving):
+## - Stops smoothly for red traffic lights on player carriageway
+## - Yields out of the bus's path when player blows the horn
+## - Night/rain headlight glow quads toggled with environment preset
 
-const LANE := -2.5 # keep left, as in Bangladesh
 # mass kg, cruise km/h, accel m/s2, model yaw deg, length m, horn pitch
 const KINDS := {
-	"rickshaw": [200.0, 11.0, 0.5, 180.0, 2.5, 2.1],
+	"rickshaw": [200.0, 12.0, 0.5, 180.0, 2.5, 2.1],
 	"cng": [550.0, 36.0, 1.4, 90.0, 2.6, 1.5],
-	"car": [1200.0, 62.0, 2.4, 180.0, 4.4, 1.15],
-	"corx": [1200.0, 60.0, 2.3, 180.0, 4.4, 1.2],
-	"e180": [1300.0, 66.0, 2.6, 180.0, 4.6, 1.1],
-	"cross": [1500.0, 68.0, 2.7, 180.0, 4.5, 1.05],
-	"police": [2100.0, 56.0, 2.0, 90.0, 5.2, 1.3],
-	"fuso": [4500.0, 46.0, 1.1, 180.0, 5.9, 0.9],
-	"btruck": [12000.0, 42.0, 0.8, 180.0, 8.5, 0.75],
-	"truck": [15000.0, 44.0, 0.7, 180.0, 13.7, 0.7],
-	"ena": [11000.0, 58.0, 1.0, 180.0, 12.0, 0.85],
+	"car": [1200.0, 58.0, 2.4, 180.0, 4.4, 1.15],
+	"corx": [1200.0, 56.0, 2.3, 180.0, 4.4, 1.2],
+	"e180": [1300.0, 62.0, 2.6, 180.0, 4.6, 1.1],
+	"cross": [1500.0, 64.0, 2.7, 180.0, 4.5, 1.05],
+	"police": [2100.0, 54.0, 2.0, 90.0, 5.2, 1.3],
+	"fuso": [4500.0, 44.0, 1.1, 180.0, 5.9, 0.9],
+	"btruck": [12000.0, 40.0, 0.8, 180.0, 8.5, 0.75],
+	"truck": [15000.0, 42.0, 0.7, 180.0, 13.7, 0.7],
+	"ena": [11000.0, 52.0, 1.0, 180.0, 12.0, 0.85],
 }
+
 # Seated rider per vehicle: hip position and hand height/reach
 const RIDERS := {
 	"rickshaw": [Vector3(0.0, 0.92, -0.02), Vector3(0.22, 1.05, -0.52)],
@@ -28,38 +33,73 @@ const RIDERS := {
 }
 
 var _cars: Array[RigidBody3D] = []
+var _headlights: Array[Node3D] = []
 var _bus: Node3D
+var _highway: HighwayBuilder
 var _driver: Node3D
 var _horn: AudioStream
+var _lights_on: bool = false
+var _hl_mat: StandardMaterial3D
 
 func _ready() -> void:
-	_bus = get_parent().get_parent().get_node_or_null("ThikanaBus")
+	_highway = get_parent() as HighwayBuilder
+	_bus = get_parent().get_parent().get_node_or_null("ThikanaBus") as Node3D
 	_driver = (load("res://assets/models/driver.glb") as PackedScene).instantiate()
-	_horn = load("res://assets/audio/horn.wav")
-	var plan := [["rickshaw", 1, -28.0], ["cng", 1, -55.0], ["car", -1, -80.0], ["truck", -1, -160.0],
-		["corx", 1, -120.0], ["cng", -1, -45.0], ["rickshaw", -1, -100.0], ["btruck", 1, -175.0], ["e180", 1, 35.0],
-		["ena", -1, -260.0], ["police", -1, -30.0], ["fuso", 1, -230.0], ["cross", -1, -210.0]]
+	_horn = load("res://assets/audio/horn.wav") as AudioStream
+
+	_hl_mat = StandardMaterial3D.new()
+	_hl_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_hl_mat.albedo_color = Color(1.0, 0.95, 0.72)
+
+	# Iconic Dhaka traffic lineup — ALL 11 user 3D models active on the avenue!
+	# side = +1 -> player carriageway (X < 0, moving toward -Z)
+	# side = -1 -> oncoming carriageway (X > 0, moving toward +Z)
+	var plan: Array = [
+		["rickshaw", 1, -26.0, 0],
+		["cng", 1, -48.0, 1],
+		["police", 1, -78.0, 2],
+		["car", -1, -34.0, 0],
+		["ena", -1, -68.0, 1],
+		["rickshaw", -1, -95.0, 2],
+		["corx", 1, -118.0, 2],
+		["fuso", 1, -150.0, 1],
+		["cng", -1, -135.0, 1],
+		["e180", 1, -188.0, 2],
+		["btruck", -1, -210.0, 1],
+		["cross", -1, -172.0, 0],
+		["truck", 1, -245.0, 0],
+		["rickshaw", 1, -295.0, 0],
+		["cng", 1, -330.0, 1],
+		["ena", 1, -390.0, 1],
+		["car", 1, -430.0, 2],
+		["truck", -1, -460.0, 1],
+		["cross", 1, -510.0, 2],
+		["cng", -1, -545.0, 1],
+	]
 	for p in plan:
-		_spawn(p[0], p[1], p[2])
+		_spawn(String(p[0]), int(p[1]), float(p[2]), int(p[3]))
 	_driver.free()
 
-func _spawn(kind: String, side: int, z: float) -> void:
+func _spawn(kind: String, side: int, z: float, lane_idx: int) -> void:
 	var k: Array = KINDS[kind]
 	var body := RigidBody3D.new()
-	body.mass = k[0]
+	body.mass = float(k[0])
 	body.axis_lock_angular_x = true
 	body.axis_lock_angular_z = true
 	var mat := PhysicsMaterial.new()
 	mat.friction = 0.1
 	body.physics_material_override = mat
+
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	shape.shape = box
 	body.add_child(shape)
+
 	var model: Node3D = (load("res://assets/models/traffic/%s.glb" % kind) as PackedScene).instantiate()
-	model.rotation_degrees.y = k[3]
+	model.rotation_degrees.y = float(k[3])
 	body.add_child(model)
-	# Source models have arbitrary origins: centre them with the wheels on the ground
+
+	# Centre source model with wheels resting on ground
 	var bounds := AABB()
 	var first := true
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
@@ -71,24 +111,59 @@ func _spawn(kind: String, side: int, z: float) -> void:
 		var bb: AABB = xf * (mi as MeshInstance3D).get_aabb()
 		bounds = bb if first else bounds.merge(bb)
 		first = false
-	# Scale to the real vehicle length
-	var ratio: float = k[4] / bounds.size.z
+
+	var ratio: float = float(k[4]) / maxf(0.01, bounds.size.z)
 	model.scale = Vector3.ONE * ratio
 	model.position = -Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z) * ratio
 	box.size = bounds.size * ratio
 	shape.position.y = box.size.y * 0.5
+
 	if RIDERS.has(kind):
 		_seat_rider(body, RIDERS[kind][0], RIDERS[kind][1])
+
+	# Lightweight emissive front headlight quads for dusk/night/rain
+	var hl_group := Node3D.new()
+	hl_group.visible = _lights_on
+	var hl_mesh := BoxMesh.new()
+	hl_mesh.size = Vector3(0.24, 0.16, 0.08)
+	var hw := clampf(box.size.x * 0.34, 0.25, 1.0)
+	for s_x in [-hw, hw]:
+		var hm := MeshInstance3D.new()
+		hm.mesh = hl_mesh
+		hm.material_override = _hl_mat
+		hm.position = Vector3(s_x, clampf(box.size.y * 0.36, 0.5, 1.2), -box.size.z * 0.5 - 0.03)
+		hm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		hl_group.add_child(hm)
+	body.add_child(hl_group)
+	_headlights.append(hl_group)
+
 	var horn := AudioStreamPlayer3D.new()
 	horn.stream = _horn
-	horn.pitch_scale = k[5]
-	horn.max_distance = 80.0
+	horn.pitch_scale = float(k[5])
+	horn.max_distance = 75.0
 	body.add_child(horn)
-	var lane := LANE * side + (signf(LANE * side) * 1.4 if kind == "rickshaw" else 0.0)
-	body.position = Vector3(lane, 0.1, z)
+
+	var lanes: Array[float] = DhakaRoute.PLAYER_LANES if side > 0 else DhakaRoute.ONCOMING_LANES
+	var clamped_idx: int = clampi(lane_idx, 0, lanes.size() - 1)
+	var lane_x: float = lanes[clamped_idx]
+	body.position = Vector3(lane_x, 0.12, z)
 	body.rotation.y = 0.0 if side > 0 else PI
-	body.set_meta("d", {"kind": kind, "side": side, "lane": lane, "x": lane, "v": 0.0,
-		"cmd": Vector3.ZERO, "crash": 0.0, "honk": 0.0, "horn": horn, "cruise": k[1] / 3.6 * randf_range(0.9, 1.1)})
+
+	body.set_meta("d", {
+		"kind": kind,
+		"side": side,
+		"lane": lane_x,
+		"alt_lane": lanes[1] if clamped_idx != 1 else (lanes[2] if side > 0 else lanes[0]),
+		"x": lane_x,
+		"base_x": lane_x,
+		"dodge_timer": 0.0,
+		"v": 0.0,
+		"cmd": Vector3.ZERO,
+		"crash": 0.0,
+		"honk": 0.0,
+		"horn": horn,
+		"cruise": float(k[1]) / 3.6 * randf_range(0.9, 1.12),
+	})
 	add_child(body)
 	_cars.append(body)
 
@@ -99,21 +174,23 @@ func _seat_rider(body: Node3D, hip: Vector3, grip: Vector3) -> void:
 		var m := MeshInstance3D.new()
 		m.mesh = (_driver.find_child(n, true, false) as MeshInstance3D).mesh
 		m.visibility_range_end = 90.0
+		m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		body.add_child(m)
 		parts[n] = m
 	parts["Body"].position = origin
 	parts["Head"].position = origin
 	for s in [["R", 1.0], ["L", -1.0]]:
-		var shoulder := origin + Vector3(s[1] * 0.2, 0.48, 0.02)
-		var wrist := Vector3(hip.x + s[1] * grip.x, grip.y, grip.z)
-		var elbow := shoulder.lerp(wrist, 0.5) + Vector3(s[1] * 0.08, -0.1, 0.0)
+		var side_sign: float = float(s[1])
+		var shoulder := origin + Vector3(side_sign * 0.2, 0.48, 0.02)
+		var wrist := Vector3(hip.x + side_sign * grip.x, grip.y, grip.z)
+		var elbow := shoulder.lerp(wrist, 0.5) + Vector3(side_sign * 0.08, -0.1, 0.0)
 		_limb(parts["Upper" + s[0]], shoulder, elbow)
 		_limb(parts["Fore" + s[0]], elbow, wrist)
 		var fingers := (wrist - elbow).normalized()
-		var rest := Basis(Vector3(s[1], 0, 0), Vector3.DOWN, Vector3.FORWARD)
-		var back := Vector3(s[1], 0.6, 0.0)
+		var rest := Basis(Vector3(side_sign, 0, 0), Vector3.DOWN, Vector3.FORWARD)
+		var back := Vector3(side_sign, 0.6, 0.0)
 		back = (back - fingers * back.dot(fingers)).normalized()
-		parts["Hand" + s[0]].transform = Transform3D(Basis(back, fingers, back.cross(fingers) * s[1]) * rest.inverse(), wrist)
+		parts["Hand" + s[0]].transform = Transform3D(Basis(back, fingers, back.cross(fingers) * side_sign) * rest.inverse(), wrist)
 
 func _limb(limb: MeshInstance3D, from: Vector3, to: Vector3) -> void:
 	var d := to - from
@@ -121,76 +198,136 @@ func _limb(limb: MeshInstance3D, from: Vector3, to: Vector3) -> void:
 	b.y *= d.length()
 	limb.transform = Transform3D(b, from)
 
-## Gap to the nearest vehicle ahead (and a little behind) near lane x.
+func set_lights_on(on: bool) -> void:
+	_lights_on = on
+	for hl in _headlights:
+		if hl:
+			hl.visible = on
+
+## Dhaka horn realism: CNGs, rickshaws & cars ahead politely yield to outer lane!
+func yield_to_horn(bus_pos: Vector3) -> int:
+	var yielded := 0
+	for c in _cars:
+		var d: Dictionary = c.get_meta("d")
+		if int(d["side"]) <= 0 or String(d["kind"]) == "ena" or String(d["kind"]) == "truck" or String(d["kind"]) == "btruck":
+			continue
+		var ahead: float = bus_pos.z - c.global_position.z
+		if ahead > 2.0 and ahead < 42.0 and absf(c.global_position.x - bus_pos.x) < 2.9:
+			d["dodge_timer"] = 2.8
+			if c.global_position.x < -7.5:
+				d["x"] = -11.6
+			elif c.global_position.x < bus_pos.x:
+				d["x"] = -11.0
+			else:
+				d["x"] = -3.0
+			yielded += 1
+	return yielded
+
 func _gap(me: RigidBody3D, x: float, dir: float, back: float) -> Array:
 	var best := 1000.0
 	var speed := 0.0
 	var others: Array = _cars.duplicate()
 	if _bus:
 		others.append(_bus)
+	var me_half := (me.get_child(0).shape as BoxShape3D).size.z * 0.5
 	for o in others:
-		if o == me or absf(o.global_position.x - x) > 1.8:
+		if o == me or absf(o.global_position.x - x) > 1.85:
 			continue
 		var ahead: float = (o.global_position.z - me.global_position.z) * dir
 		var half: float = 4.7 if o == _bus else (o.get_child(0).shape as BoxShape3D).size.z * 0.5
-		var g: float = ahead - half - (me.get_child(0).shape as BoxShape3D).size.z * 0.5
+		var g: float = ahead - half - me_half
 		if ahead > -back and g < best:
 			best = g
-			speed = maxf(0.0, (o.linear_velocity.z) * dir)
+			speed = maxf(0.0, o.linear_velocity.z * dir)
 	return [best, speed]
 
 func _physics_process(delta: float) -> void:
 	var bz: float = _bus.global_position.z if _bus else 0.0
+	var sim_t: float = _highway.sim_time if _highway else 0.0
+
 	for c in _cars:
 		var d: Dictionary = c.get_meta("d")
 		var rel: float = c.global_position.z - bz
-		if rel > 140.0 or rel < -320.0 or c.global_position.y < -3.0:
-			var z := clampf(bz - randf_range(120.0, 300.0), -1100.0, 40.0)
-			if absf(z - bz) > 40.0:
-				c.global_position = Vector3(d.lane, 0.1, z)
-				c.rotation = Vector3(0.0, 0.0 if d.side > 0 else PI, 0.0)
+
+		# Recycle vehicles seamlessly ahead of the player across the full 2.6 km Dhaka route
+		if rel > 85.0 or rel < -340.0 or c.global_position.y < -3.0:
+			var target_z := clampf(bz - randf_range(120.0, 310.0), DhakaRoute.ROAD_MIN_Z + 90.0, 60.0)
+			if absf(target_z - bz) > 38.0:
+				var lane_x: float = float(d["lane"])
+				c.global_position = Vector3(lane_x, 0.12, target_z)
+				c.rotation = Vector3(0.0, 0.0 if int(d["side"]) > 0 else PI, 0.0)
 				c.linear_velocity = Vector3.ZERO
 				c.angular_velocity = Vector3.ZERO
-				d.x = d.lane
-				d.v = 0.0
-				d.cmd = Vector3.ZERO
-				d.crash = 0.0
+				d["x"] = lane_x
+				d["base_x"] = lane_x
+				d["dodge_timer"] = 0.0
+				d["v"] = 0.0
+				d["cmd"] = Vector3.ZERO
+				d["crash"] = 0.0
 			continue
-		d.honk = maxf(0.0, d.honk - delta)
-		if d.crash > 0.0: # hit: pure physics until the driver recovers
-			d.crash -= delta
+
+		d["honk"] = maxf(0.0, float(d["honk"]) - delta)
+		if float(d["dodge_timer"]) > 0.0:
+			d["dodge_timer"] = float(d["dodge_timer"]) - delta
+			if float(d["dodge_timer"]) <= 0.0:
+				d["x"] = float(d["base_x"])
+
+		if float(d["crash"]) > 0.0:
+			d["crash"] = float(d["crash"]) - delta
 			c.linear_velocity.x = move_toward(c.linear_velocity.x, 0.0, 4.0 * delta)
 			c.linear_velocity.z = move_toward(c.linear_velocity.z, 0.0, 4.0 * delta)
-			d.v = 0.0
-			d.cmd = c.linear_velocity
+			d["v"] = 0.0
+			d["cmd"] = c.linear_velocity
 			continue
-		var flat := Vector3(c.linear_velocity.x - d.cmd.x, 0.0, c.linear_velocity.z - d.cmd.z)
-		if flat.length() > 2.5:
-			d.crash = 6.0
-			d.cruise *= 0.6 # damaged vehicles stay slower
+
+		var cmd: Vector3 = d["cmd"]
+		var flat := Vector3(c.linear_velocity.x - cmd.x, 0.0, c.linear_velocity.z - cmd.z)
+		if flat.length() > 2.8:
+			d["crash"] = 5.5
+			d["cruise"] = float(d["cruise"]) * 0.65
 			continue
-		var dir := -1.0 if d.side > 0 else 1.0
-		var want: float = d.cruise
-		var ahead := _gap(c, d.x, dir, 0.0)
-		var safe: float = 4.0 + d.v * 1.3
-		if d.kind != "rickshaw":
-			var other: float = -d.lane
-			# Overtake if the other lane is clear, come back once the own lane is
-			if d.x == d.lane and ahead[0] < safe + 6.0 and ahead[1] < want - 2.0 and _gap(c, other, dir, 12.0)[0] > 90.0:
-				d.x = other
-			elif d.x != d.lane and (_gap(c, d.lane, dir, 8.0)[0] > 15.0 or ahead[0] < 40.0):
-				d.x = d.lane
-			# Does not like being overtaken
-			if _bus and absf(rel) < 9.0 and absf(_bus.global_position.x - c.global_position.x) > 2.5 and _bus.linear_velocity.z * dir > 3.0:
-				want *= 1.2
+
+		var side: int = int(d["side"])
+		var dir: float = -1.0 if side > 0 else 1.0
+		var want: float = float(d["cruise"])
+		var ahead := _gap(c, float(d["x"]), dir, 0.0)
+		var safe: float = 4.2 + float(d["v"]) * 1.3
+
+		# Stop politely at red traffic signals on player carriageway
+		if side > 0:
+			for s_i in range(DhakaRoute.SIGNALS.size()):
+				var sig_z: float = float(DhakaRoute.SIGNALS[s_i]["z"])
+				var dist_sig: float = c.global_position.z - sig_z
+				if dist_sig > 2.5 and dist_sig < 19.0 and DhakaRoute.get_signal_state(s_i, sim_t) == "red":
+					want = 0.0
+					break
+
+		# Overtake ONLY within same carriageway (never clip MRT piers at X = 0!)
+		if String(d["kind"]) != "rickshaw" and float(d["dodge_timer"]) <= 0.0:
+			var alt_x: float = float(d["alt_lane"])
+			var lane_x: float = float(d["lane"])
+			if is_equal_approx(float(d["x"]), lane_x) and ahead[0] < safe + 6.0 and ahead[1] < want - 2.0 and _gap(c, alt_x, dir, 12.0)[0] > 48.0:
+				d["x"] = alt_x
+			elif not is_equal_approx(float(d["x"]), lane_x) and (_gap(c, lane_x, dir, 8.0)[0] > 16.0 or ahead[0] < 24.0):
+				d["x"] = lane_x
+
 		if ahead[0] < safe:
-			want = minf(want, ahead[1] * clampf(ahead[0] / safe, 0.0, 1.0) + maxf(0.0, ahead[0] - 3.0) * 0.4)
-			if d.honk <= 0.0 and d.v > 1.0:
-				(d.horn as AudioStreamPlayer3D).play()
-				d.honk = randf_range(3.0, 7.0)
-		d.v = move_toward(d.v, want, (7.0 if want < d.v else KINDS[d.kind][2]) * delta)
-		var vx := clampf((d.x - c.global_position.x) * 0.9, -2.0, 2.0) * clampf(d.v / 3.0, 0.0, 1.0)
-		c.linear_velocity = Vector3(vx, c.linear_velocity.y, dir * d.v)
+			want = minf(want, float(ahead[1]) * clampf(float(ahead[0]) / safe, 0.0, 1.0) + maxf(0.0, float(ahead[0]) - 3.0) * 0.4)
+			if float(d["honk"]) <= 0.0 and float(d["v"]) > 1.2:
+				(d["horn"] as AudioStreamPlayer3D).play()
+				d["honk"] = randf_range(3.5, 7.5)
+
+		var cur_v: float = float(d["v"])
+		var accel: float = 7.2 if want < cur_v else float(KINDS[String(d["kind"])][2])
+		cur_v = move_toward(cur_v, want, accel * delta)
+		d["v"] = cur_v
+
+		# Clamp lane target strictly inside carriageway (away from median piers & sidewalks)
+		var min_x: float = -DhakaRoute.ROAD_HALF + 1.5 if side > 0 else DhakaRoute.MEDIAN_HALF + 1.4
+		var max_x: float = -DhakaRoute.MEDIAN_HALF - 1.4 if side > 0 else DhakaRoute.ROAD_HALF - 1.5
+		var target_x: float = clampf(float(d["x"]), min_x, max_x)
+		var vx: float = clampf((target_x - c.global_position.x) * 1.1, -2.2, 2.2) * clampf(cur_v / 3.0, 0.0, 1.0)
+		c.linear_velocity = Vector3(vx, c.linear_velocity.y, dir * cur_v)
 		c.angular_velocity = Vector3.ZERO
-		c.rotation.y = lerp_angle(c.rotation.y, atan2(-vx, -dir * maxf(d.v, 4.0)), 4.0 * delta)
-		d.cmd = c.linear_velocity
+		c.rotation.y = lerp_angle(c.rotation.y, atan2(-vx, -dir * maxf(cur_v, 4.0)), 4.0 * delta)
+		d["cmd"] = c.linear_velocity

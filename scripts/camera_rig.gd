@@ -22,6 +22,8 @@ const MODE_NAMES := {
 
 var _target: Node3D
 var _mode: Mode = Mode.CHASE
+var _title_mode: bool = false
+var _title_time: float = 0.0
 var _current_look_at: Vector3 = Vector3.ZERO
 var _shake: float = 0.0
 var _rng := RandomNumberGenerator.new()
@@ -79,6 +81,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if _target == null:
+		return
+
+	if _title_mode:
+		_title_time += delta
+		var sway: float = sin(_title_time * 0.25) * 3.8
+		var bob: float = sin(_title_time * 0.35) * 0.45
+		var t_pos: Vector3 = _target.to_global(Vector3(-6.2 + sway, 4.4 + bob, -15.5))
+		var t_look: Vector3 = _target.to_global(Vector3(1.6, 2.7, 1.5))
+		global_position = global_position.lerp(t_pos, clampf(4.0 * delta, 0.0, 1.0))
+		_current_look_at = _current_look_at.lerp(t_look, clampf(5.0 * delta, 0.0, 1.0))
+		if global_position.distance_squared_to(_current_look_at) > 0.001:
+			look_at(_current_look_at, Vector3.UP)
 		return
 
 	if Input.is_action_just_pressed("toggle_camera"):
@@ -176,6 +190,12 @@ func cycle_camera() -> String:
 		camera.near = 0.05
 		camera.fov = 72.0 if _mode == Mode.DRIVER else 62.0
 	return MODE_NAMES[_mode]
+
+func set_title_mode(active: bool) -> void:
+	_title_mode = active
+	if camera:
+		camera.near = 0.1
+		camera.fov = 58.0 if active else (72.0 if _mode == Mode.DRIVER else 62.0)
 
 func get_mode_name() -> String:
 	return MODE_NAMES[_mode]
