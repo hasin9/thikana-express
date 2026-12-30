@@ -214,7 +214,7 @@ func _make_styles() -> void:
 func _build_trip_strip() -> void:
 	_trip_strip = PanelContainer.new()
 	_trip_strip.add_theme_stylebox_override("panel", _style_glass)
-	_trip_strip.position = Vector2(160.0, 14.0)
+	_trip_strip.position = Vector2(196.0, 12.0)
 	_trip_strip.custom_minimum_size = Vector2(360.0, 76.0)
 
 	var v := VBoxContainer.new()
@@ -232,7 +232,7 @@ func _build_trip_strip() -> void:
 	row1.add_child(_lbl_cash)
 
 	_lbl_pax = Label.new()
-	_lbl_pax.text = "PAX 6/40"
+	_lbl_pax.text = "PAX 0/40"
 	_lbl_pax.add_theme_font_size_override("font_size", 13)
 	_lbl_pax.add_theme_color_override("font_color", Color(0.99, 0.80, 0.24))
 	row1.add_child(_lbl_pax)
@@ -631,7 +631,15 @@ func _on_metrics_updated(m: Dictionary) -> void:
 		if m.has("stop_boarded"):
 			for v in m["stop_boarded"]:
 				boarded_arr.append(bool(v))
-		minimap.update_route_state(float(m.get("sim_time", 0.0)), boarded_arr, int(m.get("next_stop_idx", 1)))
+		var t_snap: Array = m.get("traffic_snap", [])
+		minimap.update_route_state(
+			float(m.get("sim_time", 0.0)),
+			boarded_arr,
+			int(m.get("next_stop_idx", 1)),
+			String(m.get("next_stop_name", "Mirpur 10")),
+			int(m.get("next_stop_dist", 0)),
+			t_snap
+		)
 
 	if _board_panel:
 		var is_b: bool = bool(m.get("boarding", false))

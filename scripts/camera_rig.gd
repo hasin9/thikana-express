@@ -146,11 +146,17 @@ func _physics_process(delta: float) -> void:
 func _on_impact(intensity: float) -> void:
 	_shake = maxf(_shake, intensity)
 
-## Two small cameras drawn onto the side mirrors, only in driver view.
+## Two sleek A-pillar-mounted side mirrors with proper black housings & mounting arms!
 func _build_mirrors() -> void:
-	for side in [-1.0, 1.0]:
+	var housing_mat := StandardMaterial3D.new()
+	housing_mat.albedo_color = Color(0.08, 0.09, 0.11)
+	housing_mat.roughness = 0.45
+	housing_mat.metallic = 0.25
+
+	for side_v in [-1.0, 1.0]:
+		var side: float = float(side_v)
 		var vp := SubViewport.new()
-		vp.size = Vector2i(128, 288)
+		vp.size = Vector2i(128, 224)
 		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		add_child(vp)
 		var cam := Camera3D.new()
@@ -159,19 +165,57 @@ func _build_mirrors() -> void:
 		vp.add_child(cam)
 		_mirrors.append(vp)
 		_mirror_cams.append(cam)
+
+		# Sleek mirror assembly mounted straight onto the green A-pillar!
+		var mount := Node3D.new()
+		mount.position = Vector3(side * 1.46, 2.26, -4.34)
+		_target.add_child(mount)
+
+		# Horizontal support arm bolted directly into the A-pillar (x = +-1.26)
+		var arm := MeshInstance3D.new()
+		var arm_m := CylinderMesh.new()
+		arm_m.top_radius = 0.016
+		arm_m.bottom_radius = 0.018
+		arm_m.height = 0.26
+		arm.mesh = arm_m
+		arm.material_override = housing_mat
+		arm.position = Vector3(-side * 0.12, 0.10, 0.06)
+		arm.rotation_degrees = Vector3(0.0, 0.0, 90.0)
+		mount.add_child(arm)
+
+		var arm_low := MeshInstance3D.new()
+		arm_low.mesh = arm_m
+		arm_low.material_override = housing_mat
+		arm_low.position = Vector3(-side * 0.12, -0.10, 0.06)
+		arm_low.rotation_degrees = Vector3(0.0, 0.0, 90.0)
+		mount.add_child(arm_low)
+
+		# Rounded black mirror casing
+		var casing := Node3D.new()
+		mount.add_child(casing)
+		var back_box := MeshInstance3D.new()
+		var bb := BoxMesh.new()
+		bb.size = Vector3(0.20, 0.34, 0.048)
+		back_box.mesh = bb
+		back_box.material_override = housing_mat
+		casing.add_child(back_box)
+
+		# Compact live reflective glass tucked cleanly inside the bezel!
 		var quad := MeshInstance3D.new()
 		var mesh := QuadMesh.new()
-		mesh.size = Vector2(0.2, 0.5)
+		mesh.size = Vector2(0.165, 0.295)
 		quad.mesh = mesh
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.albedo_texture = vp.get_texture()
-		mat.uv1_scale = Vector3(-1.0, 1.0, 1.0) # mirror image
+		mat.uv1_scale = Vector3(-1.0, 1.0, 1.0)
 		mat.uv1_offset = Vector3(1.0, 0.0, 0.0)
 		quad.material_override = mat
-		quad.position = Vector3(side * 1.41, 2.19, -4.25)
-		_target.add_child(quad)
-		quad.look_at(_target.to_global(Vector3(0.65, 2.56, -3.17)), Vector3.UP, true)
+		quad.position = Vector3(0.0, 0.0, 0.026)
+		casing.add_child(quad)
+
+		# Angle casing cleanly toward driver's eyes!
+		casing.look_at(_target.to_global(Vector3(0.65, 2.48, -3.17)), Vector3.UP, true)
 
 func _update_mirrors() -> void:
 	if _mirrors.is_empty():
@@ -179,8 +223,7 @@ func _update_mirrors() -> void:
 	_mirror_tick = (_mirror_tick + 1) % 4
 	for i in 2:
 		var side := -1.0 if i == 0 else 1.0
-		_mirror_cams[i].global_transform = Transform3D(_target.global_transform.basis * Basis(Vector3.UP, PI + side * 0.2), _target.to_global(Vector3(side * 1.55, 2.2, -4.2)))
-		# Each mirror redraws at 15 Hz, on different frames
+		_mirror_cams[i].global_transform = Transform3D(_target.global_transform.basis * Basis(Vector3.UP, PI + side * 0.16), _target.to_global(Vector3(side * 1.56, 2.26, -4.34)))
 		if _mode == Mode.DRIVER and _mirror_tick == i * 2:
 			_mirrors[i].render_target_update_mode = SubViewport.UPDATE_ONCE
 

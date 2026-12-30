@@ -215,28 +215,7 @@ func _attach_wheels(body: Node3D, model: Node3D, kind: String, box_size: Vector3
 		if wheel_nodes.size() >= 2:
 			return {"wheels": wheel_nodes, "fork": null, "fork_base": Basis.IDENTITY}
 
-	# Fallback that guarantees visible spinning wheels on EVERY remaining GLB!
-	var half_w: float = box_size.x * 0.5 - 0.03
-	var fz: float = -box_size.z * 0.31
-	var rz: float = box_size.z * 0.30
-	if is_three:
-		var front_w := _make_spinning_disc_wheel(wheel_r * 0.88, true)
-		front_w.position = Vector3(0.0, wheel_r * 0.88, -box_size.z * 0.36)
-		body.add_child(front_w)
-		wheel_nodes.append({"node": front_w, "base": front_w.basis, "axis": Vector3.RIGHT})
-		for sx_v in [-half_w, half_w]:
-			var rw_d := _make_spinning_disc_wheel(wheel_r, false)
-			rw_d.position = Vector3(float(sx_v), wheel_r, rz)
-			body.add_child(rw_d)
-			wheel_nodes.append({"node": rw_d, "base": rw_d.basis, "axis": Vector3.RIGHT})
-	else:
-		for wz in [fz, rz]:
-			for sx_v in [-half_w, half_w]:
-				var wd := _make_spinning_disc_wheel(wheel_r, false)
-				wd.position = Vector3(float(sx_v), wheel_r, float(wz))
-				body.add_child(wd)
-				wheel_nodes.append({"node": wd, "base": wd.basis, "axis": Vector3.RIGHT})
-
+	# ZERO fake extra disc wheels! Leave single-mesh GLB original wheels cleanly inside wheel arches!
 	return {"wheels": wheel_nodes, "fork": null, "fork_base": Basis.IDENTITY}
 
 func _spawn(kind: String, side: int, z: float, lane_idx: int) -> void:
@@ -365,6 +344,18 @@ func _limb(limb: MeshInstance3D, from: Vector3, to: Vector3) -> void:
 	var b := Basis(Quaternion(Vector3.UP, d.normalized()))
 	b.y *= d.length()
 	limb.transform = Transform3D(b, from)
+
+## Lightweight snapshot of live traffic positions for the Google Maps-style radar!
+func get_traffic_snapshot() -> Array:
+	var out: Array = []
+	for c in _cars:
+		var d: Dictionary = c.get_meta("d")
+		out.append({
+			"pos": c.global_position,
+			"kind": String(d["kind"]),
+			"side": int(d["side"]),
+		})
+	return out
 
 func set_lights_on(on: bool) -> void:
 	if _lights_on == on:

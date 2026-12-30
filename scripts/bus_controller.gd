@@ -46,6 +46,12 @@ const GEAR_TORQUE_MULT := {
 @onready var bus_visual: Node3D = $BusVisual
 var door_pivot: Node3D
 var steering_wheel: Node3D
+var _shifter_pivot: Node3D
+var _dash_vp: SubViewport
+var _dash_widget: Control
+var _dash_tick: int = 0
+var _bd_flag_pivot: Node3D
+var _flag_phase: float = 0.0
 var _hands: Array[Node3D] = []
 var _hand_home: Array[float] = [deg_to_rad(20.0), deg_to_rad(160.0)]
 var _hand_offset: Array[float] = [0.0, 0.0]
@@ -153,18 +159,24 @@ func _ready() -> void:
 ## Hooks up the separate parts of the bus model.
 func _setup_model_parts() -> void:
 	door_pivot = bus_visual.find_child("Door", true, false) as Node3D
+	if door_pivot:
+		# Authentic Dhaka local bus: NO door leaf covering the open doorway!
+		door_pivot.visible = false
 	steering_wheel = bus_visual.find_child("SteeringWheel", true, false) as Node3D
 	for n in ["Hand_R", "Hand_L"]:
 		var h := bus_visual.find_child(n, true, false) as Node3D
 		if h:
 			_hands.append(h)
 	_build_driver()
+	_build_live_dash_cluster()
+	_build_gear_shifter()
+	_build_hanging_bd_flag()
 	# Warm cabin fill so the interior is not tinted by the sky.
 	var cabin := OmniLight3D.new()
-	cabin.light_color = Color(1.0, 0.76, 0.52)
-	cabin.light_energy = 0.9
-	cabin.omni_range = 2.4
-	cabin.position = Vector3(0.35, 2.7, -3.0)
+	cabin.light_color = Color(1.0, 0.80, 0.56)
+	cabin.light_energy = 1.15
+	cabin.omni_range = 3.2
+	cabin.position = Vector3(0.32, 2.55, -3.2)
 	add_child(cabin)
 	# Wheel meshes follow the physics wheels, so they spin, steer and ride the suspension.
 	for id in ["FL", "FR", "RL", "RR"]:
@@ -173,6 +185,137 @@ func _setup_model_parts() -> void:
 		if mesh_root and wheel:
 			mesh_root.reparent(wheel, false)
 			mesh_root.transform = Transform3D.IDENTITY
+
+## Live animated Speedometer / RPM / Gear / Tell-Tale Cluster mounted cleanly over the bus dials!
+func _build_live_dash_cluster() -> void:
+	_dash_vp = SubViewport.new()
+	_dash_vp.size = Vector2i(512, 180)
+	_dash_vp.transparent_bg = false
+	_dash_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_dash_vp)
+
+	var dash_script: Script = load("res://scripts/dash_cluster.gd") as Script
+	_dash_widget = Control.new()
+	_dash_widget.set_script(dash_script)
+	_dash_widget.size = Vector2(512.0, 180.0)
+	_dash_vp.add_child(_dash_widget)
+
+	var panel := MeshInstance3D.new()
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.50, 0.175)
+	panel.mesh = qm
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.albedo_texture = _dash_vp.get_texture()
+	panel.material_override = mat
+	# Exact 'face' instrument cluster bounds (BusVisual Y offset -0.11 applied)
+	panel.position = Vector3(0.659, 1.800, -4.042)
+	panel.rotation_degrees = Vector3(-16.0, 0.0, 0.0)
+	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(panel)
+
+	# Sleek curved matte trim bezel framing the live cluster
+	var bezel_mat := StandardMaterial3D.new()
+	bezel_mat.albedo_color = Color(0.08, 0.09, 0.11)
+	bezel_mat.roughness = 0.55
+	var hood := MeshInstance3D.new()
+	var hbox := BoxMesh.new()
+	hbox.size = Vector3(0.54, 0.024, 0.11)
+	hood.mesh = hbox
+	hood.material_override = bezel_mat
+	hood.position = Vector3(0.659, 1.892, -4.055)
+	hood.rotation_degrees = Vector3(-12.0, 0.0, 0.0)
+	add_child(hood)
+
+## Real articulated H-gate Gear Shifter Lever that moves into R / N / 1..5!
+func _build_gear_shifter() -> void:
+	var base := Vector3(0.32, 1.38, -3.52)
+	var rubber_mat := StandardMaterial3D.new()
+	rubber_mat.albedo_color = Color(0.09, 0.09, 0.11)
+	rubber_mat.roughness = 0.85
+	var chrome_mat := StandardMaterial3D.new()
+	chrome_mat.albedo_color = Color(0.84, 0.86, 0.90)
+	chrome_mat.metallic = 0.92
+	chrome_mat.roughness = 0.18
+	var knob_mat := StandardMaterial3D.new()
+	knob_mat.albedo_color = Color(0.11, 0.12, 0.15)
+	knob_mat.roughness = 0.35
+
+	# Pleated rubber shifter boot
+	var boot := MeshInstance3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 0.026
+	bm.bottom_radius = 0.068
+	bm.height = 0.09
+	bm.radial_segments = 12
+	boot.mesh = bm
+	boot.material_override = rubber_mat
+	boot.position = base + Vector3(0.0, 0.04, 0.0)
+	add_child(boot)
+
+	_shifter_pivot = Node3D.new()
+	_shifter_pivot.position = base
+	add_child(_shifter_pivot)
+
+	var shaft := MeshInstance3D.new()
+	var sm := CylinderMesh.new()
+	sm.top_radius = 0.011
+	sm.bottom_radius = 0.013
+	sm.height = 0.34
+	sm.radial_segments = 10
+	shaft.mesh = sm
+	shaft.material_override = chrome_mat
+	shaft.position = Vector3(0.0, 0.17, 0.0)
+	_shifter_pivot.add_child(shaft)
+
+	var knob := MeshInstance3D.new()
+	var km := SphereMesh.new()
+	km.radius = 0.032
+	km.height = 0.062
+	knob.mesh = km
+	knob.material_override = knob_mat
+	knob.position = Vector3(0.0, 0.35, 0.0)
+	_shifter_pivot.add_child(knob)
+
+## Classic hanging miniature Bangladesh flag swaying inside top windshield!
+func _build_hanging_bd_flag() -> void:
+	_bd_flag_pivot = Node3D.new()
+	_bd_flag_pivot.position = Vector3(0.56, 2.52, -4.18)
+	add_child(_bd_flag_pivot)
+
+	var cord := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.004
+	cm.bottom_radius = 0.004
+	cm.height = 0.16
+	cord.mesh = cm
+	cord.position = Vector3(0.0, -0.08, 0.0)
+	_bd_flag_pivot.add_child(cord)
+
+	var green_mat := StandardMaterial3D.new()
+	green_mat.albedo_color = Color(0.0, 0.42, 0.30)
+	var red_mat := StandardMaterial3D.new()
+	red_mat.albedo_color = Color(0.95, 0.16, 0.25)
+
+	var flag := MeshInstance3D.new()
+	var fm := BoxMesh.new()
+	fm.size = Vector3(0.14, 0.088, 0.008)
+	flag.mesh = fm
+	flag.material_override = green_mat
+	flag.position = Vector3(0.0, -0.19, 0.0)
+	_bd_flag_pivot.add_child(flag)
+
+	var disc := MeshInstance3D.new()
+	var dm := CylinderMesh.new()
+	dm.top_radius = 0.025
+	dm.bottom_radius = 0.025
+	dm.height = 0.012
+	disc.mesh = dm
+	disc.material_override = red_mat
+	disc.position = Vector3(-0.01, -0.19, 0.0)
+	disc.rotation_degrees.x = 90.0
+	_bd_flag_pivot.add_child(disc)
 
 ## Seated driver built from the human model: body, head, two-part arms and hands.
 func _build_driver() -> void:
@@ -367,11 +510,30 @@ func _physics_process(delta: float) -> void:
 		_blink_timer = 0.0
 	_update_indicator_lights()
 
-	# Smooth door open/close animation
-	var door_target: float = 1.0 if door_open else 0.0
-	_door_anim = move_toward(_door_anim, door_target, delta * 2.2)
+	# Keep door leaf permanently hidden (open Dhaka local bus doorway!)
 	if door_pivot:
-		door_pivot.rotation_degrees.y = _door_anim * -78.0
+		door_pivot.visible = false
+
+	# Animate articulated H-gate Gear Shifter Lever smoothly into real gear gate!
+	if _shifter_pivot:
+		var gate_targets := {
+			"R": Vector3(-0.26, 0.0, -0.24),
+			"N": Vector3(0.0, 0.0, 0.0),
+			"1": Vector3(0.26, 0.0, 0.22),
+			"2": Vector3(-0.26, 0.0, 0.22),
+			"3": Vector3(0.26, 0.0, 0.0),
+			"4": Vector3(-0.26, 0.0, 0.0),
+			"5": Vector3(0.26, 0.0, -0.24),
+		}
+		var tgt_rot: Vector3 = gate_targets.get(gear, Vector3.ZERO)
+		_shifter_pivot.rotation = _shifter_pivot.rotation.lerp(tgt_rot, minf(1.0, delta * 9.0))
+
+	# Sway hanging miniature Bangladesh flag with steering & speed
+	if _bd_flag_pivot:
+		_flag_phase += delta * (2.6 + _speed_kmh * 0.04)
+		var sway_z: float = sin(_flag_phase) * 0.14 - _current_steer * 0.85
+		var sway_x: float = cos(_flag_phase * 0.7) * 0.06
+		_bd_flag_pivot.rotation = Vector3(sway_x, 0.0, sway_z)
 
 	# Damage smoke when heavily damaged
 	if damage_smoke:
@@ -380,7 +542,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset_bus"):
 		reset_and_repair()
 
-	state_updated.emit({
+	var state_dict := {
 		"speed_kmh": _speed_kmh,
 		"gear": gear,
 		"gear_index": gear_index,
@@ -396,7 +558,13 @@ func _physics_process(delta: float) -> void:
 		"max_speed": max_gear_spd,
 		"pos": global_position,
 		"yaw": rotation.y,
-	})
+	}
+	# Update live dashboard instrument cluster smoothly (~20 Hz)
+	_dash_tick = (_dash_tick + 1) % 3
+	if _dash_widget and _dash_tick == 0 and _dash_widget.has_method("update_state"):
+		_dash_widget.call("update_state", state_dict)
+
+	state_updated.emit(state_dict)
 
 func _on_body_entered(body: Node) -> void:
 	if _crash_cooldown > 0.0:

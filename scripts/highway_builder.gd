@@ -382,12 +382,14 @@ func _build_mrt_viaduct_and_lamps() -> void:
 	var pole_mat := _make_mat(Color(0.42, 0.44, 0.48), 0.58)
 
 	# Continuous deck slab & parapet rails & signature MRT-6 green stripe
+	# Disable shadow casting on overhead slab so NO harsh grey shadow rectangle slides along the asphalt!
 	var deck := MeshInstance3D.new()
 	var deck_box := BoxMesh.new()
 	deck_box.size = Vector3(7.2, 0.65, road_len)
 	deck.mesh = deck_box
 	deck.material_override = deck_mat
 	deck.position = Vector3(0.0, 8.65, z_center)
+	deck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(deck)
 
 	var parapet_box := BoxMesh.new()
@@ -399,12 +401,14 @@ func _build_mrt_viaduct_and_lamps() -> void:
 		pr.mesh = parapet_box
 		pr.material_override = rail_mat
 		pr.position = Vector3(side * 3.55, 9.35, z_center)
+		pr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(pr)
 
 		var st := MeshInstance3D.new()
 		st.mesh = stripe_box
 		st.material_override = mrt_green
 		st.position = Vector3(side * 3.70, 9.0, z_center)
+		st.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(st)
 
 	# Viaduct piers, pier caps & street lamps every 27m

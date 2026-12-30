@@ -16,10 +16,10 @@
 script = ExtResource("1_hud")
 
 [node name="Minimap" type="Control" parent="."]
-offset_left = 16.0
-offset_top = 14.0
-offset_right = 148.0
-offset_bottom = 164.0
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 184.0
+offset_bottom = 192.0
 mouse_filter = 2
 script = ExtResource("4_map")
 
@@ -126,7 +126,7 @@ stretch_mode = 5
 layout_mode = 2
 theme_override_colors/font_color = Color(0.92, 0.98, 0.94, 1)
 theme_override_font_sizes/font_size = 9
-text = "DOOR"
+text = "BOARD"
 horizontal_alignment = 1
 
 [node name="RepairBtn" type="Button" parent="TopRight"]

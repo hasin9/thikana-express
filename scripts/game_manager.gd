@@ -19,8 +19,8 @@ signal hud_metrics_updated(metrics: Dictionary)
 
 var mode: String = "title" # "title" | "playing" | "finished"
 var cash: int = 0
-var pax: int = 6
-var pax_total: int = 6
+var pax: int = 0
+var pax_total: int = 0
 var violations: int = 0
 var bumps: int = 0
 var trip_time: float = 0.0
@@ -95,8 +95,8 @@ func _reset_route_flags() -> void:
 
 func start_trip() -> void:
 	cash = 0
-	pax = 6
-	pax_total = 6
+	pax = 0
+	pax_total = 0
 	violations = 0
 	bumps = 0
 	trip_time = 0.0
@@ -107,7 +107,7 @@ func start_trip() -> void:
 	if _highway:
 		_highway.reset_stops()
 		if _highway.npc_node and _highway.npc_node.has_method("reset_all"):
-			_highway.npc_node.call("reset_all", 6)
+			_highway.npc_node.call("reset_all")
 	if _bus:
 		if _bus.has_method("reset_to_start"):
 			_bus.call("reset_to_start")
@@ -260,10 +260,10 @@ func _process(delta: float) -> void:
 	var p := _bus.global_position
 	var speed_kmh: float = _bus.linear_velocity.length() * 3.6
 
-	# Passenger boarding progress (5.4s so male helper steps down -> waves -> pax board -> helper climbs back & sits!)
+	# Passenger boarding progress (6.8s so male helper steps down -> waves -> pax climb stairs & sit -> helper grabs pole!)
 	if boarding and active_stop_idx > 0:
 		board_timer += delta
-		if board_timer >= 5.4:
+		if board_timer >= 6.8:
 			var st: Dictionary = DhakaRoute.STOPS[active_stop_idx]
 			_stop_boarded[active_stop_idx] = true
 			var boarded_count: int = int(st["pax_wait"])
@@ -321,7 +321,10 @@ func _process(delta: float) -> void:
 	var next_st: Dictionary = DhakaRoute.STOPS[next_idx]
 	var next_dist := maxi(0, int(p.z - float(next_st["z"])))
 	var progress := clampf(absf(p.z) / absf(DhakaRoute.ROUTE_END_Z), 0.0, 1.0)
-	var board_pct := clampf(board_timer / 5.4, 0.0, 1.0) if boarding else 0.0
+	var board_pct := clampf(board_timer / 6.8, 0.0, 1.0) if boarding else 0.0
+	var traffic_snap: Array = []
+	if _highway and _highway.traffic_node and _highway.traffic_node.has_method("get_traffic_snapshot"):
+		traffic_snap = _highway.traffic_node.call("get_traffic_snapshot")
 
 	hud_metrics_updated.emit({
 		"mode": mode,
@@ -338,6 +341,7 @@ func _process(delta: float) -> void:
 		"board_stop_name": String(DhakaRoute.STOPS[active_stop_idx]["name"]) if active_stop_idx > 0 else "",
 		"signal_banner": sig_banner,
 		"env_label": _highway.get_env_label() if _highway else "AUTO",
+		"traffic_snap": traffic_snap,
 		"sim_time": sim_time,
 		"stop_boarded": _stop_boarded.duplicate(),
 		"safety": maxi(0, 100 - bumps * 7 - violations * 12),
