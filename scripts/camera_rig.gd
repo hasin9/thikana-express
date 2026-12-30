@@ -157,7 +157,7 @@ func _build_mirrors() -> void:
 		var side: float = float(side_v)
 		var vp := SubViewport.new()
 		vp.size = Vector2i(128, 224)
-		vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 		add_child(vp)
 		var cam := Camera3D.new()
 		cam.fov = 48.0
@@ -220,11 +220,12 @@ func _build_mirrors() -> void:
 func _update_mirrors() -> void:
 	if _mirrors.is_empty():
 		_build_mirrors()
-	_mirror_tick = (_mirror_tick + 1) % 4
+	# Throttled 10 Hz live reflection only in DRIVER view (big mobile FPS boost!)
+	_mirror_tick = (_mirror_tick + 1) % 6
 	for i in 2:
 		var side := -1.0 if i == 0 else 1.0
 		_mirror_cams[i].global_transform = Transform3D(_target.global_transform.basis * Basis(Vector3.UP, PI + side * 0.16), _target.to_global(Vector3(side * 1.56, 2.26, -4.34)))
-		if _mode == Mode.DRIVER and _mirror_tick == i * 2:
+		if _mode == Mode.DRIVER and _mirror_tick == i * 3:
 			_mirrors[i].render_target_update_mode = SubViewport.UPDATE_ONCE
 
 func cycle_camera() -> String:

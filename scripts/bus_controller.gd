@@ -189,15 +189,15 @@ func _setup_model_parts() -> void:
 ## Live animated Speedometer / RPM / Gear / Tell-Tale Cluster mounted cleanly over the bus dials!
 func _build_live_dash_cluster() -> void:
 	_dash_vp = SubViewport.new()
-	_dash_vp.size = Vector2i(512, 180)
+	_dash_vp.size = Vector2i(384, 136)
 	_dash_vp.transparent_bg = false
-	_dash_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_dash_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_dash_vp)
 
 	var dash_script: Script = load("res://scripts/dash_cluster.gd") as Script
 	_dash_widget = Control.new()
 	_dash_widget.set_script(dash_script)
-	_dash_widget.size = Vector2(512.0, 180.0)
+	_dash_widget.size = Vector2(384.0, 136.0)
 	_dash_vp.add_child(_dash_widget)
 
 	var panel := MeshInstance3D.new()
@@ -395,10 +395,19 @@ func _collect_materials(node: Node) -> void:
 				var mat := mi.get_active_material(s)
 				if mat is StandardMaterial3D:
 					var dup := mat.duplicate() as StandardMaterial3D
-					mi.set_surface_override_material(s, dup)
-					_body_materials.append(dup)
-					_orig_albedos.append(dup.albedo_color)
-					_orig_roughness.append(dup.roughness)
+					if "glass" in dup.resource_name.to_lower():
+						# Crisp reflective bus window & windshield glass visible from both sides!
+						dup.albedo_color = Color(0.18, 0.42, 0.56, 0.44)
+						dup.metallic = 0.35
+						dup.roughness = 0.08
+						dup.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+						dup.cull_mode = BaseMaterial3D.CULL_DISABLED
+						mi.set_surface_override_material(s, dup)
+					else:
+						mi.set_surface_override_material(s, dup)
+						_body_materials.append(dup)
+						_orig_albedos.append(dup.albedo_color)
+						_orig_roughness.append(dup.roughness)
 	for child in node.get_children():
 		_collect_materials(child)
 
@@ -559,10 +568,12 @@ func _physics_process(delta: float) -> void:
 		"pos": global_position,
 		"yaw": rotation.y,
 	}
-	# Update live dashboard instrument cluster smoothly (~20 Hz)
-	_dash_tick = (_dash_tick + 1) % 3
+	# Update live dashboard instrument cluster cleanly (~10 Hz, ONLY redraw when needed!)
+	_dash_tick = (_dash_tick + 1) % 6
 	if _dash_widget and _dash_tick == 0 and _dash_widget.has_method("update_state"):
 		_dash_widget.call("update_state", state_dict)
+		if _dash_vp:
+			_dash_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 	state_updated.emit(state_dict)
 
@@ -571,26 +582,90 @@ func _on_body_entered(body: Node) -> void:
 		return
 	if body.name == "Ground":
 		return
+	# Gentle realistic damage scale:
+	# - Tiny bump (< 4.2 m/s): 0% damage!
+	# - Small bump (4.2 - 9.0 m/s): 1-2% damage
+	# - Big crash (> 9.0 m/s): max 5% damage!
 	var impact_spd: float = _last_speed_ms
-	if impact_spd < 2.2:
+	if impact_spd < 4.2:
 		return
-	_crash_cooldown = 0.45
-	var dmg_add: float = clampf((impact_spd - 1.5) * 3.8, 3.0, 28.0)
+	_crash_cooldown = 1.25
+	var dmg_add: float = 1.0 if impact_spd < 6.5 else (2.0 if impact_spd < 9.0 else clampf(3.0 + (impact_spd - 9.0) * 0.2, 3.0, 5.0))
 	damage = clampf(damage + dmg_add, 0.0, 100.0)
 	_apply_damage_visuals()
 	if sfx_crash:
-		sfx_crash.volume_db = clampf(-12.0 + impact_spd * 0.7, -12.0, 2.0)
+		sfx_crash.volume_db = clampf(-16.0 + impact_spd * 0.4, -16.0, -4.0)
 		sfx_crash.play()
-	impact_occurred.emit(clampf(impact_spd / 18.0, 0.2, 1.0))
+	impact_occurred.emit(clampf(dmg_add / 5.0, 0.2, 0.8))
 
 func _apply_damage_visuals() -> void:
 	var t: float = damage / 100.0
 	for i in range(_body_materials.size()):
 		var mat := _body_materials[i]
 		var orig_c := _orig_albedos[i]
-		# Darken and scuff bus body surface as damage increases
-		mat.albedo_color = orig_c.lerp(Color(0.28, 0.24, 0.20, orig_c.a), t * 0.48)
-		mat.roughness = clampf(_orig_roughness[i] + t * 0.55, 0.0, 1.0)
+		# Realistic scratch scuffs & dulling as damage accumulates (never turns pitch black!)
+		mat.albedo_color = orig_c.lerp(Color(0.56, 0.50, 0.44, orig_c.a), t * 0.42)
+		mat.roughness = clampf(_orig_roughness[i] + t * 0.62, 0.0, 1.0)
+	# Subtle cracked/scuffed damage decal streaks on bus side & front bumper when damaged!
+	_update_scratch_decals()
+
+var _scratch_nodes: Array[Node3D] = []
+var _crack_nodes: Array[Node3D] = []
+
+func _update_scratch_decals() -> void:
+	if _scratch_nodes.is_empty() and damage >= 10.0:
+		var sc_mat := StandardMaterial3D.new()
+		sc_mat.albedo_color = Color(0.84, 0.80, 0.74, 0.88)
+		sc_mat.roughness = 0.90
+		var specs: Array = [
+			[Vector3(-1.32, 1.35, -1.8), Vector3(0.025, 0.045, 1.65), 0.14],
+			[Vector3( 1.32, 1.28, -0.8), Vector3(0.025, 0.055, 1.95), -0.10],
+			[Vector3(-1.32, 1.15,  1.2), Vector3(0.025, 0.045, 1.40), 0.18],
+			[Vector3( 0.55, 0.92, -4.74), Vector3(0.78, 0.045, 0.025), 0.08],
+			[Vector3(-0.62, 0.88, -4.74), Vector3(0.72, 0.055, 0.025), -0.12],
+		]
+		for sp in specs:
+			var m := MeshInstance3D.new()
+			var bx := BoxMesh.new()
+			bx.size = sp[1]
+			m.mesh = bx
+			m.material_override = sc_mat
+			m.position = sp[0]
+			m.rotation.x = float(sp[2])
+			m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(m)
+			_scratch_nodes.append(m)
+
+	if _crack_nodes.is_empty() and damage >= 25.0:
+		var cr_mat := StandardMaterial3D.new()
+		cr_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		cr_mat.albedo_color = Color(0.92, 0.96, 1.0, 0.78)
+		cr_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		var cr_specs: Array = [
+			[Vector3(-0.55, 2.24, -4.22), Vector3(0.46, 0.012, 0.008), 0.58],
+			[Vector3(-0.42, 2.18, -4.22), Vector3(0.32, 0.010, 0.008), -0.72],
+			[Vector3( 0.42, 2.26, -4.22), Vector3(0.52, 0.012, 0.008), -0.45],
+			[Vector3( 0.56, 2.15, -4.22), Vector3(0.36, 0.010, 0.008), 0.86],
+			[Vector3( 0.05, 2.34, -4.22), Vector3(0.62, 0.011, 0.008), 0.24],
+		]
+		for cs in cr_specs:
+			var cm := MeshInstance3D.new()
+			var cbx := BoxMesh.new()
+			cbx.size = cs[1]
+			cm.mesh = cbx
+			cm.material_override = cr_mat
+			cm.position = cs[0]
+			cm.rotation.z = float(cs[2])
+			cm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(cm)
+			_crack_nodes.append(cm)
+
+	var show_n: int = int(clampf(damage / 16.0, 0.0, float(_scratch_nodes.size())))
+	for i in range(_scratch_nodes.size()):
+		_scratch_nodes[i].visible = (i < show_n)
+	var show_c: int = 0 if damage < 25.0 else int(clampf((damage - 15.0) / 15.0, 0.0, float(_crack_nodes.size())))
+	for i in range(_crack_nodes.size()):
+		_crack_nodes[i].visible = (i < show_c)
 
 func _update_lights() -> void:
 	var beam_energy: float = 0.0

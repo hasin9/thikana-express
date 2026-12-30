@@ -648,9 +648,11 @@ func _on_metrics_updated(m: Dictionary) -> void:
 			float(m.get("sim_time", 0.0)),
 			boarded_arr,
 			int(m.get("next_stop_idx", 1)),
-			String(m.get("next_stop_name", "Mirpur 10")),
+			String(m.get("next_stop_name", "New Market")),
 			int(m.get("next_stop_dist", 0)),
-			t_snap
+			t_snap,
+			float(m.get("bus_s", 0.0)),
+			float(m.get("bus_lat", -7.0))
 		)
 
 	if _board_panel:

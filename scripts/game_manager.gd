@@ -34,6 +34,7 @@ var _stop_boarded: Array[bool] = []
 var _sig_fined: Array[bool] = []
 var _last_stop_hint_time: float = -10.0
 var _last_auto_lamps: bool = false
+var _hud_tick: float = 0.0
 
 var _bus: BusController
 var _highway: HighwayBuilder
@@ -205,14 +206,14 @@ func _on_bus_door_toggled(is_open: bool) -> void:
 			toast_requested.emit("%s - Helper calling passengers..." % String(st["name"]), "stop", 2.8)
 
 func _find_near_unboarded_stop() -> int:
-	if _bus == null:
-		return -1
-	var p := _bus.global_position
+	if _bus == null: return -1
+	var sp: Dictionary = DhakaRoute.world_to_spline(_bus.global_position)
+	var bs: float = float(sp["s"])
+	var bl: float = float(sp["lat"])
 	for i in range(1, DhakaRoute.STOPS.size()):
-		if _stop_boarded[i]:
-			continue
-		var sz: float = float(DhakaRoute.STOPS[i]["z"])
-		if absf(sz - p.z) < 28.0 and p.x < -5.2:
+		if _stop_boarded[i]: continue
+		var ss: float = float(DhakaRoute.STOPS[i]["s"])
+		if absf(ss - bs) < 32.0 and bl < -4.5:
 			return i
 	return -1
 
@@ -257,7 +258,8 @@ func _process(delta: float) -> void:
 		return
 
 	trip_time += delta
-	var p := _bus.global_position
+	var sp: Dictionary = DhakaRoute.world_to_spline(_bus.global_position)
+	var bs: float = float(sp["s"])
 	var speed_kmh: float = _bus.linear_velocity.length() * 3.6
 
 	# Passenger boarding progress (6.8s so male helper steps down -> waves -> pax climb stairs & sit -> helper grabs pole!)
@@ -290,43 +292,43 @@ func _process(delta: float) -> void:
 			_last_stop_hint_time = sim_time
 			toast_requested.emit("%s stop! Open DOOR (F) to board" % String(DhakaRoute.STOPS[near_idx]["name"]), "stop", 2.2)
 
-	# Traffic signal banner & red light fine check
 	var sig_banner := {"show": false, "state": "green", "text": ""}
 	for i in range(DhakaRoute.SIGNALS.size()):
 		var sg: Dictionary = DhakaRoute.SIGNALS[i]
-		var d_ahead: float = p.z - float(sg["z"])
+		var d_ahead: float = float(sg["s"]) - bs
 		var s_state := DhakaRoute.get_signal_state(i, sim_time)
-		if d_ahead > -2.0 and d_ahead < 48.0:
+		if d_ahead > -2.0 and d_ahead < 52.0:
 			sig_banner["show"] = true
 			sig_banner["state"] = s_state
-			if s_state == "red":
-				sig_banner["text"] = "RED LIGHT - STOP! (%dm)" % maxi(0, int(d_ahead))
-			elif s_state == "yellow":
-				sig_banner["text"] = "YELLOW - GET READY"
-			else:
-				sig_banner["text"] = "GREEN - GO!"
-		if not _sig_fined[i] and d_ahead < 1.0 and d_ahead > -5.0 and s_state == "red" and speed_kmh > 15.0:
+			if s_state == "red": sig_banner["text"] = "RED LIGHT - STOP! (%dm)" % maxi(0, int(d_ahead))
+			elif s_state == "yellow": sig_banner["text"] = "YELLOW - GET READY"
+			else: sig_banner["text"] = "GREEN - GO!"
+		if not _sig_fined[i] and d_ahead < 1.0 and d_ahead > -6.0 and s_state == "red" and speed_kmh > 15.0:
 			_sig_fined[i] = true
 			violations += 1
 			cash = maxi(0, cash - 100)
-			if _sfx_fine:
-				_sfx_fine.play()
+			if _sfx_fine: _sfx_fine.play()
 			toast_requested.emit("RED LIGHT VIOLATION! Fine -Tk 100", "warn", 2.8)
 
-	# End-of-route finish if player drives straight past Motijheel
-	if p.z <= DhakaRoute.ROUTE_END_Z - 32.0 and not _stop_boarded[DhakaRoute.STOPS.size() - 1]:
+	if bs >= DhakaRoute.ROUTE_END_S - 18.0 and not _stop_boarded[DhakaRoute.STOPS.size() - 1]:
 		_finish_trip(false)
+
+	# Throttle HUD & Minimap broadcasts to 10 Hz for silky 60 FPS on Android!
+	_hud_tick += delta
+	if _hud_tick < 0.10:
+		return
+	_hud_tick = 0.0
 
 	var next_idx := _find_next_stop_idx()
 	var next_st: Dictionary = DhakaRoute.STOPS[next_idx]
-	var next_dist := maxi(0, int(p.z - float(next_st["z"])))
-	var progress := clampf(absf(p.z) / absf(DhakaRoute.ROUTE_END_Z), 0.0, 1.0)
+	var next_dist := maxi(0, int(float(next_st["s"]) - bs))
+	var progress := clampf(bs / maxf(1.0, DhakaRoute.ROUTE_END_S), 0.0, 1.0)
 	var board_pct := clampf(board_timer / 6.8, 0.0, 1.0) if boarding else 0.0
 	var traffic_snap: Array = []
 	if _highway and _highway.traffic_node and _highway.traffic_node.has_method("get_traffic_snapshot"):
 		traffic_snap = _highway.traffic_node.call("get_traffic_snapshot")
+	var jam_now: Dictionary = DhakaRoute.get_jam_at_s(bs)
 
-	var jam_now: Dictionary = DhakaRoute.get_jam_at(p.z)
 	hud_metrics_updated.emit({
 		"mode": mode,
 		"crashed": false,
@@ -345,6 +347,8 @@ func _process(delta: float) -> void:
 		"jam_color": jam_now["color"],
 		"env_label": _highway.get_env_label() if _highway else "AUTO",
 		"traffic_snap": traffic_snap,
+		"bus_s": bs,
+		"bus_lat": float(sp["lat"]),
 		"sim_time": sim_time,
 		"stop_boarded": _stop_boarded.duplicate(),
 		"safety": maxi(0, 100 - bumps * 7 - violations * 12),

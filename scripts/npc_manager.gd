@@ -190,21 +190,26 @@ func _apply_seated_pose(npc: Dictionary) -> void:
 	if torso: torso.rotation = Vector3(-0.02, 0.0, 0.0)
 
 func _spawn_sidewalk_walkers() -> void:
-	for i in range(20):
+	# 12 crisp walking pedestrians placed on the REAL curving sidewalks (super fast!)
+	for i in range(12):
 		var side_sign: float = -1.0 if (i % 2 == 0) else 1.0
-		var wx: float = (-17.5 - randf() * 1.4) if side_sign < 0.0 else (15.5 + randf() * 2.2)
-		var wz: float = -10.0 - float(i) * 26.0 - randf() * 12.0
-		var dir: float = -1.0 if (i % 3 != 0) else 1.0
+		var lat: float = (-17.5 - randf() * 1.2) if side_sign < 0.0 else (15.5 + randf() * 2.0)
+		var ws: float = 18.0 + float(i) * 32.0
+		var dir: float = 1.0 if (i % 3 != 0) else -1.0
 		var sc: PackedScene = _npc_scenes[i % _npc_scenes.size()]
 		var npc := _make_npc(sc, self)
 		var root: Node3D = npc["root"]
-		root.position = Vector3(wx, 0.22, wz)
-		root.rotation.y = 0.0 if dir < 0.0 else PI
+		var fr: Dictionary = DhakaRoute.sample(ws)
+		root.position = (fr["pos"] as Vector3) + (fr["right"] as Vector3) * lat + Vector3(0.0, 0.22, 0.0)
+		root.rotation.y = float(fr["yaw"]) + (0.0 if dir > 0.0 else PI)
+		for mi in root.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			(mi as MeshInstance3D).visibility_range_end = 95.0
 		npc["base_y"] = 0.22
-		npc["lane_x"] = wx
+		npc["s"] = ws
+		npc["lat"] = lat
 		npc["dir"] = dir
-		npc["speed"] = 1.15 + randf() * 0.40
-		npc["side"] = side_sign
+		npc["speed"] = 1.15 + randf() * 0.35
 		_walkers.append(npc)
 
 func _spawn_stop_passengers() -> void:
@@ -212,20 +217,25 @@ func _spawn_stop_passengers() -> void:
 	for idx in range(DhakaRoute.STOPS.size()):
 		var group: Array = []
 		if idx == 0:
-			_stop_npcs.append(group)
-			continue
+			_stop_npcs.append(group); continue
 		var st: Dictionary = DhakaRoute.STOPS[idx]
-		var sz: float = float(st["z"])
-		var count: int = mini(6, int(st["pax_wait"]))
+		var ss: float = float(st["s"])
+		var fr: Dictionary = DhakaRoute.sample(ss)
+		var count: int = mini(5, int(st["pax_wait"]))
 		for p_i in range(count):
 			var sc: PackedScene = _npc_scenes[(idx + p_i) % _npc_scenes.size()]
 			var npc := _make_npc(sc, self)
 			var root: Node3D = npc["root"]
-			var home := Vector3(-14.4, 0.22, sz - 3.6 + float(p_i) * 1.42)
+			var home: Vector3 = (fr["pos"] as Vector3) - (fr["right"] as Vector3) * 14.4 + (fr["fwd"] as Vector3) * (-3.2 + float(p_i) * 1.45) + Vector3(0.0, 0.22, 0.0)
 			root.position = home
-			root.rotation.y = -PI * 0.5 # face road (+X)
+			root.rotation.y = float(fr["yaw"]) - PI * 0.5
+			for mi in root.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				(mi as MeshInstance3D).visibility_range_end = 105.0
 			npc["base_y"] = 0.22
 			npc["home"] = home
+			npc["stop_s"] = ss
+			npc["home_yaw"] = root.rotation.y
 			npc["stop_idx"] = idx
 			npc["boarded"] = false
 			_apply_idle_pose(npc, 0.0)
@@ -293,37 +303,38 @@ func reset_all() -> void:
 				root.reparent(self, true)
 			root.visible = true
 			root.position = npc["home"]
-			root.rotation = Vector3(0.0, -PI * 0.5, 0.0)
+			root.rotation = Vector3(0.0, float(npc["home_yaw"]), 0.0)
 			npc["boarded"] = false
 			_apply_idle_pose(npc, 0.0)
 
 func _process(delta: float) -> void:
 	_anim_time += delta
-	var bz: float = _bus.global_position.z if _bus else 0.0
+	var bus_s: float = 0.0
+	if _bus:
+		bus_s = float(DhakaRoute.world_to_spline(_bus.global_position)["s"])
 
-	# 1. Sidewalk pedestrians with natural human stride
+	# 1. Sidewalk pedestrians walking along the REAL curving sidewalks (culled past 95m!)
 	for npc in _walkers:
 		var root: Node3D = npc["root"]
-		var dir: float = float(npc["dir"])
-		var spd: float = float(npc["speed"])
-		root.position.z += dir * spd * delta
-		var ph: float = float(npc["phase"]) + delta * spd * 3.1
+		var ws: float = float(npc["s"]) + float(npc["dir"]) * float(npc["speed"]) * delta
+		if ws < bus_s - 50.0 or ws > bus_s + 170.0:
+			ws = clampf(bus_s + randf_range(35.0, 145.0), 10.0, DhakaRoute.ROAD_MAX_S - 20.0)
+		npc["s"] = ws
+		if absf(ws - bus_s) > 95.0:
+			continue
+		var fr: Dictionary = DhakaRoute.sample(ws)
+		root.position = (fr["pos"] as Vector3) + (fr["right"] as Vector3) * float(npc["lat"]) + Vector3(0.0, 0.22, 0.0)
+		root.rotation.y = float(fr["yaw"]) + (0.0 if float(npc["dir"]) > 0.0 else PI)
+		var ph: float = float(npc["phase"]) + delta * float(npc["speed"]) * 3.1
 		npc["phase"] = ph
 		_apply_human_walk(npc, ph, 1.0)
 
-		var rel: float = root.position.z - bz
-		if rel > 75.0 or rel < -290.0:
-			root.position.z = clampf(bz - randf_range(65.0, 260.0), DhakaRoute.ROAD_MIN_Z + 80.0, 40.0)
-			root.position.x = float(npc["lane_x"])
-
-	# 2. Calm idle breathing for waiting stop passengers
+	# 2. Calm idle breathing ONLY for nearby stop passengers (huge CPU save!)
 	for idx in range(1, _stop_npcs.size()):
 		var group: Array = _stop_npcs[idx]
 		for npc in group:
-			if bool(npc["boarded"]):
-				continue
-			var root: Node3D = npc["root"]
-			if absf(root.position.z - bz) < 110.0:
+			if bool(npc["boarded"]): continue
+			if absf(float(npc["stop_s"]) - bus_s) < 90.0:
 				_apply_idle_pose(npc, sin(_anim_time * 1.9 + float(npc["phase"])))
 
 	# 3. Real stair-climb -> aisle-walk -> sit-down boarding sequence!
