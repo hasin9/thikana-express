@@ -15,6 +15,7 @@ func _ready() -> void:
 	_build_road_markings()
 	_build_roadside_props()
 	_flush_batches()
+	add_child(load("res://scripts/traffic.gd").new())
 
 ## Static props are grouped into MultiMeshes (per 150 m chunk, so far chunks get culled).
 var _batches: Dictionary = {}
