@@ -900,6 +900,8 @@ func reset_to_start() -> void:
 	damage = 0.0
 	door_open = false
 	handbrake_on = false
+	wipers_on = false
+	fuel = 95.0
 	indicator_mode = 0
 	gear_index = 2
 	_current_steer = 0.0

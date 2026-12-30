@@ -565,12 +565,16 @@ func _build_azimpur_terminal() -> void:
 	# Park 5 realistic buses cleanly inside SIDE Bays 1 & 3 (keeping player's center Bay 2 WIDE OPEN!)
 	var coach_sc := load("res://assets/models/traffic/ena.glb") as PackedScene
 	var th_sc := load("res://assets/models/Thikana_Express_bus.glb") as PackedScene
+	var tire_mat := _make_mat(Color(0.08, 0.08, 0.09), 0.92, 0.04)
+	var rim_mat := _make_mat(Color(0.76, 0.79, 0.84), 0.28, 0.82)
+	var tire_mesh := CylinderMesh.new(); tire_mesh.top_radius = 0.505; tire_mesh.bottom_radius = 0.505; tire_mesh.height = 0.30; tire_mesh.radial_segments = 14
+	var rim_mesh := CylinderMesh.new(); rim_mesh.top_radius = 0.28; rim_mesh.bottom_radius = 0.28; rim_mesh.height = 0.32; rim_mesh.radial_segments = 12
 	var parked_defs: Array = [
-		[coach_sc, Vector3(-18.0, 0.06,  6.0), 0.0, 1.0],
-		[coach_sc, Vector3(-18.0, 0.06, 22.0), 0.0, 1.0],
-		[th_sc,    Vector3(-18.0, 0.06, 36.0), 180.0, 1.0],
-		[coach_sc, Vector3(  4.0, 0.06, 10.0), 0.0, 1.0],
-		[th_sc,    Vector3(  4.0, 0.06, 28.0), 180.0, 1.0],
+		[coach_sc, Vector3(-18.0, 0.06,  6.0), 0.0, 1.0, true],
+		[coach_sc, Vector3(-18.0, 0.06, 22.0), 0.0, 1.0, true],
+		[th_sc,    Vector3(-18.0, 0.06, 36.0), 180.0, 1.0, false],
+		[coach_sc, Vector3(  4.0, 0.06, 10.0), 0.0, 1.0, true],
+		[th_sc,    Vector3(  4.0, 0.06, 28.0), 180.0, 1.0, false],
 	]
 	for pd in parked_defs:
 		var sc_p: PackedScene = pd[0]
@@ -580,6 +584,15 @@ func _build_azimpur_terminal() -> void:
 		inst.rotation_degrees.y = float(pd[2])
 		inst.scale = Vector3.ONE * float(pd[3])
 		_opt_static(inst, 180.0)
+		if bool(pd[4]):
+			# ena.glb had static wheels carved for traffic spinning -> attach clean wheels on parked terminal coaches!
+			for wp in [Vector3(-1.05, 0.505, 3.33), Vector3(1.05, 0.505, 3.33), Vector3(-0.96, 0.505, -2.84), Vector3(0.96, 0.505, -2.84)]:
+				var tm := MeshInstance3D.new(); tm.mesh = tire_mesh; tm.material_override = tire_mat
+				tm.position = wp; tm.rotation_degrees.z = 90.0; tm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				inst.add_child(tm)
+				var rm := MeshInstance3D.new(); rm.mesh = rim_mesh; rm.material_override = rim_mat
+				rm.position = wp; rm.rotation_degrees.z = 90.0; rm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				inst.add_child(rm)
 		add_child(inst)
 
 	# Terminal planter trees using ONLY user's real_tree_a.glb / real_tree_b.glb!
