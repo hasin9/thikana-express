@@ -73,10 +73,16 @@ func _draw() -> void:
 	# MRT Line-6 green median line
 	draw_rect(Rect2(road_cx - 2.0, 0, 4.0, h), Color(0.06, 0.58, 0.38, 0.95), true)
 
-	# Bright Google-Maps cyan navigation route polyline ahead of bus!
+	# Google Maps-style LIVE traffic-colored route polyline (Blue/Green smooth -> Amber moderate -> Red JAM!)
 	var nav_lane_x: float = road_cx - 7.0 * scale_x
-	draw_line(Vector2(nav_lane_x, center.y), Vector2(nav_lane_x, 24.0), Color(0.18, 0.68, 1.0, 0.92), 4.5, true)
-	draw_line(Vector2(nav_lane_x, center.y), Vector2(nav_lane_x, 24.0), Color(0.72, 0.90, 1.0, 0.70), 1.5, true)
+	var seg_px: float = 16.0
+	var sy: float = center.y
+	while sy > 24.0:
+		var sy_next: float = maxf(24.0, sy - seg_px)
+		var world_z: float = bus_pos.z + (sy - center.y) / scale_z
+		var jam_c: Color = DhakaRoute.get_jam_at(world_z)["color"]
+		draw_line(Vector2(nav_lane_x, sy), Vector2(nav_lane_x, sy_next), jam_c, 4.6, true)
+		sy = sy_next
 
 	# Live traffic signals (red / yellow / green crosswalk bars)
 	for i in range(DhakaRoute.SIGNALS.size()):
@@ -136,9 +142,11 @@ func _draw() -> void:
 	draw_colored_polygon(tri, Color(0.20, 0.74, 1.0, 1.0))
 	draw_polyline(tri + PackedVector2Array([tri[0]]), Color.WHITE, 1.8, true)
 
-	# Google Maps-style top green navigation banner pill!
+	var jam_here: Dictionary = DhakaRoute.get_jam_at(bus_pos.z)
+	# Google Maps-style top green navigation banner pill + live Jam dot!
 	draw_rect(Rect2(0, 0, w, 24.0), Color(0.05, 0.44, 0.30, 0.96), true)
-	draw_string(font, Vector2(6, 15), "↑ %dm %s" % [next_stop_dist, next_stop_name], HORIZONTAL_ALIGNMENT_LEFT, w - 26, 9, Color.WHITE)
+	draw_circle(Vector2(10, 12), 4.5, jam_here["color"])
+	draw_string(font, Vector2(18, 15), "↑ %dm %s" % [next_stop_dist, next_stop_name], HORIZONTAL_ALIGNMENT_LEFT, w - 38, 9, Color.WHITE)
 	# Compass N badge
 	draw_circle(Vector2(w - 13, 12), 8.0, Color(0.08, 0.12, 0.16, 0.90))
 	draw_string(font, Vector2(w - 20, 15), "N", HORIZONTAL_ALIGNMENT_CENTER, 14, 9, Color(1.0, 0.38, 0.34))

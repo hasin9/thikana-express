@@ -262,11 +262,18 @@ func _build_trip_strip() -> void:
 	v.add_child(row2)
 
 	var route_lbl := Label.new()
-	route_lbl.text = "Uttara -> Motijheel"
+	route_lbl.text = "Azimpur -> Mirpur 10"
 	route_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	route_lbl.add_theme_font_size_override("font_size", 10)
 	route_lbl.add_theme_color_override("font_color", Color(0.76, 0.84, 0.90))
 	row2.add_child(route_lbl)
+
+	var jam_lbl := Label.new()
+	jam_lbl.name = "JamBadge"
+	jam_lbl.text = "MODERATE"
+	jam_lbl.add_theme_font_size_override("font_size", 10)
+	jam_lbl.add_theme_color_override("font_color", Color(0.98, 0.78, 0.16))
+	row2.add_child(jam_lbl)
 
 	_btn_weather = Button.new()
 	_btn_weather.text = "AUTO"
@@ -406,7 +413,7 @@ func _build_title_modal() -> void:
 	v.add_child(title)
 
 	var sub := Label.new()
-	sub.text = "Uttara  ->  Mirpur 10  ->  Agargaon  ->  Farmgate  ->  Shahbag  ->  Motijheel"
+	sub.text = "Azimpur -> New Market -> Science Lab -> Farmgate -> Agargaon -> Kazipara -> Mirpur 10"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 11)
 	sub.add_theme_color_override("font_color", Color(0.78, 0.86, 0.92))
@@ -599,7 +606,7 @@ func _on_metrics_updated(m: Dictionary) -> void:
 	if mode_s == "finished":
 		var crashed: bool = bool(m.get("crashed", false))
 		_fin_badge.text = "BUS BREAKDOWN" if crashed else "TRIP COMPLETE"
-		_fin_title.text = "Bus Heavily Damaged" if crashed else "Arrived at Motijheel!"
+		_fin_title.text = "Bus Heavily Damaged" if crashed else "Arrived at Mirpur 10!"
 		var total_sec: int = int(m.get("trip_time", 0.0))
 		var mins: int = total_sec / 60
 		var secs: int = total_sec % 60
@@ -623,6 +630,11 @@ func _on_metrics_updated(m: Dictionary) -> void:
 		_lbl_dist.text = "%dm" % int(m.get("next_stop_dist", 0))
 	if _route_bar:
 		_route_bar.value = float(m.get("progress", 0.0)) * 100.0
+	if _trip_strip and m.has("jam_label"):
+		var jb := _trip_strip.find_child("JamBadge", true, false) as Label
+		if jb:
+			jb.text = String(m["jam_label"])
+			jb.add_theme_color_override("font_color", m["jam_color"])
 	if _btn_weather and m.has("env_label"):
 		_btn_weather.text = String(m["env_label"])
 

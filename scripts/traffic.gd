@@ -73,33 +73,24 @@ func _ready() -> void:
 	_wheel_spoke_mat.metallic = 0.85
 	_wheel_spoke_mat.roughness = 0.22
 
-	# Iconic Dhaka traffic lineup — ALL 13 real 3D models active (bike + Bangladesh Ambulance!)
+	# Dense real-world Dhaka traffic fleet (38 real 3D vehicles!)
+	# Clusters naturally into heavy jams at New Market, Science Lab, Farmgate, Kazipara & Mirpur 10!
 	var plan: Array = [
-		["bike",      1,  -20.0, 2],
-		["rickshaw",  1,  -28.0, 0],
-		["ambulance", 1,  -40.0, 2],
-		["cng",       1,  -54.0, 1],
-		["police",    1,  -80.0, 2],
-		["bike",     -1,  -26.0, 0],
-		["car",      -1,  -38.0, 0],
-		["ena",      -1,  -70.0, 1],
-		["rickshaw", -1,  -95.0, 2],
-		["ambulance",-1, -110.0, 0],
-		["corx",      1, -124.0, 2],
-		["fuso",      1, -150.0, 1],
-		["cng",      -1, -135.0, 1],
-		["bike",      1, -162.0, 2],
-		["e180",      1, -190.0, 2],
-		["btruck",   -1, -210.0, 1],
-		["cross",    -1, -172.0, 0],
-		["truck",     1, -245.0, 0],
-		["rickshaw",  1, -295.0, 0],
-		["bike",     -1, -312.0, 0],
-		["cng",       1, -330.0, 1],
-		["ena",       1, -390.0, 1],
-		["car",       1, -430.0, 2],
-		["truck",    -1, -460.0, 1],
-		["cross",     1, -510.0, 2],
+		["bike",      1,  -22.0, 2], ["rickshaw",  1,  -30.0, 0], ["ambulance", 1,  -46.0, 2], ["cng",  1,  -62.0, 1],
+		["police",    1,  -85.0, 2], ["car",      -1,  -38.0, 0], ["ena",      -1,  -72.0, 1], ["bike",-1,  -28.0, 0],
+		["rickshaw", -1,  -95.0, 2], ["corx",      1, -124.0, 2], ["fuso",      1, -152.0, 1], ["cng", -1, -135.0, 1],
+		# New Market Heavy Jam pocket
+		["cng",       1, -430.0, 1], ["rickshaw",  1, -445.0, 0], ["bike",      1, -458.0, 2], ["ena",  1, -475.0, 1],
+		["car",       1, -490.0, 2], ["rickshaw",  1, -510.0, 0], ["cng",      -1, -460.0, 1], ["bike",-1, -478.0, 0],
+		# Science Lab Heavy Jam pocket
+		["ambulance", 1, -855.0, 2], ["cng",       1, -870.0, 1], ["rickshaw",  1, -885.0, 0], ["btruck",-1,-905.0, 1],
+		["e180",      1, -920.0, 2], ["truck",     1, -955.0, 0],
+		# Farmgate Extreme Jam pocket
+		["ena",       1,-1795.0, 1], ["cng",       1,-1815.0, 1], ["bike",      1,-1828.0, 2], ["rickshaw",1,-1845.0,0],
+		["cross",     1,-1860.0, 2], ["police",   -1,-1835.0, 0], ["fuso",     -1,-1875.0, 1],
+		# Agargaon -> Kazipara -> Mirpur 10
+		["car",       1,-2540.0, 2], ["bike",      1,-2820.0, 2], ["cng",       1,-3520.0, 1], ["rickshaw",1,-3545.0,0],
+		["ambulance",-1,-3580.0, 0], ["ena",      -1,-3960.0, 1], ["cross",     1,-3985.0, 2],
 	]
 	for p in plan:
 		_spawn(String(p[0]), int(p[1]), float(p[2]), int(p[3]))
@@ -466,9 +457,14 @@ func _physics_process(delta: float) -> void:
 
 		var side: int = int(d["side"])
 		var dir: float = -1.0 if side > 0 else 1.0
-		var want: float = float(d["cruise"])
+		# Authentic Dhaka traffic jam speed scaling per real-world zone!
+		var jam_info: Dictionary = DhakaRoute.get_jam_at(c.global_position.z)
+		var jam_lv: float = float(jam_info["level"])
+		var jam_spd_mult: float = clampf(1.12 - jam_lv * 0.78, 0.24, 1.0)
+		var want: float = float(d["cruise"]) * jam_spd_mult
 		var ahead := _gap(c, float(d["x"]), dir, 0.0)
-		var safe: float = 4.2 + float(d["v"]) * 1.3
+		# Bumper-to-bumper packing inside heavy jam zones!
+		var safe: float = lerpf(4.4, 2.5, jam_lv) + float(d["v"]) * lerpf(1.3, 0.85, jam_lv)
 
 		if side > 0:
 			for s_i in range(DhakaRoute.SIGNALS.size()):

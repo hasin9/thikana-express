@@ -248,6 +248,24 @@ func _make_sidewalk_tex() -> ImageTexture:
 
 # --- World Geometry ---
 
+func _make_asphalt_tex() -> ImageTexture:
+	var w := 64
+	var h := 64
+	var img := Image.create(w, h, false, Image.FORMAT_RGBA8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 2026
+	for y in range(h):
+		for x in range(w):
+			var n: float = rng.randf_range(-0.028, 0.028)
+			# Subtle darker tire-track bands along lanes
+			var wear: float = 0.0
+			var mx := absf(float(x) - 32.0)
+			if mx > 6.0 and mx < 16.0:
+				wear = -0.025
+			var v: float = clampf(0.18 + n + wear, 0.11, 0.26)
+			img.set_pixel(x, y, Color(v, v + 0.005, v + 0.015, 1.0))
+	return ImageTexture.create_from_image(img)
+
 func _build_ground_and_road() -> void:
 	var road_len: float = DhakaRoute.ROAD_MAX_Z - DhakaRoute.ROAD_MIN_Z
 	var z_center: float = (DhakaRoute.ROAD_MAX_Z + DhakaRoute.ROAD_MIN_Z) * 0.5
@@ -271,12 +289,15 @@ func _build_ground_and_road() -> void:
 	ground.add_child(ground_col)
 	add_child(ground)
 
-	# 27m wide Dhaka asphalt avenue
+	# 27m wide Dhaka asphalt avenue with weathered grain & tire tracks
 	var road_mesh := MeshInstance3D.new()
 	var road_box := BoxMesh.new()
 	road_box.size = Vector3(DhakaRoute.ROAD_HALF * 2.0, 0.05, road_len)
 	road_mesh.mesh = road_box
-	road_mesh.material_override = _make_mat(Color(0.17, 0.18, 0.20), 0.86)
+	var road_mat := _make_mat(Color(1.0, 1.0, 1.0), 0.88)
+	road_mat.albedo_texture = _make_asphalt_tex()
+	road_mat.uv1_scale = Vector3(5.0, road_len / 14.0, 1.0)
+	road_mesh.material_override = road_mat
 	road_mesh.position = Vector3(0.0, 0.02, z_center)
 	add_child(road_mesh)
 
@@ -372,8 +393,10 @@ func _build_road_markings_and_median() -> void:
 		z -= 10.0
 
 func _build_mrt_viaduct_and_lamps() -> void:
-	var road_len: float = DhakaRoute.ROAD_MAX_Z - DhakaRoute.ROAD_MIN_Z
-	var z_center: float = (DhakaRoute.ROAD_MAX_Z + DhakaRoute.ROAD_MIN_Z) * 0.5
+	# Authentic Dhaka MRT Line-6 elevated viaduct ONLY from Farmgate (-1700) -> Mirpur 10 (-4180)!
+	# (Azimpur -> New Market -> Science Lab -> Kalabagan stays open-sky just like real Mirpur Road!)
+	var mrt_len: float = DhakaRoute.MRT_START_Z - DhakaRoute.MRT_END_Z
+	var mrt_center: float = (DhakaRoute.MRT_START_Z + DhakaRoute.MRT_END_Z) * 0.5
 
 	var conc_mat := _make_mat(Color(0.76, 0.77, 0.75), 0.9)
 	var deck_mat := _make_mat(Color(0.70, 0.72, 0.70), 0.88)
@@ -381,37 +404,36 @@ func _build_mrt_viaduct_and_lamps() -> void:
 	var mrt_green := _make_mat(Color(0.02, 0.47, 0.34), 0.65)
 	var pole_mat := _make_mat(Color(0.42, 0.44, 0.48), 0.58)
 
-	# Continuous deck slab & parapet rails & signature MRT-6 green stripe
-	# Disable shadow casting on overhead slab so NO harsh grey shadow rectangle slides along the asphalt!
 	var deck := MeshInstance3D.new()
 	var deck_box := BoxMesh.new()
-	deck_box.size = Vector3(7.2, 0.65, road_len)
+	deck_box.size = Vector3(7.2, 0.65, mrt_len)
 	deck.mesh = deck_box
 	deck.material_override = deck_mat
-	deck.position = Vector3(0.0, 8.65, z_center)
+	deck.position = Vector3(0.0, 8.65, mrt_center)
 	deck.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(deck)
 
 	var parapet_box := BoxMesh.new()
-	parapet_box.size = Vector3(0.25, 0.82, road_len)
+	parapet_box.size = Vector3(0.25, 0.82, mrt_len)
 	var stripe_box := BoxMesh.new()
-	stripe_box.size = Vector3(0.10, 0.28, road_len)
-	for side in [-1.0, 1.0]:
+	stripe_box.size = Vector3(0.10, 0.28, mrt_len)
+	for side_v in [-1.0, 1.0]:
+		var side: float = float(side_v)
 		var pr := MeshInstance3D.new()
 		pr.mesh = parapet_box
 		pr.material_override = rail_mat
-		pr.position = Vector3(side * 3.55, 9.35, z_center)
+		pr.position = Vector3(side * 3.55, 9.35, mrt_center)
 		pr.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(pr)
 
 		var st := MeshInstance3D.new()
 		st.mesh = stripe_box
 		st.material_override = mrt_green
-		st.position = Vector3(side * 3.70, 9.0, z_center)
+		st.position = Vector3(side * 3.70, 9.0, mrt_center)
 		st.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(st)
 
-	# Viaduct piers, pier caps & street lamps every 27m
+	# Viaduct piers only along MRT-6 section; street lamps along ENTIRE Azimpur -> Mirpur 10 route!
 	var pier_box := BoxMesh.new()
 	pier_box.size = Vector3(1.8, 8.2, 1.8)
 	var cap_box := BoxMesh.new()
@@ -427,24 +449,31 @@ func _build_mrt_viaduct_and_lamps() -> void:
 
 	var z := 80.0
 	while z >= DhakaRoute.ROAD_MIN_Z:
-		_queue(pier_box, conc_mat, Vector3(0.0, 4.1, z))
-		_queue(cap_box, conc_mat, Vector3(0.0, 8.0, z))
+		if z <= DhakaRoute.MRT_START_Z and not _near_mrt_station(z, 26.0):
+			_queue(pier_box, conc_mat, Vector3(0.0, 4.1, z))
+			_queue(cap_box, conc_mat, Vector3(0.0, 8.0, z))
 
 		var lz := z - 13.5
 		_queue(pole_box, pole_mat, Vector3(0.0, 3.1, lz))
 		_queue(arm_box, pole_mat, Vector3(0.0, 6.1, lz))
 		for s in [-2.2, 2.2]:
-			_queue(bulb_box, _lamp_bulb_mat, Vector3(s, 6.02, lz))
+			_queue(bulb_box, _lamp_bulb_mat, Vector3(float(s), 6.02, lz))
 			var pool := MeshInstance3D.new()
 			pool.mesh = pool_mesh
 			pool.material_override = _lamp_pool_mat
-			pool.position = Vector3(s * 2.4, 0.06, lz)
+			pool.position = Vector3(float(s) * 2.4, 0.06, lz)
 			pool.rotation_degrees.x = -90.0
 			pool.visible = false
 			pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(pool)
 			_lamp_pools.append(pool)
 		z -= 27.0
+
+func _near_mrt_station(z: float, margin: float) -> bool:
+	for st in DhakaRoute.MRT_STATIONS:
+		if absf(float(st["z"]) - z) < margin:
+			return true
+	return false
 
 func _build_metro_trains() -> void:
 	var metro_tex := _make_metro_tex()
@@ -458,9 +487,10 @@ func _build_metro_trains() -> void:
 	nose_box.size = Vector3(1.8, 0.42, 0.25)
 
 	var defs := [
-		{"x": -1.8, "z": -58.0, "dir": -1.0, "speed": 22.0},
-		{"x": 1.8, "z": -340.0, "dir": 1.0, "speed": 26.0},
-		{"x": -1.8, "z": -1200.0, "dir": -1.0, "speed": 25.0},
+		{"x": -1.8, "z": -1980.0, "dir": -1.0, "speed": 22.0},
+		{"x":  1.8, "z": -2420.0, "dir":  1.0, "speed": 26.0},
+		{"x": -1.8, "z": -3020.0, "dir": -1.0, "speed": 25.0},
+		{"x":  1.8, "z": -3680.0, "dir":  1.0, "speed": 24.0},
 	]
 	for d in defs:
 		var train_root := Node3D.new()
@@ -578,32 +608,11 @@ func _build_cityscape() -> void:
 				lbl.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 				add_child(lbl)
 
-			# Sidewalk trees + Krishnachura orange blooms
-			if not near_stop and i % 2 == 0:
-				var sc := 0.9 + _seeded(s_idx + 4.0) * 0.55
-				var tx: float = side * (DhakaRoute.ROAD_HALF + 2.6)
-				_queue(trunk_mesh, trunk_mat, Vector3(tx, 2.1 * sc, z - 6.0), 0.0, Vector3.ONE * sc)
-				_queue(canopy_mesh, leaf_mat, Vector3(tx, 4.8 * sc, z - 6.0), 0.0, Vector3(1.0, 0.85, 1.0) * sc)
-				var has_flower := _seeded(s_idx + 5.0) > 0.68
-				_queue(canopy_mesh, krish_mat if has_flower else leaf_bright,
-					Vector3(tx + 1.0 * sc, 5.4 * sc, z - 6.8 * sc), 0.5, Vector3(0.72, 0.64, 0.72) * sc)
-
-		# Foot overbridge every ~286m (skip intersections/signals)
-		if i % 11 == 4 and not _near_any_signal(z, 40.0):
-			var deck_b := BoxMesh.new()
-			deck_b.size = Vector3(DhakaRoute.ROAD_HALF * 2.0 + 4.0, 0.45, 3.2)
-			_queue(deck_b, bridge_steel, Vector3(0.0, 6.2, z))
-			var rail_b := BoxMesh.new()
-			rail_b.size = Vector3(DhakaRoute.ROAD_HALF * 2.0 + 4.0, 0.16, 0.16)
-			_queue(rail_b, bridge_rail, Vector3(0.0, 7.3, z - 1.5))
-			var sup_b := BoxMesh.new()
-			sup_b.size = Vector3(0.7, 6.4, 1.4)
-			_queue(sup_b, bridge_steel, Vector3(-DhakaRoute.ROAD_HALF - 1.5, 3.2, z))
-			_queue(sup_b, bridge_steel, Vector3(DhakaRoute.ROAD_HALF + 1.5, 3.2, z))
-			_add_billboard_panel(Vector3(0.0, 7.05, z + 1.66), 0.0, i % DhakaRoute.BILLBOARDS.size(), Vector2(8.8, 1.9))
+			# Real organic branching Dhaka trees (dhaka_tree.glb & krishnachura_tree.glb — NO flat balls!)
+			# (placed in dedicated _build_real_landmarks_and_trees pass for clean performance)
 
 		# Roadside billboard on oncoming side
-		if i % 7 == 2:
+		if i % 9 == 3:
 			var bp_mesh := BoxMesh.new()
 			bp_mesh.size = Vector3(0.35, 8.4, 0.35)
 			_queue(bp_mesh, pole_mat, Vector3(DhakaRoute.ROAD_HALF + 3.8, 4.2, z + 4.0))
@@ -611,6 +620,106 @@ func _build_cityscape() -> void:
 
 		z -= 26.0
 		i += 1
+
+	_build_real_landmarks_and_trees()
+
+func _build_real_landmarks_and_trees() -> void:
+	# 1. Iconic NEW MARKET DHAKA Heritage Triple-Arch Gate (left sidewalk at z = -460m!)
+	var nm_sc := load("res://assets/models/landmarks/new_market_gate.glb") as PackedScene
+	if nm_sc:
+		var nm := nm_sc.instantiate() as Node3D
+		nm.position = Vector3(-DhakaRoute.ROAD_HALF - 4.4, 0.22, -460.0)
+		for mi in nm.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(nm)
+		var nm_lbl := Label3D.new()
+		nm_lbl.text = "NEW MARKET • DHAKA"
+		nm_lbl.font_size = 54
+		nm_lbl.pixel_size = 0.014
+		nm_lbl.modulate = Color(1.0, 0.90, 0.48)
+		nm_lbl.outline_size = 8
+		nm_lbl.outline_modulate = Color(0.28, 0.08, 0.06, 0.95)
+		nm_lbl.position = Vector3(-DhakaRoute.ROAD_HALF - 3.05, 8.15, -460.0)
+		nm_lbl.rotation_degrees.y = 90.0
+		add_child(nm_lbl)
+
+	# 2. Iconic Dhaka MRT Line-6 Elevated Metro Stations (Farmgate, Agargaon, Shewrapara, Kazipara, Mirpur 10)
+	var mrt_sc := load("res://assets/models/landmarks/mrt_station.glb") as PackedScene
+	if mrt_sc:
+		for st_info in DhakaRoute.MRT_STATIONS:
+			var sz: float = float(st_info["z"])
+			var st := mrt_sc.instantiate() as Node3D
+			st.position = Vector3(0.0, 0.0, sz)
+			for mi in st.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(st)
+			var mlbl := Label3D.new()
+			mlbl.text = "MRT-6 • %s" % String(st_info["name"])
+			mlbl.font_size = 64
+			mlbl.pixel_size = 0.018
+			mlbl.modulate = Color(0.98, 0.96, 0.80)
+			mlbl.outline_size = 10
+			mlbl.outline_modulate = Color(0.01, 0.25, 0.16, 0.95)
+			mlbl.position = Vector3(0.0, 11.4, sz + 22.8)
+			add_child(mlbl)
+
+	# 3. Curved Steel-Truss Dhaka Foot Overbridges (New Market, Science Lab, Kalabagan, Bijoy Sarani)
+	var fob_sc := load("res://assets/models/landmarks/foot_overbridge.glb") as PackedScene
+	if fob_sc:
+		for ob in DhakaRoute.OVERBRIDGES:
+			var oz: float = float(ob["z"])
+			var fob := fob_sc.instantiate() as Node3D
+			fob.position = Vector3(0.0, 0.0, oz)
+			for mi in fob.find_children("*", "MeshInstance3D", true, false):
+				(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(fob)
+
+	# 4. Iconic MIRPUR 10 GOLCHATTAR Monument & Fountain finale!
+	var m10_sc := load("res://assets/models/landmarks/mirpur10_roundabout.glb") as PackedScene
+	if m10_sc:
+		var m10 := m10_sc.instantiate() as Node3D
+		m10.position = Vector3(0.0, 0.0, DhakaRoute.ROUTE_END_Z - 42.0)
+		for mi in m10.find_children("*", "MeshInstance3D", true, false):
+			(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(m10)
+		var ml := Label3D.new()
+		ml.text = "MIRPUR 10 ROUNDABOUT"
+		ml.font_size = 68
+		ml.pixel_size = 0.020
+		ml.modulate = Color(1.0, 0.90, 0.42)
+		ml.outline_size = 10
+		ml.outline_modulate = Color(0.04, 0.18, 0.12, 0.95)
+		ml.position = Vector3(0.0, 10.6, DhakaRoute.ROUTE_END_Z - 36.0)
+		add_child(ml)
+
+	# 5. Organic Multi-Branch Dhaka Trees & Red-Orange Krishnachura Blooms along both sidewalks!
+	var tr_sc := load("res://assets/models/landmarks/dhaka_tree.glb") as PackedScene
+	var kr_sc := load("res://assets/models/landmarks/krishnachura_tree.glb") as PackedScene
+	if tr_sc and kr_sc:
+		var tz := 40.0
+		var tidx := 0
+		while tz >= DhakaRoute.ROAD_MIN_Z + 40.0:
+			for side_v in [-1.0, 1.0]:
+				var side: float = float(side_v)
+				var near_s := false
+				if side < 0.0:
+					for st in DhakaRoute.STOPS:
+						if absf(float(st["z"]) - tz) < 22.0:
+							near_s = true
+							break
+				if near_s:
+					continue
+				var is_krish := _seeded(float(tidx * 19 + side)) > 0.64
+				var t_inst := (kr_sc if is_krish else tr_sc).instantiate() as Node3D
+				var sc: float = 0.85 + _seeded(float(tidx * 11 + side)) * 0.42
+				t_inst.position = Vector3(side * (DhakaRoute.ROAD_HALF + 2.8), 0.22, tz)
+				t_inst.rotation_degrees.y = _seeded(float(tidx * 7 + side)) * 360.0
+				t_inst.scale = Vector3.ONE * sc
+				for mi in t_inst.find_children("*", "MeshInstance3D", true, false):
+					(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				add_child(t_inst)
+			tz -= 46.0
+			tidx += 1
 
 func _build_skyline_towers() -> void:
 	# Uses user's super_low-poly_background_buildings.glb (deduplicated & trimmed < 750 tris/tower!)
@@ -829,16 +938,16 @@ func _build_rain_system() -> void:
 func _process(delta: float) -> void:
 	_pulse_time += delta
 
-	# Animate overhead MRT Line-6 metro trains
+	# Animate overhead MRT Line-6 metro trains strictly along Farmgate -> Mirpur 10!
 	for tr in _metro_trains:
 		var n: Node3D = tr["node"]
 		var d: float = float(tr["dir"])
 		var spd: float = float(tr["speed"])
 		n.position.z += d * spd * delta
-		if n.position.z < DhakaRoute.ROAD_MIN_Z - 20.0:
-			n.position.z = DhakaRoute.ROAD_MAX_Z + 10.0
-		elif n.position.z > DhakaRoute.ROAD_MAX_Z + 40.0:
-			n.position.z = DhakaRoute.ROAD_MIN_Z
+		if n.position.z < DhakaRoute.MRT_END_Z + 20.0:
+			n.position.z = DhakaRoute.MRT_START_Z - 40.0
+		elif n.position.z > DhakaRoute.MRT_START_Z - 20.0:
+			n.position.z = DhakaRoute.MRT_END_Z + 40.0
 
 	# Update traffic signal lamps
 	for i in range(_signal_lamps.size()):

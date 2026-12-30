@@ -117,7 +117,7 @@ func start_trip() -> void:
 		_cam_rig.call("set_title_mode", false)
 	mode = "playing"
 	trip_state_changed.emit(mode)
-	toast_requested.emit("Trip started! Uttara -> Motijheel", "stop", 2.8)
+	toast_requested.emit("Trip started! Azimpur -> Mirpur 10", "stop", 2.8)
 
 func return_to_menu() -> void:
 	mode = "title"
@@ -326,6 +326,7 @@ func _process(delta: float) -> void:
 	if _highway and _highway.traffic_node and _highway.traffic_node.has_method("get_traffic_snapshot"):
 		traffic_snap = _highway.traffic_node.call("get_traffic_snapshot")
 
+	var jam_now: Dictionary = DhakaRoute.get_jam_at(p.z)
 	hud_metrics_updated.emit({
 		"mode": mode,
 		"crashed": false,
@@ -340,6 +341,8 @@ func _process(delta: float) -> void:
 		"board_pct": board_pct,
 		"board_stop_name": String(DhakaRoute.STOPS[active_stop_idx]["name"]) if active_stop_idx > 0 else "",
 		"signal_banner": sig_banner,
+		"jam_label": String(jam_now["label"]),
+		"jam_color": jam_now["color"],
 		"env_label": _highway.get_env_label() if _highway else "AUTO",
 		"traffic_snap": traffic_snap,
 		"sim_time": sim_time,
