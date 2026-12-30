@@ -44,6 +44,17 @@ func _draw() -> void:
 	var center := Vector2(w * 0.5, h * 0.66)
 	var scale_px: float = 0.28 # Real North-Up Google Maps zoom (~500m visible!)
 
+	# Draw intersecting left & right side streets at all 9 major crossings!
+	for sg_r in DhakaRoute.SIGNALS:
+		var fr_s: Dictionary = DhakaRoute.sample(float(sg_r["s"]))
+		var sp_w: Vector3 = fr_s["pos"]
+		var rt_w: Vector3 = fr_s["right"]
+		var p_l: Vector2 = _world_to_map(sp_w.x - rt_w.x * 110.0, sp_w.z - rt_w.z * 110.0, center, scale_px)
+		var p_r: Vector2 = _world_to_map(sp_w.x + rt_w.x * 110.0, sp_w.z + rt_w.z * 110.0, center, scale_px)
+		if (p_l.y < -30.0 and p_r.y < -30.0) or (p_l.y > h + 30.0 and p_r.y > h + 30.0):
+			continue
+		draw_line(p_l, p_r, Color(0.24, 0.28, 0.34, 0.95), 6.0, true)
+
 	# Draw REAL curving OpenStreetMap Dhaka avenue with live jam colors!
 	var n: int = DhakaRoute.SPLINE_PTS.size() - 1
 	for i in range(n):

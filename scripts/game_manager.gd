@@ -285,12 +285,20 @@ func _process(delta: float) -> void:
 				_finish_trip(false)
 			active_stop_idx = -1
 
-	# Stop approach hint
+	# AUTO passenger boarding at bus stops — NO manual DOOR button press needed!
 	var near_idx := _find_near_unboarded_stop()
-	if near_idx != -1 and not boarding and speed_kmh < 10.0 and not _bus.door_open:
-		if sim_time - _last_stop_hint_time > 3.5:
+	if near_idx != -1 and not boarding:
+		if speed_kmh < 12.0:
+			boarding = true
+			board_timer = 0.0
+			active_stop_idx = near_idx
+			if _highway and _highway.npc_node and _highway.npc_node.has_method("start_boarding"):
+				_highway.npc_node.call("start_boarding", near_idx)
+			var st_auto: Dictionary = DhakaRoute.STOPS[near_idx]
+			toast_requested.emit("%s - Auto boarding passengers..." % String(st_auto["name"]), "stop", 2.8)
+		elif sim_time - _last_stop_hint_time > 3.5:
 			_last_stop_hint_time = sim_time
-			toast_requested.emit("%s stop! Open DOOR (F) to board" % String(DhakaRoute.STOPS[near_idx]["name"]), "stop", 2.2)
+			toast_requested.emit("%s stop! Slow down to auto-board" % String(DhakaRoute.STOPS[near_idx]["name"]), "stop", 2.2)
 
 	var sig_banner := {"show": false, "state": "green", "text": ""}
 	for i in range(DhakaRoute.SIGNALS.size()):

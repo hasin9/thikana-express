@@ -315,19 +315,26 @@ func _build_curved_road_and_viaduct() -> void:
 
 	var s: float = 0.0
 	var idx: int = 0
+	var sleeper_mesh := BoxMesh.new(); sleeper_mesh.size = Vector3(2.4, 0.14, 0.28)
+	var sleeper_xfs: Array[Transform3D] = []
+	var pier_sc := load("res://assets/models/landmarks/mrt6_pier.glb") as PackedScene
+	var portal_sc := load("res://assets/models/landmarks/mrt6_portal.glb") as PackedScene
+
 	while s <= s1 - 20.0:
 		var fr: Dictionary = DhakaRoute.sample(s)
 		var p: Vector3 = fr["pos"]
 		var rt: Vector3 = fr["right"]
 		var b := Basis(Vector3.UP, float(fr["yaw"]))
-		for lx in [-8.8, -5.2, 5.4, 8.9]:
-			dash_xfs.append(Transform3D(b, p + rt * float(lx) + Vector3(0.0, 0.048, 0.0)))
-		if idx % 3 == 0:
+		var near_cross: bool = _near_signal(s, 14.0)
+		if not near_cross:
+			for lx in [-8.8, -5.2, 5.4, 8.9]:
+				dash_xfs.append(Transform3D(b, p + rt * float(lx) + Vector3(0.0, 0.048, 0.0)))
+		if idx % 3 == 0 and not near_cross:
 			pole_xfs.append(Transform3D(b, p + Vector3(0.0, 3.1, 0.0)))
 			arm_xfs.append(Transform3D(b, p + Vector3(0.0, 6.1, 0.0)))
 			for side_v in [-2.2, 2.2]:
 				bulb_xfs.append(Transform3D(b, p + rt * float(side_v) + Vector3(0.0, 6.02, 0.0)))
-				if idx % 6 == 0: # Keep light pools crisp & super lightweight!
+				if idx % 6 == 0:
 					var pool := MeshInstance3D.new()
 					pool.mesh = pool_mesh
 					pool.material_override = _lamp_pool_mat
@@ -337,9 +344,22 @@ func _build_curved_road_and_viaduct() -> void:
 					pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 					add_child(pool)
 					_lamp_pools.append(pool)
-		if idx % 3 == 0 and s >= DhakaRoute.MRT_START_S and not _near_mrt_station(s, 28.0):
-			pier_xfs.append(Transform3D(b, p + Vector3(0.0, 4.1, 0.0)))
-			cap_xfs.append(Transform3D(b, p + Vector3(0.0, 8.0, 0.0)))
+		# Gorgeous Dhaka MRT-6 architectural hammerhead V-piers & steel catenary portals!
+		if s >= DhakaRoute.MRT_START_S and not _near_mrt_station(s, 28.0):
+			if idx % 3 == 0 and pier_sc:
+				var pier := pier_sc.instantiate() as Node3D
+				pier.position = p
+				pier.rotation.y = float(fr["yaw"])
+				_opt_static(pier, 220.0)
+				add_child(pier)
+			if idx % 5 == 0 and portal_sc:
+				var portal := portal_sc.instantiate() as Node3D
+				portal.position = p
+				portal.rotation.y = float(fr["yaw"])
+				_opt_static(portal, 200.0)
+				add_child(portal)
+			sleeper_xfs.append(Transform3D(b, p + rt * -1.95 + Vector3(0.0, 9.22, 0.0)))
+			sleeper_xfs.append(Transform3D(b, p + rt *  1.95 + Vector3(0.0, 9.22, 0.0)))
 		s += 12.0
 		idx += 1
 
@@ -348,13 +368,37 @@ func _build_curved_road_and_viaduct() -> void:
 	_make_mm(pole_mesh, pole_mat, pole_xfs)
 	_make_mm(arm_mesh, pole_mat, arm_xfs)
 	_make_mm(bulb_mesh, _lamp_bulb_mat, bulb_xfs)
-	_make_mm(pier_mesh, mrt_mat, pier_xfs)
-	_make_mm(cap_mesh, mrt_mat, cap_xfs)
+	_make_mm(sleeper_mesh, _make_mat(Color(0.46, 0.45, 0.43), 0.90), sleeper_xfs)
 
-	# 6. Curved MRT Line-6 Elevated Deck (ONLY Farmgate -> Mirpur 10!)
-	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 20.0, -3.6, 3.6, 8.85, 12.0, mrt_mat, 0.65)
-	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 20.0, -3.72, -3.55, 9.25, 12.0, mrt_green, 0.45)
-	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 20.0,  3.55,  3.72, 9.25, 12.0, mrt_green, 0.45)
+	# 6. Gorgeous Curved Dhaka MRT Line-6 Box-Girder Viaduct Deck (Farmgate -> Mirpur 10!)
+	var conc_light := _make_mat(Color(0.80, 0.81, 0.79), 0.80)
+	var conc_soffit := _make_mat(Color(0.58, 0.60, 0.59), 0.88)
+	var glass_parapet := StandardMaterial3D.new()
+	glass_parapet.albedo_color = Color(0.28, 0.66, 0.62, 0.42)
+	glass_parapet.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass_parapet.metallic = 0.25; glass_parapet.roughness = 0.14
+	glass_parapet.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var ballast_mat := _make_mat(Color(0.25, 0.24, 0.23), 0.96)
+	var rail_mat := _make_mat(Color(0.56, 0.58, 0.62), 0.34, 0.82)
+
+	# Lower box-girder spine + wide upper cantilevered deck slab
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -2.55, 2.55, 8.68, 12.0, conc_soffit, 0.42)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.15, 4.15, 9.15, 12.0, conc_light, 0.48)
+	# Signature Dhaka Metro teal fascia ribbon + translucent acoustic noise barriers + coping cap!
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.24, -4.02, 9.62, 12.0, mrt_green, 0.52)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0,  4.02,  4.24, 9.62, 12.0, mrt_green, 0.52)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.20, -4.06, 10.48, 12.0, glass_parapet, 0.86)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0,  4.06,  4.20, 10.48, 12.0, glass_parapet, 0.86)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -4.24, -4.02, 10.56, 12.0, conc_light, 0.12)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0,  4.02,  4.24, 10.56, 12.0, conc_light, 0.12)
+	# Dual crushed ballast beds + 4 gleaming standard-gauge steel rails!
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, -3.25, -0.65, 9.18, 10.0, ballast_mat)
+	_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0,  0.65,  3.25, 9.18, 10.0, ballast_mat)
+	for rx in [-2.67, -1.23, 1.23, 2.67]:
+		_add_ribbon(DhakaRoute.MRT_START_S, DhakaRoute.MRT_END_S, 18.0, float(rx) - 0.06, float(rx) + 0.06, 9.31, 10.0, rail_mat)
+
+	# Build REAL left & right intersecting side streets at all 9 major Dhaka crossings!
+	_build_side_streets(road_mat, white_mat, yellow_mat, mrt_green)
 
 func _make_mm(mesh: Mesh, mat: Material, xfs: Array[Transform3D]) -> void:
 	if xfs.is_empty():
@@ -408,26 +452,123 @@ func _near_mrt_station(s: float, margin: float) -> bool:
 			return true
 	return false
 
+func _near_signal(s: float, margin: float) -> bool:
+	for sg in DhakaRoute.SIGNALS:
+		if absf(float(sg["s"]) - s) < margin:
+			return true
+	return false
+
+func _build_side_streets(road_mat: Material, white_mat: Material, yellow_mat: Material, green_mat: Material) -> void:
+	# Authentic left & right branching roads at all 9 major Azimpur -> Mirpur 10 intersections!
+	var side_asphalt := BoxMesh.new(); side_asphalt.size = Vector3(110.0, 0.08, 15.0)
+	var side_walk := BoxMesh.new(); side_walk.size = Vector3(110.0, 0.24, 3.2)
+	var side_dash := BoxMesh.new(); side_dash.size = Vector3(4.2, 0.03, 0.22)
+	var side_edge := BoxMesh.new(); side_edge.size = Vector3(110.0, 0.035, 0.20)
+	var zebra := BoxMesh.new(); zebra.size = Vector3(2.8, 0.035, 0.9)
+	var sw_mat := _make_mat(Color(0.68, 0.66, 0.62), 0.92)
+	var post_mat := _make_mat(Color(0.28, 0.31, 0.35), 0.55)
+	var post_mesh := BoxMesh.new(); post_mesh.size = Vector3(0.20, 4.6, 0.20)
+	var sign_mesh := BoxMesh.new(); sign_mesh.size = Vector3(4.4, 0.95, 0.14)
+
+	for sg in DhakaRoute.SIGNALS:
+		var fr: Dictionary = DhakaRoute.sample(float(sg["s"]))
+		var holder := Node3D.new()
+		holder.position = fr["pos"]
+		holder.rotation.y = float(fr["yaw"])
+		add_child(holder)
+
+		for side_v in [-1.0, 1.0]:
+			var side: float = float(side_v)
+			var cx: float = side * (DhakaRoute.ROAD_HALF + 54.0)
+			# Branching asphalt carriageway (cut right across the sidewalk!)
+			var rd := MeshInstance3D.new()
+			rd.mesh = side_asphalt; rd.material_override = road_mat
+			rd.position = Vector3(cx, 0.20, 0.0)
+			rd.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			rd.visibility_range_end = 210.0
+			holder.add_child(rd)
+
+			# Bordering sidewalks on both sides of the cross-street
+			for sz_v in [-9.1, 9.1]:
+				var sw := MeshInstance3D.new()
+				sw.mesh = side_walk; sw.material_override = sw_mat
+				sw.position = Vector3(cx, 0.13, float(sz_v))
+				sw.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				sw.visibility_range_end = 180.0
+				holder.add_child(sw)
+
+			# Yellow center dashes + white edge lines along side road
+			for dx in [18.0, 30.0, 42.0, 54.0, 66.0, 78.0, 90.0]:
+				var dm := MeshInstance3D.new()
+				dm.mesh = side_dash; dm.material_override = yellow_mat
+				dm.position = Vector3(side * float(dx), 0.25, 0.0)
+				dm.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				dm.visibility_range_end = 160.0
+				holder.add_child(dm)
+			for ez in [-6.8, 6.8]:
+				var em := MeshInstance3D.new()
+				em.mesh = side_edge; em.material_override = white_mat
+				em.position = Vector3(cx, 0.25, float(ez))
+				em.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				em.visibility_range_end = 160.0
+				holder.add_child(em)
+
+			# Cross-street pedestrian zebra crossing right at the mouth
+			for zi in range(-3, 4):
+				var zb := MeshInstance3D.new()
+				zb.mesh = zebra; zb.material_override = white_mat
+				zb.position = Vector3(side * (DhakaRoute.ROAD_HALF + 2.4), 0.255, float(zi) * 1.9)
+				zb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				zb.visibility_range_end = 140.0
+				holder.add_child(zb)
+
+			# Dhaka green-and-white junction directional signboard on left corner!
+			if side < 0.0:
+				var post := MeshInstance3D.new()
+				post.mesh = post_mesh; post.material_override = post_mat
+				post.position = Vector3(-DhakaRoute.ROAD_HALF - 2.2, 2.3, -9.8)
+				post.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				holder.add_child(post)
+				var sgn := MeshInstance3D.new()
+				sgn.mesh = sign_mesh; sgn.material_override = green_mat
+				sgn.position = Vector3(-DhakaRoute.ROAD_HALF - 2.2, 4.4, -9.8)
+				sgn.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				holder.add_child(sgn)
+				var slbl := Label3D.new()
+				slbl.text = "<  %s  >" % String(sg["name"]).to_upper()
+				slbl.font_size = 30; slbl.pixel_size = 0.0085
+				slbl.modulate = Color.WHITE
+				slbl.position = Vector3(-DhakaRoute.ROAD_HALF - 2.2, 4.4, -9.68)
+				slbl.visibility_range_end = 110.0
+				holder.add_child(slbl)
+
 func _build_metro_trains() -> void:
-	var metro_tex := _make_metro_tex()
-	var body_mat := _make_mat(Color(1, 1, 1), 0.45, 0.15)
-	body_mat.albedo_texture = metro_tex
-	var car_box := BoxMesh.new(); car_box.size = Vector3(2.85, 3.1, 15.2)
+	# REAL user-attached Dhaka Metro Rail MRT-6 train (mrt6_cab + mrt6_mid + mrt6_cab)!
+	var cab_sc := load("res://assets/models/landmarks/mrt6_cab.glb") as PackedScene
+	var mid_sc := load("res://assets/models/landmarks/mrt6_mid.glb") as PackedScene
+	if cab_sc == null or mid_sc == null:
+		return
 
 	var defs := [
-		{"lat": -1.8, "s": 2150.0, "dir":  1.0, "speed": 22.0},
-		{"lat":  1.8, "s": 2950.0, "dir": -1.0, "speed": 25.0},
-		{"lat": -1.8, "s": 3620.0, "dir":  1.0, "speed": 23.0},
+		{"lat": -1.95, "s": 2180.0, "dir":  1.0, "speed": 22.0},
+		{"lat":  1.95, "s": 3180.0, "dir": -1.0, "speed": 24.0},
 	]
 	for d in defs:
 		var train_root := Node3D.new()
-		for c_idx in range(3): # 3-car sleek lightweight MRT train
-			var car := MeshInstance3D.new()
-			car.mesh = car_box
-			car.material_override = body_mat
-			car.position = Vector3(0.0, 0.0, float(c_idx - 1) * 16.0)
-			car.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			train_root.add_child(car)
+		var c0 := cab_sc.instantiate() as Node3D
+		c0.position = Vector3(0.0, 0.0, -20.5)
+		_opt_static(c0, 260.0)
+		train_root.add_child(c0)
+		var c1 := mid_sc.instantiate() as Node3D
+		c1.position = Vector3(0.0, 0.0, 0.0)
+		_opt_static(c1, 260.0)
+		train_root.add_child(c1)
+		var c2 := cab_sc.instantiate() as Node3D
+		c2.position = Vector3(0.0, 0.0, 20.5)
+		c2.rotation_degrees.y = 180.0
+		_opt_static(c2, 260.0)
+		train_root.add_child(c2)
+
 		add_child(train_root)
 		_metro_trains.append({"node": train_root, "lat": float(d["lat"]), "s": float(d["s"]), "dir": float(d["dir"]), "speed": float(d["speed"])})
 
@@ -450,6 +591,9 @@ func _build_curved_cityscape() -> void:
 
 		for side_v in [-1.0, 1.0]:
 			var side: float = float(side_v)
+			# Leave wide clean opening for intersecting left/right side streets!
+			if _near_signal(s, 22.0):
+				continue
 			var s_idx := float(i * 7 + (3 if side > 0.0 else 0))
 			var near_stop := false
 			if side < 0.0:
@@ -460,7 +604,7 @@ func _build_curved_cityscape() -> void:
 			var w := 13.0 + r1 * 8.0
 			var h := 11.0 + pow(r2, 0.85) * 28.0
 			var d := 20.0 + r1 * 5.0
-			var lat: float = side * (DhakaRoute.ROAD_HALF + 11.0 + w * 0.5)
+			var lat: float = side * (DhakaRoute.ROAD_HALF + 12.6 + w * 0.5)
 			var style := int(floor(_seeded(s_idx + 2.0) * 4.0)) % 4
 
 			var bld := MeshInstance3D.new()
@@ -547,12 +691,11 @@ func _build_real_landmarks_and_trees() -> void:
 		_opt_static(m10, 240.0)
 		add_child(m10)
 
-	# 5. User's REAL detailed tree GLBs (maple_tree.glb -> real_tree_b.glb, tree_animate.glb -> real_tree_a.glb)
-	#    + organic red-orange krishnachura_tree.glb! Strict visibility culling for 60 FPS!
+	# 5. ONLY USER'S attached realistic trees (single extracted real_tree_a.glb + real_tree_b.glb)!
+	#    Placed cleanly 6.8m behind the road curb so NO branch EVER intrudes onto the asphalt!
 	var tr_a := load("res://assets/models/landmarks/real_tree_a.glb") as PackedScene
 	var tr_b := load("res://assets/models/landmarks/real_tree_b.glb") as PackedScene
-	var kr_sc := load("res://assets/models/landmarks/krishnachura_tree.glb") as PackedScene
-	var ts: float = 40.0
+	var ts: float = 48.0
 	var ti: int = 0
 	while ts <= DhakaRoute.ROAD_MAX_S - 50.0:
 		var fr_t: Dictionary = DhakaRoute.sample(ts)
@@ -560,23 +703,25 @@ func _build_real_landmarks_and_trees() -> void:
 		var rt: Vector3 = fr_t["right"]
 		for side_v in [-1.0, 1.0]:
 			var side: float = float(side_v)
+			if _near_signal(ts, 24.0):
+				continue
 			var near_s := false
 			if side < 0.0:
 				for st in DhakaRoute.STOPS:
-					if absf(float(st["s"]) - ts) < 26.0:
+					if absf(float(st["s"]) - ts) < 28.0:
 						near_s = true; break
 			if near_s: continue
-			var pick := ti % 3
-			var sc_res: PackedScene = tr_a if (pick == 0 and tr_a) else (tr_b if (pick == 1 and tr_b) else kr_sc)
+			var sc_res: PackedScene = tr_a if ((ti + (0 if side < 0.0 else 1)) % 2 == 0 and tr_a) else tr_b
 			if sc_res == null: continue
 			var t_inst := sc_res.instantiate() as Node3D
-			var sc: float = 0.78 + _seeded(float(ti * 13 + side)) * 0.34
-			t_inst.position = p + rt * (side * (DhakaRoute.ROAD_HALF + 3.2)) + Vector3(0.0, 0.22, 0.0)
+			var sc: float = 0.72 + _seeded(float(ti * 13 + side)) * 0.24
+			# Trunk at ROAD_HALF + 6.8m (20.3m from center); canopy max radius ~3.8m -> 3.0m clear of asphalt!
+			t_inst.position = p + rt * (side * (DhakaRoute.ROAD_HALF + 6.8)) + Vector3(0.0, 0.22, 0.0)
 			t_inst.rotation.y = _seeded(float(ti * 7 + side)) * TAU
 			t_inst.scale = Vector3.ONE * sc
 			_opt_static(t_inst, 130.0)
 			add_child(t_inst)
-		ts += 78.0
+		ts += 64.0
 		ti += 1
 
 func _opt_static(root: Node3D, vis_end: float) -> void:
@@ -715,7 +860,7 @@ func _process(delta: float) -> void:
 		tr["s"] = s
 		var fr: Dictionary = DhakaRoute.sample(s)
 		var n: Node3D = tr["node"]
-		n.position = (fr["pos"] as Vector3) + (fr["right"] as Vector3) * float(tr["lat"]) + Vector3(0.0, 10.75, 0.0)
+		n.position = (fr["pos"] as Vector3) + (fr["right"] as Vector3) * float(tr["lat"]) + Vector3(0.0, 9.30, 0.0)
 		n.rotation.y = float(fr["yaw"]) + (0.0 if float(tr["dir"]) > 0.0 else PI)
 
 	for i in range(_signal_lamps.size()):
