@@ -8,8 +8,9 @@ extends Node3D
 
 # mass kg, cruise km/h, accel m/s2, model yaw deg, length m, horn pitch, wheel_radius_m, is_three_wheeler
 const KINDS := {
-	"bike":     [180.0, 46.0, 3.0,   0.0, 2.05, 1.95, 0.31, false],
-	"rickshaw": [200.0, 12.0, 0.5, 180.0, 2.50, 2.10, 0.34, true],
+	"bike":      [180.0, 46.0, 3.0,   0.0, 2.05, 1.95, 0.31, false],
+	"ambulance":[2600.0, 62.0, 2.8, 180.0, 4.90, 1.40, 0.35, false],
+	"rickshaw":  [200.0, 12.0, 0.5, 180.0, 2.50, 2.10, 0.34, true],
 	"cng":      [550.0, 36.0, 1.4,  90.0, 2.60, 1.50, 0.28, true],
 	"car":     [1200.0, 58.0, 2.4, 180.0, 4.40, 1.15, 0.33, false],
 	"corx":    [1200.0, 56.0, 2.3, 180.0, 4.40, 1.20, 0.33, false],
@@ -36,6 +37,8 @@ const RIDERS := {
 var _cars: Array[RigidBody3D] = []
 var _headlights: Array[Node3D] = []
 var _bike_spots: Array[Dictionary] = [] # [{mat, spot}]
+var _sirens: Array[Dictionary] = []     # [{red_mat, blue_mat}] for Bangladesh ambulance!
+var _siren_time: float = 0.0
 var _bus: Node3D
 var _highway: HighwayBuilder
 var _driver: Node3D
@@ -70,31 +73,33 @@ func _ready() -> void:
 	_wheel_spoke_mat.metallic = 0.85
 	_wheel_spoke_mat.roughness = 0.22
 
-	# Iconic Dhaka traffic lineup — ALL 12 real 3D models active (including new bike.glb!)
+	# Iconic Dhaka traffic lineup — ALL 13 real 3D models active (bike + Bangladesh Ambulance!)
 	var plan: Array = [
-		["bike",     1,  -20.0, 2],
-		["rickshaw", 1,  -28.0, 0],
-		["cng",      1,  -48.0, 1],
-		["police",   1,  -78.0, 2],
-		["bike",    -1,  -26.0, 0],
-		["car",     -1,  -38.0, 0],
-		["ena",     -1,  -70.0, 1],
-		["rickshaw",-1,  -95.0, 2],
-		["corx",     1, -118.0, 2],
-		["fuso",     1, -150.0, 1],
-		["cng",     -1, -135.0, 1],
-		["bike",     1, -162.0, 2],
-		["e180",     1, -190.0, 2],
-		["btruck",  -1, -210.0, 1],
-		["cross",   -1, -172.0, 0],
-		["truck",    1, -245.0, 0],
-		["rickshaw", 1, -295.0, 0],
-		["bike",    -1, -312.0, 0],
-		["cng",      1, -330.0, 1],
-		["ena",      1, -390.0, 1],
-		["car",      1, -430.0, 2],
-		["truck",   -1, -460.0, 1],
-		["cross",    1, -510.0, 2],
+		["bike",      1,  -20.0, 2],
+		["rickshaw",  1,  -28.0, 0],
+		["ambulance", 1,  -40.0, 2],
+		["cng",       1,  -54.0, 1],
+		["police",    1,  -80.0, 2],
+		["bike",     -1,  -26.0, 0],
+		["car",      -1,  -38.0, 0],
+		["ena",      -1,  -70.0, 1],
+		["rickshaw", -1,  -95.0, 2],
+		["ambulance",-1, -110.0, 0],
+		["corx",      1, -124.0, 2],
+		["fuso",      1, -150.0, 1],
+		["cng",      -1, -135.0, 1],
+		["bike",      1, -162.0, 2],
+		["e180",      1, -190.0, 2],
+		["btruck",   -1, -210.0, 1],
+		["cross",    -1, -172.0, 0],
+		["truck",     1, -245.0, 0],
+		["rickshaw",  1, -295.0, 0],
+		["bike",     -1, -312.0, 0],
+		["cng",       1, -330.0, 1],
+		["ena",       1, -390.0, 1],
+		["car",       1, -430.0, 2],
+		["truck",    -1, -460.0, 1],
+		["cross",     1, -510.0, 2],
 	]
 	for p in plan:
 		_spawn(String(p[0]), int(p[1]), float(p[2]), int(p[3]))
@@ -177,11 +182,28 @@ func _attach_wheels(body: Node3D, model: Node3D, kind: String, box_size: Vector3
 		_bike_spots.append({"mat": hl_mat, "spot": spot})
 		return {"wheels": wheel_nodes, "fork": fork_pivot, "fork_base": fork_base_basis}
 
-	if kind == "police":
+	if kind == "police" or kind == "ambulance":
 		for wn in ["Wheel_FL", "Wheel_FR", "Wheel_RL", "Wheel_RR"]:
 			var n := model.find_child(wn, true, false) as Node3D
 			if n:
 				wheel_nodes.append({"node": n, "base": n.basis, "axis": Vector3.RIGHT})
+		# Wire flashing Red & Blue emergency lightbar on Bangladesh Ambulance!
+		if kind == "ambulance":
+			var red_mat := StandardMaterial3D.new()
+			red_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			red_mat.albedo_color = Color(1.0, 0.14, 0.12)
+			var blue_mat := StandardMaterial3D.new()
+			blue_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			blue_mat.albedo_color = Color(0.14, 0.56, 1.0)
+			for rn in ["Lightbar_LED_Red", "Beacon_Rear_LED_Red"]:
+				var rm := model.find_child(rn, true, false) as MeshInstance3D
+				if rm:
+					rm.set_surface_override_material(0, red_mat)
+			for bn in ["Lightbar_LED_Blue", "Beacon_Rear_LED_Blue"]:
+				var bm := model.find_child(bn, true, false) as MeshInstance3D
+				if bm:
+					bm.set_surface_override_material(0, blue_mat)
+			_sirens.append({"red_mat": red_mat, "blue_mat": blue_mat})
 		if wheel_nodes.size() >= 2:
 			return {"wheels": wheel_nodes, "fork": null, "fork_base": Basis.IDENTITY}
 
@@ -398,6 +420,15 @@ func _gap(me: RigidBody3D, x: float, dir: float, back: float) -> Array:
 	return [best, speed]
 
 func _physics_process(delta: float) -> void:
+	_siren_time += delta
+	if not _sirens.is_empty():
+		var flash_red: bool = fposmod(_siren_time, 0.52) < 0.26
+		for sr in _sirens:
+			var rm: StandardMaterial3D = sr["red_mat"]
+			var bm: StandardMaterial3D = sr["blue_mat"]
+			rm.albedo_color = Color(1.0, 0.14, 0.12) if flash_red else Color(0.32, 0.04, 0.04)
+			bm.albedo_color = Color(0.14, 0.56, 1.0) if not flash_red else Color(0.04, 0.12, 0.34)
+
 	var bz: float = _bus.global_position.z if _bus else 0.0
 	var sim_t: float = _highway.sim_time if _highway else 0.0
 

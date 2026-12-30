@@ -43,7 +43,7 @@ var _mat_off_grn: StandardMaterial3D
 
 var _current_env: String = "auto"
 var _auto_mode: bool = true
-var _day_phase: float = 0.42 # Start at pleasant Dhaka morning (~10:00 AM)
+var _day_phase: float = 0.38 # Start in bright Dhaka morning (~09:07 AM) with slow 18-min cycle!
 var _auto_tick: float = 0.0
 var _auto_label: String = "AUTO 10:05"
 var _is_night: bool = false
@@ -62,6 +62,7 @@ func _ready() -> void:
 	_build_mrt_viaduct_and_lamps()
 	_build_metro_trains()
 	_build_cityscape()
+	_build_skyline_towers()
 	_build_bus_stops()
 	_build_traffic_signals()
 	_flush_batches()
@@ -606,6 +607,40 @@ func _build_cityscape() -> void:
 
 		z -= 26.0
 		i += 1
+
+func _build_skyline_towers() -> void:
+	# Uses user's super_low-poly_background_buildings.glb (deduplicated & trimmed < 750 tris/tower!)
+	var skyline_scene: PackedScene = load("res://assets/models/buildings/dhaka_skyline.glb") as PackedScene
+	if skyline_scene == null:
+		return
+	var sample_root: Node3D = skyline_scene.instantiate() as Node3D
+	var tower_templates: Array[Node3D] = []
+	for ch in sample_root.get_children():
+		if ch is Node3D:
+			var nm: String = ch.name
+			if "city block" in nm.to_lower():
+				continue
+			tower_templates.append(ch as Node3D)
+
+	if not tower_templates.is_empty():
+		var z := -80.0
+		var ti := 0
+		while z >= DhakaRoute.ROAD_MIN_Z + 120.0:
+			for side_v in [-1.0, 1.0]:
+				var side: float = float(side_v)
+				var src_t: Node3D = tower_templates[(ti + (1 if side > 0.0 else 0)) % tower_templates.size()]
+				var dup := src_t.duplicate() as Node3D
+				var tx: float = side * (DhakaRoute.ROAD_HALF + 56.0 + _seeded(float(ti * 13 + side)) * 26.0)
+				dup.position = Vector3(tx, 0.0, z + (_seeded(float(ti * 7)) - 0.5) * 40.0)
+				dup.rotation_degrees.y = _seeded(float(ti * 11 + side)) * 360.0
+				var sc: float = 0.65 + _seeded(float(ti * 17)) * 0.45
+				dup.scale = Vector3.ONE * sc
+				for mi in dup.find_children("*", "MeshInstance3D", true, false):
+					(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				add_child(dup)
+			z -= 190.0
+			ti += 1
+	sample_root.free()
 
 func _near_any_signal(z: float, margin: float) -> bool:
 	for sg in DhakaRoute.SIGNALS:

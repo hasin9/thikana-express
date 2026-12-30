@@ -202,7 +202,7 @@ func _on_bus_door_toggled(is_open: bool) -> void:
 			if _highway and _highway.npc_node and _highway.npc_node.has_method("start_boarding"):
 				_highway.npc_node.call("start_boarding", near_idx)
 			var st: Dictionary = DhakaRoute.STOPS[near_idx]
-			toast_requested.emit("%s - Boarding passengers..." % String(st["name"]), "stop", 2.2)
+			toast_requested.emit("%s - Helper calling passengers..." % String(st["name"]), "stop", 2.8)
 
 func _find_near_unboarded_stop() -> int:
 	if _bus == null:
@@ -260,10 +260,10 @@ func _process(delta: float) -> void:
 	var p := _bus.global_position
 	var speed_kmh: float = _bus.linear_velocity.length() * 3.6
 
-	# Passenger boarding progress
+	# Passenger boarding progress (5.4s so male helper steps down -> waves -> pax board -> helper climbs back & sits!)
 	if boarding and active_stop_idx > 0:
 		board_timer += delta
-		if board_timer >= 2.2:
+		if board_timer >= 5.4:
 			var st: Dictionary = DhakaRoute.STOPS[active_stop_idx]
 			_stop_boarded[active_stop_idx] = true
 			var boarded_count: int = int(st["pax_wait"])
@@ -321,7 +321,7 @@ func _process(delta: float) -> void:
 	var next_st: Dictionary = DhakaRoute.STOPS[next_idx]
 	var next_dist := maxi(0, int(p.z - float(next_st["z"])))
 	var progress := clampf(absf(p.z) / absf(DhakaRoute.ROUTE_END_Z), 0.0, 1.0)
-	var board_pct := clampf(board_timer / 2.2, 0.0, 1.0) if boarding else 0.0
+	var board_pct := clampf(board_timer / 5.4, 0.0, 1.0) if boarding else 0.0
 
 	hud_metrics_updated.emit({
 		"mode": mode,

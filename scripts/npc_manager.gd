@@ -1,12 +1,15 @@
 extends Node3D
 class_name NPCManager
 
-## Manages all articulated NPCs from 20_npc_characters_pack_-_lowpoly.glb:
-## - 20 walking sidewalk pedestrians with real swinging legs & arms
-## - Real waiting passengers at all 5 upcoming Dhaka bus stops
-## - Walk-to-door boarding animation when player opens the bus door at a stop
+## Manages all 9-part articulated HUMAN NPCs (real knees, elbows, torso twist & hip bob!):
+## - 20 walking sidewalk pedestrians with smooth natural human gait
+## - Waiting passengers at all 5 Dhaka bus stops
+## - Authentic MALE Bus Helper (npc_helper.glb — NPC 01: cap, grey shirt, dark jeans):
+##     * SITS calmly inside the bus while driving (never waves randomly!)
+##     * At a bus stop when door opens: FIRST steps down onto the road beside the door,
+##       turns toward waiting passengers, waves to call them in, waits until they board,
+##       then climbs back onto the bus and sits back down!
 ## - Up to 12 real seated passengers visible inside Thikana_Express_bus.glb
-## - Dedicated Bus Helper (npc_helper.glb) standing by the front door & waving!
 
 const NPC_PATHS: Array[String] = [
 	"res://assets/models/npcs/npc_01.glb",
@@ -18,24 +21,25 @@ const NPC_PATHS: Array[String] = [
 ]
 const HELPER_PATH: String = "res://assets/models/npcs/npc_helper.glb"
 
-# Bus local door target where boarding NPCs walk to climb inside
+# Bus local coordinates (front = -Z, door = left front -X)
 const BUS_DOOR_LOCAL: Vector3 = Vector3(-1.42, 0.22, -4.18)
-# Helper standing inside right next to front left door (roof ~3.04m)
-const HELPER_LOCAL: Vector3 = Vector3(-0.88, 0.72, -3.55)
-# 12 visible passenger seat anchors inside Thikana_Express_bus.glb
+const BUS_INSIDE_STEP_LOCAL: Vector3 = Vector3(-0.78, 0.72, -3.55)
+const HELPER_SEAT_LOCAL: Vector3 = Vector3(-0.90, 0.56, -3.12) # Seated calm inside near front door!
+const HELPER_ROAD_LOCAL: Vector3 = Vector3(-1.82, 0.04, -3.95) # Stands outside calling passengers
+
 const SEAT_LOCAL_POSITIONS: Array[Vector3] = [
-	Vector3(-0.84, 0.62, -2.05),
-	Vector3( 0.84, 0.62, -2.05),
-	Vector3(-0.84, 0.62, -1.05),
-	Vector3( 0.84, 0.62, -1.05),
-	Vector3(-0.84, 0.62, -0.05),
-	Vector3( 0.84, 0.62, -0.05),
-	Vector3(-0.84, 0.62,  0.95),
-	Vector3( 0.84, 0.62,  0.95),
-	Vector3(-0.84, 0.62,  1.95),
-	Vector3( 0.84, 0.62,  1.95),
-	Vector3(-0.84, 0.62,  2.95),
-	Vector3( 0.84, 0.62,  2.95),
+	Vector3(-0.84, 0.56, -2.05),
+	Vector3( 0.84, 0.56, -2.05),
+	Vector3(-0.84, 0.56, -1.05),
+	Vector3( 0.84, 0.56, -1.05),
+	Vector3(-0.84, 0.56, -0.05),
+	Vector3( 0.84, 0.56, -0.05),
+	Vector3(-0.84, 0.56,  0.95),
+	Vector3( 0.84, 0.56,  0.95),
+	Vector3(-0.84, 0.56,  1.95),
+	Vector3( 0.84, 0.56,  1.95),
+	Vector3(-0.84, 0.56,  2.95),
+	Vector3( 0.84, 0.56,  2.95),
 ]
 
 var _npc_scenes: Array[PackedScene] = []
@@ -43,10 +47,13 @@ var _helper_scene: PackedScene
 var _bus: BusController
 
 var _walkers: Array[Dictionary] = []
-var _stop_npcs: Array[Array] = []       # per stop idx -> Array[Dictionary]
+var _stop_npcs: Array[Array] = []
 var _boarding_npcs: Array[Dictionary] = []
 var _seated_npcs: Array[Dictionary] = []
 var _helper: Dictionary = {}
+var _helper_state: String = "seated" # "seated" | "step_down" | "calling" | "climbing_in"
+var _helper_t: float = 0.0
+var _helper_call_timer: float = 0.0
 var _anim_time: float = 0.0
 
 func _ready() -> void:
@@ -66,52 +73,117 @@ func _make_npc(scene: PackedScene, parent: Node3D) -> Dictionary:
 	parent.add_child(root)
 	return {
 		"root": root,
-		"leg_l": root.find_child("LegL", true, false) as Node3D,
-		"leg_r": root.find_child("LegR", true, false) as Node3D,
+		"torso": root.find_child("Torso", true, false) as Node3D,
 		"arm_l": root.find_child("ArmL", true, false) as Node3D,
+		"fore_l": root.find_child("ForeL", true, false) as Node3D,
 		"arm_r": root.find_child("ArmR", true, false) as Node3D,
+		"fore_r": root.find_child("ForeR", true, false) as Node3D,
+		"thigh_l": root.find_child("ThighL", true, false) as Node3D,
+		"shin_l": root.find_child("ShinL", true, false) as Node3D,
+		"thigh_r": root.find_child("ThighR", true, false) as Node3D,
+		"shin_r": root.find_child("ShinR", true, false) as Node3D,
 		"base_y": 0.0,
 		"phase": randf() * TAU,
 	}
 
-func _apply_walk_pose(npc: Dictionary, phase: float, speed_weight: float) -> void:
+## Natural human walking biomechanics:
+## - Hip/thigh swing ±0.40 rad
+## - Knee flexion ONLY backwards during swing & push-off (never hyperextended!)
+## - Counter-swinging arms with natural bent elbows
+## - Subtle forward torso lean, shoulder counter-twist & soft double-frequency vertical bob
+func _apply_human_walk(npc: Dictionary, phase: float, weight: float) -> void:
 	var root: Node3D = npc["root"]
-	var sw: float = sin(phase) * speed_weight
-	var leg_l: Node3D = npc["leg_l"]
-	var leg_r: Node3D = npc["leg_r"]
+	var torso: Node3D = npc["torso"]
 	var arm_l: Node3D = npc["arm_l"]
+	var fore_l: Node3D = npc["fore_l"]
 	var arm_r: Node3D = npc["arm_r"]
-	if leg_l:
-		leg_l.rotation.x = sw * 0.50
-	if leg_r:
-		leg_r.rotation.x = -sw * 0.50
+	var fore_r: Node3D = npc["fore_r"]
+	var thigh_l: Node3D = npc["thigh_l"]
+	var shin_l: Node3D = npc["shin_l"]
+	var thigh_r: Node3D = npc["thigh_r"]
+	var shin_r: Node3D = npc["shin_r"]
+
+	var s: float = sin(phase)
+	var s2: float = sin(phase * 2.0)
+
+	# Thighs swing smoothly forward (+X) and back (-X)
+	if thigh_l:
+		thigh_l.rotation = Vector3(s * 0.40 * weight, 0.0, 0.0)
+	if thigh_r:
+		thigh_r.rotation = Vector3(-s * 0.40 * weight, 0.0, 0.0)
+
+	# Real knees bend ONLY backwards (-X): strongest during forward swing lift!
+	var knee_l: float = -(0.06 + maxf(0.0, sin(phase - 0.85)) * 0.62) * weight
+	var knee_r: float = -(0.06 + maxf(0.0, sin(phase + PI - 0.85)) * 0.62) * weight
+	if shin_l:
+		shin_l.rotation = Vector3(knee_l, 0.0, 0.0)
+	if shin_r:
+		shin_r.rotation = Vector3(knee_r, 0.0, 0.0)
+
+	# Arms counter-swing opposite legs with natural soft elbow bend
 	if arm_l:
-		arm_l.rotation.x = -sw * 0.42
+		arm_l.rotation = Vector3(-s * 0.28 * weight, 0.0, 0.04)
 	if arm_r:
-		arm_r.rotation.x = sw * 0.42
-	root.position.y = float(npc["base_y"]) + absf(sin(phase)) * 0.048 * speed_weight
+		arm_r.rotation = Vector3(s * 0.28 * weight, 0.0, -0.04)
+	if fore_l:
+		fore_l.rotation = Vector3((0.16 + maxf(0.0, -s) * 0.24) * weight, 0.0, 0.0)
+	if fore_r:
+		fore_r.rotation = Vector3((0.16 + maxf(0.0, s) * 0.24) * weight, 0.0, 0.0)
+
+	# Torso natural posture: slight forward lean + counter-yaw shoulder twist
+	if torso:
+		torso.rotation = Vector3(0.045 * weight, -s * 0.065 * weight, s * 0.018 * weight)
+
+	# Soft double-frequency bounce (feet stay planted, never hopping!)
+	root.position.y = float(npc["base_y"]) + (0.018 * (s2 * 0.5 + 0.5)) * weight
+
+func _apply_idle_pose(npc: Dictionary, breath: float) -> void:
+	var torso: Node3D = npc["torso"]
+	var arm_l: Node3D = npc["arm_l"]
+	var fore_l: Node3D = npc["fore_l"]
+	var arm_r: Node3D = npc["arm_r"]
+	var fore_r: Node3D = npc["fore_r"]
+	var thigh_l: Node3D = npc["thigh_l"]
+	var shin_l: Node3D = npc["shin_l"]
+	var thigh_r: Node3D = npc["thigh_r"]
+	var shin_r: Node3D = npc["shin_r"]
+
+	if thigh_l: thigh_l.rotation = Vector3(0.02, 0.03, 0.0)
+	if thigh_r: thigh_r.rotation = Vector3(-0.02, -0.03, 0.0)
+	if shin_l: shin_l.rotation = Vector3(-0.03, 0.0, 0.0)
+	if shin_r: shin_r.rotation = Vector3(-0.03, 0.0, 0.0)
+	if arm_l: arm_l.rotation = Vector3(0.04, 0.0, 0.05)
+	if arm_r: arm_r.rotation = Vector3(0.04, 0.0, -0.05)
+	if fore_l: fore_l.rotation = Vector3(0.14, 0.0, 0.0)
+	if fore_r: fore_r.rotation = Vector3(0.14, 0.0, 0.0)
+	if torso: torso.rotation = Vector3(0.01 + breath * 0.012, 0.0, 0.0)
 
 func _apply_seated_pose(npc: Dictionary) -> void:
-	var leg_l: Node3D = npc["leg_l"]
-	var leg_r: Node3D = npc["leg_r"]
+	var torso: Node3D = npc["torso"]
 	var arm_l: Node3D = npc["arm_l"]
+	var fore_l: Node3D = npc["fore_l"]
 	var arm_r: Node3D = npc["arm_r"]
-	# Positive X rotation bends lower limbs forward toward -Z
-	if leg_l:
-		leg_l.rotation = Vector3(1.36, 0.05, 0.0)
-	if leg_r:
-		leg_r.rotation = Vector3(1.36, -0.05, 0.0)
-	if arm_l:
-		arm_l.rotation = Vector3(0.45, 0.0, 0.08)
-	if arm_r:
-		arm_r.rotation = Vector3(0.45, 0.0, -0.08)
+	var fore_r: Node3D = npc["fore_r"]
+	var thigh_l: Node3D = npc["thigh_l"]
+	var shin_l: Node3D = npc["shin_l"]
+	var thigh_r: Node3D = npc["thigh_r"]
+	var shin_r: Node3D = npc["shin_r"]
+
+	# Proper 90-degree bent knees & hands resting calmly on lap!
+	if thigh_l: thigh_l.rotation = Vector3(1.46, 0.05, 0.0)
+	if shin_l: shin_l.rotation = Vector3(-1.46, 0.0, 0.0)
+	if thigh_r: thigh_r.rotation = Vector3(1.46, -0.05, 0.0)
+	if shin_r: shin_r.rotation = Vector3(-1.46, 0.0, 0.0)
+	if arm_l: arm_l.rotation = Vector3(0.28, 0.0, 0.08)
+	if fore_l: fore_l.rotation = Vector3(0.58, 0.0, 0.0)
+	if arm_r: arm_r.rotation = Vector3(0.28, 0.0, -0.08)
+	if fore_r: fore_r.rotation = Vector3(0.58, 0.0, 0.0)
+	if torso: torso.rotation = Vector3(-0.02, 0.0, 0.0)
 
 func _spawn_sidewalk_walkers() -> void:
-	# 20 living pedestrians strolling along both Dhaka sidewalks!
 	for i in range(20):
 		var side_sign: float = -1.0 if (i % 2 == 0) else 1.0
-		# Keep left walkers slightly clear of bus stop shelters (-14.2..-16.2)
-		var wx: float = (-17.4 - randf() * 1.4) if side_sign < 0.0 else (15.4 + randf() * 2.2)
+		var wx: float = (-17.5 - randf() * 1.4) if side_sign < 0.0 else (15.5 + randf() * 2.2)
 		var wz: float = -10.0 - float(i) * 26.0 - randf() * 12.0
 		var dir: float = -1.0 if (i % 3 != 0) else 1.0
 		var sc: PackedScene = _npc_scenes[i % _npc_scenes.size()]
@@ -122,7 +194,8 @@ func _spawn_sidewalk_walkers() -> void:
 		npc["base_y"] = 0.22
 		npc["lane_x"] = wx
 		npc["dir"] = dir
-		npc["speed"] = 1.25 + randf() * 0.55
+		# Realistic human walking speed (1.15 - 1.55 m/s)
+		npc["speed"] = 1.15 + randf() * 0.40
 		npc["side"] = side_sign
 		_walkers.append(npc)
 
@@ -142,62 +215,26 @@ func _spawn_stop_passengers() -> void:
 			var root: Node3D = npc["root"]
 			var home := Vector3(-14.4, 0.22, sz - 3.6 + float(p_i) * 1.42)
 			root.position = home
-			root.rotation.y = -PI * 0.5 # face road (+X toward stopped bus!)
+			root.rotation.y = -PI * 0.5 # face road (+X toward stopped bus)
 			npc["base_y"] = 0.22
 			npc["home"] = home
 			npc["stop_idx"] = idx
 			npc["boarded"] = false
+			_apply_idle_pose(npc, 0.0)
 			group.append(npc)
 		_stop_npcs.append(group)
 
 func _spawn_bus_helper() -> void:
 	if _helper_scene == null or _bus == null:
 		return
+	# Authentic MALE Dhaka bus helper (NPC 01: cap, grey shirt, dark jeans, sneakers!)
 	_helper = _make_npc(_helper_scene, _bus)
 	var h_root: Node3D = _helper["root"]
-	h_root.position = HELPER_LOCAL
-	h_root.rotation_degrees = Vector3(0.0, 72.0, 0.0) # faces front-left passenger door
-	_helper["base_y"] = HELPER_LOCAL.y
-
-	# Distinctive Dhaka Bus Helper badge + green cap so he stands out clearly!
-	var cap := MeshInstance3D.new()
-	var cap_m := CylinderMesh.new()
-	cap_m.top_radius = 0.115
-	cap_m.bottom_radius = 0.125
-	cap_m.height = 0.08
-	cap_m.radial_segments = 12
-	cap.mesh = cap_m
-	var cap_mat := StandardMaterial3D.new()
-	cap_mat.albedo_color = Color(0.04, 0.56, 0.34)
-	cap_mat.roughness = 0.6
-	cap.material_override = cap_mat
-	cap.position = Vector3(0.0, 1.66, 0.0)
-	h_root.add_child(cap)
-
-	var visor := MeshInstance3D.new()
-	var v_m := BoxMesh.new()
-	v_m.size = Vector3(0.16, 0.02, 0.10)
-	visor.mesh = v_m
-	visor.material_override = cap_mat
-	visor.position = Vector3(0.0, 1.63, -0.11)
-	h_root.add_child(visor)
-
-	var vest := MeshInstance3D.new()
-	var vest_m := BoxMesh.new()
-	vest_m.size = Vector3(0.32, 0.34, 0.24)
-	vest.mesh = vest_m
-	var vest_mat := StandardMaterial3D.new()
-	vest_mat.albedo_color = Color(0.95, 0.72, 0.08) # bright yellow-gold conductor vest!
-	vest_mat.roughness = 0.7
-	vest.material_override = vest_mat
-	vest.position = Vector3(0.0, 1.24, 0.0)
-	h_root.add_child(vest)
-
-	var torso_node: Node3D = h_root.find_child("Torso", true, false) as Node3D
-	if torso_node:
-		cap.reparent(torso_node, true)
-		visor.reparent(torso_node, true)
-		vest.reparent(torso_node, true)
+	h_root.position = HELPER_SEAT_LOCAL
+	h_root.rotation = Vector3.ZERO # Seated calmly facing forward inside the bus!
+	_helper["base_y"] = HELPER_SEAT_LOCAL.y
+	_helper_state = "seated"
+	_apply_seated_pose(_helper)
 
 func _reset_seated_passengers(initial_count: int) -> void:
 	for s_npc in _seated_npcs:
@@ -213,7 +250,7 @@ func _reset_seated_passengers(initial_count: int) -> void:
 		var npc := _make_npc(sc, _bus)
 		var root: Node3D = npc["root"]
 		root.position = SEAT_LOCAL_POSITIONS[i]
-		root.rotation = Vector3.ZERO # seated facing forward (-Z)!
+		root.rotation = Vector3.ZERO
 		npc["base_y"] = SEAT_LOCAL_POSITIONS[i].y
 		_apply_seated_pose(npc)
 		root.visible = (i < initial_count)
@@ -231,19 +268,34 @@ func _reveal_next_seat() -> void:
 func start_boarding(stop_idx: int) -> void:
 	if stop_idx <= 0 or stop_idx >= _stop_npcs.size() or _bus == null:
 		return
+
+	# Helper FIRST steps down off the bus to call passengers!
+	_helper_state = "step_down"
+	_helper_t = 0.0
+	_helper_call_timer = 0.0
+
 	var group: Array = _stop_npcs[stop_idx]
 	for i in range(group.size()):
 		var npc: Dictionary = group[i]
 		if bool(npc["boarded"]):
 			continue
 		npc["boarded"] = true
-		npc["delay"] = float(i) * 0.28 # walk one-by-one into the door!
+		# Passengers wait ~0.85s while helper steps down and waves, THEN walk up one-by-one!
+		npc["delay"] = 0.85 + float(i) * 0.28
 		npc["climb_t"] = 0.0
 		npc["stage"] = "walk"
 		_boarding_npcs.append(npc)
 
 func reset_all(initial_seated: int = 6) -> void:
 	_boarding_npcs.clear()
+	_helper_state = "seated"
+	_helper_t = 0.0
+	if not _helper.is_empty():
+		var h_root: Node3D = _helper["root"]
+		h_root.position = HELPER_SEAT_LOCAL
+		h_root.rotation = Vector3.ZERO
+		_helper["base_y"] = HELPER_SEAT_LOCAL.y
+		_apply_seated_pose(_helper)
 	for idx in range(1, _stop_npcs.size()):
 		var group: Array = _stop_npcs[idx]
 		for npc in group:
@@ -252,31 +304,30 @@ func reset_all(initial_seated: int = 6) -> void:
 			root.position = npc["home"]
 			root.rotation.y = -PI * 0.5
 			npc["boarded"] = false
-			_apply_walk_pose(npc, 0.0, 0.0)
+			_apply_idle_pose(npc, 0.0)
 	_reset_seated_passengers(initial_seated)
 
 func _process(delta: float) -> void:
 	_anim_time += delta
 	var bz: float = _bus.global_position.z if _bus else 0.0
 
-	# 1. Animate walking sidewalk pedestrians
+	# 1. Sidewalk pedestrians with natural human stride matched to speed (no skating!)
 	for npc in _walkers:
 		var root: Node3D = npc["root"]
 		var dir: float = float(npc["dir"])
 		var spd: float = float(npc["speed"])
 		root.position.z += dir * spd * delta
-		var ph: float = float(npc["phase"]) + delta * spd * 4.4
+		# Cycle speed calibrated to 1.35m stride -> completely natural cadence!
+		var ph: float = float(npc["phase"]) + delta * spd * 3.1
 		npc["phase"] = ph
-		_apply_walk_pose(npc, ph, 1.0)
+		_apply_human_walk(npc, ph, 1.0)
 
-		# Recycle pedestrians ahead of bus along the 2.6 km Dhaka avenue
 		var rel: float = root.position.z - bz
 		if rel > 75.0 or rel < -290.0:
-			var nz: float = clampf(bz - randf_range(65.0, 260.0), DhakaRoute.ROAD_MIN_Z + 80.0, 40.0)
-			root.position.z = nz
+			root.position.z = clampf(bz - randf_range(65.0, 260.0), DhakaRoute.ROAD_MIN_Z + 80.0, 40.0)
 			root.position.x = float(npc["lane_x"])
 
-	# 2. Idle breathing for waiting stop passengers
+	# 2. Calm standing breathing at bus stops
 	for idx in range(1, _stop_npcs.size()):
 		var group: Array = _stop_npcs[idx]
 		for npc in group:
@@ -284,13 +335,13 @@ func _process(delta: float) -> void:
 				continue
 			var root: Node3D = npc["root"]
 			if absf(root.position.z - bz) < 110.0:
-				var breath: float = sin(_anim_time * 2.1 + float(npc["phase"])) * 0.015
-				root.position.y = float(npc["base_y"]) + breath
+				var breath: float = sin(_anim_time * 1.9 + float(npc["phase"]))
+				_apply_idle_pose(npc, breath)
 
-	# 3. Walk -> Climb steps -> Sit inside bus boarding animation!
+	# 3. Boarding sequence: passengers walk AFTER helper steps down & calls them!
 	if _bus and not _boarding_npcs.is_empty():
 		var door_world: Vector3 = _bus.to_global(BUS_DOOR_LOCAL)
-		var step_inside: Vector3 = _bus.to_global(Vector3(-0.78, 0.85, -3.65))
+		var step_inside: Vector3 = _bus.to_global(BUS_INSIDE_STEP_LOCAL)
 		var remaining: Array[Dictionary] = []
 		for npc in _boarding_npcs:
 			var d_wait: float = float(npc["delay"])
@@ -309,20 +360,21 @@ func _process(delta: float) -> void:
 					npc["climb_t"] = 0.0
 				else:
 					var dir_v: Vector3 = to_door / dist
-					root.position += dir_v * minf(dist, 2.8 * delta)
-					root.rotation.y = atan2(-dir_v.x, -dir_v.z)
-					var ph2: float = float(npc["phase"]) + delta * 10.5
+					var w_spd: float = 1.65
+					root.position += dir_v * minf(dist, w_spd * delta)
+					root.rotation.y = lerp_angle(root.rotation.y, atan2(-dir_v.x, -dir_v.z), minf(1.0, delta * 7.0))
+					var ph2: float = float(npc["phase"]) + delta * w_spd * 3.4
 					npc["phase"] = ph2
-					_apply_walk_pose(npc, ph2, 1.0)
+					_apply_human_walk(npc, ph2, 1.0)
 				remaining.append(npc)
 			elif stage == "climb":
-				var ct: float = float(npc["climb_t"]) + delta * 2.2
+				var ct: float = float(npc["climb_t"]) + delta * 1.85
 				npc["climb_t"] = ct
 				var from_p: Vector3 = npc["climb_from"]
 				root.position = from_p.lerp(step_inside, clampf(ct, 0.0, 1.0))
-				var ph3: float = float(npc["phase"]) + delta * 8.0
+				var ph3: float = float(npc["phase"]) + delta * 5.0
 				npc["phase"] = ph3
-				_apply_walk_pose(npc, ph3, 0.6)
+				_apply_human_walk(npc, ph3, 0.72)
 				if ct >= 1.0:
 					root.visible = false
 					_reveal_next_seat()
@@ -330,31 +382,93 @@ func _process(delta: float) -> void:
 					remaining.append(npc)
 		_boarding_npcs = remaining
 
-	# 4. Animate Bus Helper (waves right arm calling passengers when door is open!)
+	# 4. Bus Helper state machine (sits calmly while driving -> steps down & calls at stop -> climbs back & sits!)
 	if _bus and not _helper.is_empty():
 		var h_root: Node3D = _helper["root"]
 		var arm_r: Node3D = _helper["arm_r"]
+		var fore_r: Node3D = _helper["fore_r"]
 		var arm_l: Node3D = _helper["arm_l"]
-		var spd_ms: float = _bus.linear_velocity.length()
-		if _bus.door_open or spd_ms < 2.2:
-			h_root.rotation_degrees.y = lerpf(h_root.rotation_degrees.y, 92.0, minf(1.0, delta * 4.5))
-			if arm_r:
-				# Raise right arm out & wave calling passengers in!
-				arm_r.rotation = Vector3(-0.35, 0.0, 2.05 + sin(_anim_time * 7.5) * 0.28)
-			if arm_l:
-				arm_l.rotation = Vector3(0.25, 0.0, -0.15)
-		else:
-			h_root.rotation_degrees.y = lerpf(h_root.rotation_degrees.y, 35.0, minf(1.0, delta * 3.0))
-			if arm_r:
-				arm_r.rotation = Vector3(0.32 + sin(_anim_time * 2.4) * 0.05, 0.0, 0.08)
-			if arm_l:
-				arm_l.rotation = Vector3(0.20, 0.0, -0.10)
-		h_root.position.y = float(_helper["base_y"]) + sin(_anim_time * 3.2) * 0.012
+		var fore_l: Node3D = _helper["fore_l"]
+		var torso: Node3D = _helper["torso"]
 
-	# 5. Subtle bus sway for seated passengers while moving
+		if _helper_state == "seated":
+			h_root.position = h_root.position.lerp(HELPER_SEAT_LOCAL, minf(1.0, delta * 6.0))
+			h_root.rotation.y = lerp_angle(h_root.rotation.y, 0.0, minf(1.0, delta * 5.0))
+			_helper["base_y"] = HELPER_SEAT_LOCAL.y
+			_apply_seated_pose(_helper)
+			if torso:
+				var bus_sway: float = sin(_anim_time * 2.4) * clampf(_bus.linear_velocity.length() / 16.0, 0.0, 1.0) * 0.025
+				torso.rotation.z = bus_sway
+
+		elif _helper_state == "step_down":
+			_helper_t += delta / 0.85
+			var t_dn: float = clampf(_helper_t, 0.0, 1.0)
+			if t_dn < 0.45:
+				var p1: float = t_dn / 0.45
+				h_root.position = HELPER_SEAT_LOCAL.lerp(BUS_INSIDE_STEP_LOCAL, p1)
+				h_root.rotation.y = lerp_angle(h_root.rotation.y, 0.55, minf(1.0, delta * 7.0))
+			else:
+				var p2: float = (t_dn - 0.45) / 0.55
+				h_root.position = BUS_INSIDE_STEP_LOCAL.lerp(HELPER_ROAD_LOCAL, p2)
+				h_root.rotation.y = lerp_angle(h_root.rotation.y, 1.38, minf(1.0, delta * 7.0))
+			_helper["base_y"] = h_root.position.y
+			var ph_h: float = float(_helper["phase"]) + delta * 6.2
+			_helper["phase"] = ph_h
+			_apply_human_walk(_helper, ph_h, 0.85)
+			if t_dn >= 1.0:
+				_helper_state = "calling"
+				_helper_t = 0.0
+				_helper_call_timer = 0.0
+
+		elif _helper_state == "calling":
+			_helper_call_timer += delta
+			h_root.position = HELPER_ROAD_LOCAL
+			_helper["base_y"] = HELPER_ROAD_LOCAL.y
+			# Faces the waiting passengers on the left sidewalk (+PI/2)
+			h_root.rotation.y = lerp_angle(h_root.rotation.y, PI * 0.5, minf(1.0, delta * 6.0))
+			_apply_idle_pose(_helper, sin(_anim_time * 2.5))
+			# Calls passengers politely with his right hand waving!
+			if arm_r:
+				arm_r.rotation = Vector3(1.15, 0.0, -0.35 + sin(_anim_time * 5.8) * 0.22)
+			if fore_r:
+				fore_r.rotation = Vector3(0.65 + sin(_anim_time * 5.8) * 0.25, 0.0, 0.0)
+			if arm_l:
+				arm_l.rotation = Vector3(0.08, 0.0, 0.08)
+			if fore_l:
+				fore_l.rotation = Vector3(0.22, 0.0, 0.0)
+			# Once all passengers are inside (and min 2.2s elapsed), climb back on!
+			if _boarding_npcs.is_empty() and _helper_call_timer > 2.2:
+				_helper_state = "climbing_in"
+				_helper_t = 0.0
+
+		elif _helper_state == "climbing_in":
+			_helper_t += delta / 0.85
+			var t_up: float = clampf(_helper_t, 0.0, 1.0)
+			if t_up < 0.55:
+				var q1: float = t_up / 0.55
+				h_root.position = HELPER_ROAD_LOCAL.lerp(BUS_INSIDE_STEP_LOCAL, q1)
+				h_root.rotation.y = lerp_angle(h_root.rotation.y, -1.35, minf(1.0, delta * 7.0))
+			else:
+				var q2: float = (t_up - 0.55) / 0.45
+				h_root.position = BUS_INSIDE_STEP_LOCAL.lerp(HELPER_SEAT_LOCAL, q2)
+				h_root.rotation.y = lerp_angle(h_root.rotation.y, 0.0, minf(1.0, delta * 7.0))
+			_helper["base_y"] = h_root.position.y
+			var ph_h2: float = float(_helper["phase"]) + delta * 6.0
+			_helper["phase"] = ph_h2
+			_apply_human_walk(_helper, ph_h2, 0.82)
+			if t_up >= 1.0:
+				_helper_state = "seated"
+				h_root.position = HELPER_SEAT_LOCAL
+				h_root.rotation = Vector3.ZERO
+				_helper["base_y"] = HELPER_SEAT_LOCAL.y
+				_apply_seated_pose(_helper)
+
+	# 5. Subtle natural sway for seated passengers inside the moving bus
 	if _bus:
-		var sway: float = sin(_anim_time * 2.6) * clampf(_bus.linear_velocity.length() / 16.0, 0.0, 1.0) * 0.035
+		var sway: float = sin(_anim_time * 2.4) * clampf(_bus.linear_velocity.length() / 16.0, 0.0, 1.0) * 0.025
 		for npc in _seated_npcs:
 			var r: Node3D = npc["root"]
 			if r and r.visible:
-				r.rotation.z = sway
+				var t_n: Node3D = npc["torso"]
+				if t_n:
+					t_n.rotation.z = sway

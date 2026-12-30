@@ -51,7 +51,7 @@ const BILLBOARDS: Array = [
 
 const ENV_ORDER: Array[String] = ["auto", "day", "sunset", "night", "rain"]
 
-const AUTO_CYCLE_SECONDS: float = 180.0 # Full Dhaka day -> sunset -> night -> dawn cycle!
+const AUTO_CYCLE_SECONDS: float = 1080.0 # Slow realistic 18-minute full 24h cycle (~10 min daylight!)
 
 const ENV_PRESETS: Dictionary = {
 	"auto": {
