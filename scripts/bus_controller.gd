@@ -243,9 +243,8 @@ func _build_dash_gps() -> void:
 	_gps_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_gps_vp)
 
-	var gps_script: Script = load("res://scripts/dash_gps.gd") as Script
-	_gps_widget = Control.new()
-	_gps_widget.set_script(gps_script)
+	var gps_node := DashGPS.new()
+	_gps_widget = gps_node
 	_gps_widget.size = Vector2(192.0, 128.0)
 	_gps_vp.add_child(_gps_widget)
 

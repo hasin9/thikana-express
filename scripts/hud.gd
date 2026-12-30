@@ -110,17 +110,15 @@ func _apply_all(btn: Button, sb: StyleBoxFlat) -> void:
 	btn.add_theme_stylebox_override("focus", sb)
 
 func _make_hex(icon: String, sz: Vector2, c_mode: String = "hex", lbl: String = "") -> HexButton:
-	var b := Control.new()
-	b.set_script(_hex_script)
+	var b := HexButton.new()
 	b.custom_minimum_size = sz
 	b.size = sz
-	b.set("icon_name", icon)
-	b.set("corner_mode", c_mode)
-	b.set("label_text", lbl)
-	return b as HexButton
+	b.icon_name = icon
+	b.corner_mode = c_mode
+	b.label_text = lbl
+	return b
 
 func _ready() -> void:
-	_hex_script = load("res://scripts/hex_button.gd") as Script
 	_active_style = _make_style(Color(0.06, 0.42, 0.22, 0.96), Color(0.18, 0.94, 0.48, 1.0), 10)
 	_idle_style = _make_style(Color(0.04, 0.08, 0.06, 0.88), Color(0.18, 0.56, 0.34, 0.72), 10)
 	_style_modal = _make_style(Color(0.04, 0.08, 0.06, 0.92), Color(0.18, 0.86, 0.46, 0.90), 18)

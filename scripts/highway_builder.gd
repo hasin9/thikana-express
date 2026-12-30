@@ -570,11 +570,9 @@ func _build_azimpur_terminal() -> void:
 	var tire_mesh := CylinderMesh.new(); tire_mesh.top_radius = 0.505; tire_mesh.bottom_radius = 0.505; tire_mesh.height = 0.30; tire_mesh.radial_segments = 14
 	var rim_mesh := CylinderMesh.new(); rim_mesh.top_radius = 0.28; rim_mesh.bottom_radius = 0.28; rim_mesh.height = 0.32; rim_mesh.radial_segments = 12
 	var parked_defs: Array = [
-		[coach_sc, Vector3(-18.0, 0.06,  6.0), 0.0, 1.0, true],
-		[coach_sc, Vector3(-18.0, 0.06, 22.0), 0.0, 1.0, true],
-		[th_sc,    Vector3(-18.0, 0.06, 36.0), 180.0, 1.0, false],
-		[coach_sc, Vector3(  4.0, 0.06, 10.0), 0.0, 1.0, true],
-		[th_sc,    Vector3(  4.0, 0.06, 28.0), 180.0, 1.0, false],
+		[coach_sc, Vector3(-18.0, 0.06,  8.0), 0.0, 1.0, true],
+		[th_sc,    Vector3(-18.0, 0.06, 26.0), 180.0, 1.0, false],
+		[coach_sc, Vector3(  4.0, 0.06, 14.0), 0.0, 1.0, true],
 	]
 	for pd in parked_defs:
 		var sc_p: PackedScene = pd[0]

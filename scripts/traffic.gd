@@ -104,7 +104,7 @@ func _ready() -> void:
 	_horn = load("res://assets/audio/horn.wav") as AudioStream
 	_init_shared_mats()
 
-	# 26 lively authentic Dhaka vehicles (still only 1 ambulance + 1 fuso = ultra smooth!)
+	# 22 lightweight lively authentic Dhaka vehicles (dropped 30.9MB/462K-tri fuso & 11MB/194K-tri cross to fix Android OOM crash!)
 	var plan: Array = [
 		["rickshaw",   1,  26.0, 0],
 		["bike",       1,  34.0, 2],
@@ -118,20 +118,16 @@ func _ready() -> void:
 		["rickshaw",   1, 218.0, 0],
 		["police",     1, 242.0, 2],
 		["e180",       1, 272.0, 1],
-		["fuso",       1, 304.0, 1],
-		["cng",        1, 332.0, 0],
-		["ena",        1, 368.0, 1],
+		["cng",        1, 318.0, 0],
+		["ena",        1, 360.0, 1],
 		["bike",       1, 396.0, 2],
 		["bike",      -1,  32.0, 0],
 		["rickshaw",  -1,  58.0, 2],
 		["cng",       -1,  84.0, 1],
 		["ena",       -1, 128.0, 1],
 		["car",       -1, 162.0, 0],
-		["cross",     -1, 198.0, 0],
-		["cng",       -1, 234.0, 1],
-		["rickshaw",  -1, 266.0, 2],
-		["e180",      -1, 302.0, 0],
-		["corx",      -1, 344.0, 1],
+		["corx",      -1, 210.0, 0],
+		["e180",      -1, 285.0, 1],
 	]
 	for p in plan:
 		_spawn(String(p[0]), int(p[1]), float(p[2]), int(p[3]))
