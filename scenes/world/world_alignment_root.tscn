@@ -1,0 +1,26 @@
+[gd_scene load_steps=2 format=3 uid="uid://world_alignment_root_v1"]
+
+[ext_resource type="Script" path="res://scripts/systems/traffic_signal_system.gd" id="1_traffic"]
+
+[node name="WorldAlignmentRoot" type="Node3D"]
+
+[node name="Roads" type="Node3D" parent="."]
+
+[node name="Roundabouts" type="Node3D" parent="."]
+
+[node name="Buildings" type="Node3D" parent="."]
+
+[node name="Terminals" type="Node3D" parent="."]
+
+[node name="Vegetation" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="TrafficWaypoints" type="Node3D" parent="."]
+
+[node name="BusStops" type="Node3D" parent="."]
+
+[node name="Signals" type="Node3D" parent="."]
+
+[node name="TrafficSignalSystem" type="Node" parent="."]
+script = ExtResource("1_traffic")

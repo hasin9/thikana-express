@@ -12,9 +12,35 @@ export_credentials.cfg
 data_*/
 mono_crash.*.json
 
+# Android / Java / Gradle metadata & properties
+META-INF/
+*.properties
+*.keystore
+*.jks
+local.properties
+
+# Secrets & API keys (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+google-services.json
+firebase_config.*
+
+# Raw Unity binaries (keep JSON/MD reference summaries in Others but important/)
+Others but important/global-metadata.dat
+Others but important/data.unity3d
+Others but important/Managed/
+*.unity3d
+*.dat
+*.dll
+*.so
+
 # Raw / temporary assets (keep optimized models in assets/models/)
 assets_raw/
 *.tmp
 *.log
+*.7z
 .DS_Store
 Thumbs.db
