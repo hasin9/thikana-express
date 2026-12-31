@@ -130,7 +130,11 @@ var _brake_mat_on: StandardMaterial3D
 var _brake_mat_off: StandardMaterial3D
 
 func _ready() -> void:
-	_spawn_transform = global_transform
+	var sp_fr: Dictionary = DhakaRoute.sample(28.0)
+	var sp_pos: Vector3 = (sp_fr["pos"] as Vector3) + (sp_fr["right"] as Vector3) * -7.2 + Vector3(0.0, 0.45, 0.0)
+	var sp_basis := Basis(Vector3.UP, float(sp_fr["yaw"]))
+	_spawn_transform = Transform3D(sp_basis, sp_pos)
+	global_transform = _spawn_transform
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = Vector3(0.0, 0.55, 0.0)
 	contact_monitor = true
@@ -162,31 +166,18 @@ func _ready() -> void:
 
 	_update_lights()
 
-## Hooks up the separate parts of the bus model.
+## Hooks up the separate modular parts of the real Shamoli `game` bus model.
 func _setup_model_parts() -> void:
 	door_pivot = bus_visual.find_child("Door", true, false) as Node3D
-	if door_pivot:
-		# Authentic Dhaka local bus: NO door leaf covering the open doorway!
-		door_pivot.visible = false
 	steering_wheel = bus_visual.find_child("SteeringWheel", true, false) as Node3D
-	for n in ["Hand_R", "Hand_L"]:
-		var h := bus_visual.find_child(n, true, false) as Node3D
-		if h:
-			_hands.append(h)
-	_build_driver()
-	_build_live_dash_cluster()
-	_build_dash_gps()
-	_build_cockpit_wipers()
-	_build_gear_shifter()
-	_build_hanging_bd_flag()
-	# Warm cabin fill so the interior is not tinted by the sky.
+	# Warm cabin fill light inside real Shamoli RHD cockpit (no legacy Ena overlays!)
 	var cabin := OmniLight3D.new()
-	cabin.light_color = Color(1.0, 0.80, 0.56)
+	cabin.light_color = Color(1.0, 0.84, 0.62)
 	cabin.light_energy = 1.15
-	cabin.omni_range = 3.2
-	cabin.position = Vector3(0.32, 2.55, -3.2)
+	cabin.omni_range = 3.8
+	cabin.position = Vector3(0.55, 2.45, -4.4)
 	add_child(cabin)
-	# Wheel meshes follow the physics wheels, so they spin, steer and ride the suspension.
+	# Legacy GLBs with Wheel_FL..RR inside BusVisual get reparented; game_pack wheels live directly under WheelFL..RR!
 	for id in ["FL", "FR", "RL", "RR"]:
 		var mesh_root := bus_visual.find_child("Wheel_" + id, true, false) as Node3D
 		var wheel := get_node_or_null("Wheel" + id) as Node3D
@@ -906,5 +897,4 @@ func reset_to_start() -> void:
 	_current_steer = 0.0
 	_pedal = 0.0
 	_apply_damage_visuals()
-	global_transform = Transform3D(_spawn_transform.basis, _spawn_transform.origin + Vector3(0.0, 0.35, 0.0))
-	rotation = Vector3.ZERO
+	global_transform = Transform3D(_spawn_transform.basis, _spawn_transform.origin + Vector3(0.0, 0.25, 0.0))

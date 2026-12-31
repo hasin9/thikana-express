@@ -375,7 +375,7 @@ func _build_title_modal() -> void:
 	badge.add_theme_font_size_override("font_size", 11); badge.add_theme_color_override("font_color", Color(0.28, 0.96, 0.56)); v.add_child(badge)
 	var title := Label.new(); title.text = "THIKANA EXPRESS"; title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 30); title.add_theme_color_override("font_color", Color.WHITE); v.add_child(title)
-	var sub := Label.new(); sub.text = "Azimpur Terminal -> New Market -> Farmgate -> Agargaon -> Mirpur 10"; sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sub := Label.new(); sub.text = "Cox's Bazar Real Highway (P1 -> P7)  •  Shamoli Coach & Game Assets"; sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.add_theme_font_size_override("font_size", 11); sub.add_theme_color_override("font_color", Color(0.76, 0.88, 0.82)); v.add_child(sub)
 
 	var env_row := HBoxContainer.new(); env_row.alignment = BoxContainer.ALIGNMENT_CENTER; env_row.add_theme_constant_override("separation", 8); v.add_child(env_row)
@@ -436,7 +436,7 @@ func _on_hide_hud_pressed() -> void:
 		if n: n.visible = not _hud_hidden
 
 func _on_pin_pressed() -> void:
-	if _gm: _gm.toast_requested.emit("Route: Azimpur Terminal -> Mirpur 10", "info", 1.8)
+	if _gm: _gm.toast_requested.emit("Route: Cox's Bazar P1 -> P7 (7.5 km)", "info", 1.8)
 
 func _on_zoom_in() -> void:
 	if minimap: minimap.zoom_by(1.35)

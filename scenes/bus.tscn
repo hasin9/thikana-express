@@ -1,7 +1,10 @@
-[gd_scene load_steps=21 format=3 uid="uid://bus_scene_thikana"]
+[gd_scene load_steps=25 format=3 uid="uid://bus_scene_thikana"]
 
 [ext_resource type="Script" path="res://scripts/bus_controller.gd" id="1_bus_ctrl"]
-[ext_resource type="PackedScene" path="res://assets/models/Thikana_Express_bus.glb" id="2_bus_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/game_pack/shamoli_body.glb" id="2_bus_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/game_pack/shamoli_dashboard.glb" id="12_dash_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/game_pack/game_steering_wheel.glb" id="13_steer_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/game_pack/game_wheel.glb" id="14_wheel_glb"]
 [ext_resource type="AudioStream" path="res://assets/audio/horn.wav" id="3_horn"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_start.wav" id="4_start"]
 [ext_resource type="AudioStream" path="res://assets/audio/engine_off.wav" id="5_off"]
@@ -13,10 +16,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/indicator_tick.wav" id="11_tick"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bus_body"]
-size = Vector3(3.05, 3.05, 9.2)
+size = Vector3(2.90, 3.25, 11.75)
 
 [sub_resource type="BoxMesh" id="Mesh_brake_bulb"]
-size = Vector3(0.38, 0.18, 0.08)
+size = Vector3(0.42, 0.20, 0.08)
 
 [sub_resource type="SphereMesh" id="Mesh_smoke"]
 radius = 0.28
@@ -25,130 +28,144 @@ radial_segments = 6
 rings = 4
 
 [node name="ThikanaBus" type="VehicleBody3D"]
-mass = 11000.0
+mass = 11500.0
 linear_damp_mode = 1
 linear_damp = 0.0
 contact_monitor = true
 max_contacts_reported = 4
 script = ExtResource("1_bus_ctrl")
-base_engine_force = 18500.0
-max_brake_force = 280.0
-handbrake_force = 420.0
+base_engine_force = 20500.0
+max_brake_force = 290.0
+handbrake_force = 440.0
 visual_yaw_offset_deg = 0.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
 shape = SubResource("BoxShape3D_bus_body")
 
 [node name="BusVisual" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
 
 [node name="Model" parent="BusVisual" instance=ExtResource("2_bus_glb")]
 
+[node name="Dashboard" parent="BusVisual" instance=ExtResource("12_dash_glb")]
+
+[node name="SteeringWheel" parent="BusVisual" instance=ExtResource("13_steer_glb")]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0.72, 1.88, -4.62)
+
 [node name="WheelFL" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.52, -2.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 0.48, -3.135)
 use_as_traction = true
 use_as_steering = true
-wheel_radius = 0.48
-wheel_rest_length = 0.20
-wheel_friction_slip = 3.0
+wheel_radius = 0.482
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.2
 suspension_travel = 0.30
-suspension_stiffness = 30.0
-suspension_max_force = 200000.0
-damping_compression = 4.0
-damping_relaxation = 5.0
+suspension_stiffness = 32.0
+suspension_max_force = 210000.0
+damping_compression = 4.2
+damping_relaxation = 5.2
+
+[node name="WheelMesh" parent="WheelFL" instance=ExtResource("14_wheel_glb")]
 
 [node name="WheelFR" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.52, -2.68)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0.48, -3.135)
 use_as_traction = true
 use_as_steering = true
-wheel_radius = 0.48
-wheel_rest_length = 0.20
-wheel_friction_slip = 3.0
+wheel_radius = 0.482
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.2
 suspension_travel = 0.30
-suspension_stiffness = 30.0
-suspension_max_force = 200000.0
-damping_compression = 4.0
-damping_relaxation = 5.0
+suspension_stiffness = 32.0
+suspension_max_force = 210000.0
+damping_compression = 4.2
+damping_relaxation = 5.2
+
+[node name="WheelMesh" parent="WheelFR" instance=ExtResource("14_wheel_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
 [node name="WheelRL" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 0.52, 1.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 0.48, 2.50)
 use_as_traction = true
 use_as_steering = false
-wheel_radius = 0.48
-wheel_rest_length = 0.20
-wheel_friction_slip = 3.4
+wheel_radius = 0.482
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.6
 suspension_travel = 0.30
-suspension_stiffness = 34.0
-suspension_max_force = 200000.0
-damping_compression = 3.4
-damping_relaxation = 4.2
+suspension_stiffness = 36.0
+suspension_max_force = 210000.0
+damping_compression = 3.8
+damping_relaxation = 4.8
+
+[node name="WheelMesh" parent="WheelRL" instance=ExtResource("14_wheel_glb")]
 
 [node name="WheelRR" type="VehicleWheel3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0.52, 1.86)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0.48, 2.50)
 use_as_traction = true
 use_as_steering = false
-wheel_radius = 0.48
-wheel_rest_length = 0.20
-wheel_friction_slip = 3.4
+wheel_radius = 0.482
+wheel_rest_length = 0.22
+wheel_friction_slip = 3.6
 suspension_travel = 0.30
-suspension_stiffness = 34.0
-suspension_max_force = 200000.0
-damping_compression = 3.4
-damping_relaxation = 4.2
+suspension_stiffness = 36.0
+suspension_max_force = 210000.0
+damping_compression = 3.8
+damping_relaxation = 4.8
+
+[node name="WheelMesh" parent="WheelRR" instance=ExtResource("14_wheel_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 
 [node name="HeadlightLeft" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -1.05, 1.15, -4.78)
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, -1.02, 1.22, -5.98)
 light_color = Color(1, 0.96, 0.85, 1)
 light_energy = 0.0
-spot_range = 38.0
-spot_angle = 30.0
+spot_range = 42.0
+spot_angle = 32.0
 
 [node name="HeadlightRight" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 1.05, 1.15, -4.78)
+transform = Transform3D(1, 0, 0, 0, 0.996195, -0.0871557, 0, 0.0871557, 0.996195, 1.02, 1.22, -5.98)
 light_color = Color(1, 0.96, 0.85, 1)
 light_energy = 0.0
-spot_range = 38.0
-spot_angle = 30.0
+spot_range = 42.0
+spot_angle = 32.0
 
 [node name="BrakeLightL" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.5, 4.73)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 1.38, 6.02)
 mesh = SubResource("Mesh_brake_bulb")
 
 [node name="BrakeLightR" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 1.5, 4.73)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 1.38, 6.02)
 mesh = SubResource("Mesh_brake_bulb")
 
 [node name="IndicatorFL" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, -4.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 1.08, -5.88)
 visible = false
 light_color = Color(1, 0.68, 0.08, 1)
 light_energy = 3.2
 omni_range = 6.0
 
 [node name="IndicatorFR" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, -4.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.46, 1.08, -5.88)
 visible = false
 light_color = Color(1, 0.68, 0.08, 1)
 light_energy = 3.2
 omni_range = 6.0
 
 [node name="IndicatorRL" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.05, 4.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.46, 1.08, 5.95)
 visible = false
 light_color = Color(1, 0.68, 0.08, 1)
 light_energy = 3.2
 omni_range = 6.0
 
 [node name="IndicatorRR" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.05, 4.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.46, 1.08, 5.95)
 visible = false
 light_color = Color(1, 0.68, 0.08, 1)
 light_energy = 3.2
 omni_range = 6.0
 
 [node name="DamageSmoke" type="CPUParticles3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -3.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -5.2)
 emitting = false
 amount = 14
 lifetime = 1.6

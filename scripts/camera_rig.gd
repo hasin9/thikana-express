@@ -48,8 +48,8 @@ func _ready() -> void:
 			_target.connect("impact_occurred", _on_impact)
 
 	if _target:
-		global_position = _target.to_global(Vector3(0.0, 4.4, 11.5))
-		_current_look_at = _target.to_global(Vector3(0.0, 2.0, -3.5))
+		global_position = _target.to_global(Vector3(0.0, 5.0, 14.5))
+		_current_look_at = _target.to_global(Vector3(0.0, 2.2, -4.5))
 		look_at(_current_look_at, Vector3.UP)
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -103,21 +103,19 @@ func _physics_process(delta: float) -> void:
 
 	match _mode:
 		Mode.CHASE:
-			desired_pos = _target.to_global(Vector3(0.0, 4.4, 11.4))
-			desired_look = _target.to_global(Vector3(0.0, 2.0, -3.5))
+			desired_pos = _target.to_global(Vector3(0.0, 5.0, 14.2))
+			desired_look = _target.to_global(Vector3(0.0, 2.2, -4.5))
 			global_position = global_position.lerp(desired_pos, clampf(follow_speed * delta, 0.0, 1.0))
 			_current_look_at = _current_look_at.lerp(desired_look, clampf(look_speed * delta, 0.0, 1.0))
 		Mode.DRIVER:
-			desired_pos = _target.to_global(Vector3(0.62, 2.55, -2.95))
-			desired_look = _target.to_global(Vector3(0.38, 1.35, -6.0))
 			if not _looking:
 				_head_yaw = lerpf(_head_yaw, 0.0, clampf(3.0 * delta, 0.0, 1.0))
 				_head_pitch = lerpf(_head_pitch, 0.0, clampf(3.0 * delta, 0.0, 1.0))
-			var pitch := -0.3 + _head_pitch
+			var pitch := -0.18 + _head_pitch
 			var dir := Vector3(-sin(_head_yaw) * cos(pitch), sin(pitch), -cos(_head_yaw) * cos(pitch))
-			desired_pos = _target.to_global(Vector3(0.65, 2.56, -3.17))
+			desired_pos = _target.to_global(Vector3(0.72, 2.48, -4.18))
 			global_position = desired_pos
-			_current_look_at = desired_pos + _target.global_transform.basis * dir * 5.0
+			_current_look_at = desired_pos + _target.global_transform.basis * dir * 6.0
 		Mode.ORBIT:
 			var center: Vector3 = _target.to_global(Vector3(0.0, 2.0, 0.0))
 			var offset := Vector3(
@@ -129,7 +127,7 @@ func _physics_process(delta: float) -> void:
 			global_position = global_position.lerp(desired_pos, clampf(10.0 * delta, 0.0, 1.0))
 			_current_look_at = center
 
-	_update_mirrors()
+	# Skip legacy Ena-coordinate external mirror brackets on Shamoli bus
 
 	if global_position.distance_squared_to(_current_look_at) > 0.001:
 		look_at(_current_look_at, Vector3.UP)
