@@ -1,20 +1,15 @@
-# Godot 4+ specific ignores
 .godot/
-/android/
-export.cfg
-export_credentials.cfg
-
-# Imported translations
-*.translation
-
-# Mono / C#
-.mono/
-data_*/
-mono_crash.*.json
-
-# Raw / temporary assets (keep optimized models in assets/models/)
-assets_raw/
+.android/
+build/
+.cache/
+tmp/
 *.tmp
 *.log
-.DS_Store
-Thumbs.db
+META-INF/
+*.properties
+.env
+.env.*
+*secret*
+*credential*
+*api_key*
+*apikey*

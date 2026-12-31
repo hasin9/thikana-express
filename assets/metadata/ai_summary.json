@@ -1,0 +1,4935 @@
+{
+  "counts": {
+    "materials": 814,
+    "meshes": 1396,
+    "textures": 1200
+  },
+  "top_meshes": [
+    {
+      "file": "Interior_197009.obj",
+      "bytes": 6694890,
+      "vertices": 46830,
+      "usemtl": []
+    },
+    {
+      "file": "Truck(Clone)_197059.obj",
+      "bytes": 4954836,
+      "vertices": 35488,
+      "usemtl": []
+    },
+    {
+      "file": "bus_body_197470.obj",
+      "bytes": 4506346,
+      "vertices": 28347,
+      "usemtl": []
+    },
+    {
+      "file": "Chassis_197335.obj",
+      "bytes": 4480079,
+      "vertices": 35433,
+      "usemtl": []
+    },
+    {
+      "file": "P1_Cox_FootPath_81825.obj",
+      "bytes": 4459948,
+      "vertices": 32144,
+      "usemtl": []
+    },
+    {
+      "file": "1V1L_RoadSet_72654.obj",
+      "bytes": 3981811,
+      "vertices": 27426,
+      "usemtl": []
+    },
+    {
+      "file": "body_196666.obj",
+      "bytes": 3713899,
+      "vertices": 24510,
+      "usemtl": []
+    },
+    {
+      "file": "Station_117126.obj",
+      "bytes": 3657757,
+      "vertices": 31210,
+      "usemtl": []
+    },
+    {
+      "file": "P1_Cox__Road_81806.obj",
+      "bytes": 3588710,
+      "vertices": 24963,
+      "usemtl": []
+    },
+    {
+      "file": "body_196662.obj",
+      "bytes": 3562559,
+      "vertices": 23720,
+      "usemtl": []
+    },
+    {
+      "file": "Interior_197008.obj",
+      "bytes": 3220681,
+      "vertices": 21920,
+      "usemtl": []
+    },
+    {
+      "file": "man_bus_197404.obj",
+      "bytes": 3025802,
+      "vertices": 19693,
+      "usemtl": []
+    },
+    {
+      "file": "Plane.026hh_197274.obj",
+      "bytes": 2890951,
+      "vertices": 18618,
+      "usemtl": []
+    },
+    {
+      "file": "Plane.026_196789.obj",
+      "bytes": 2745017,
+      "vertices": 18224,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197166.obj",
+      "bytes": 2699553,
+      "vertices": 21748,
+      "usemtl": []
+    },
+    {
+      "file": "model_196791.obj",
+      "bytes": 2697682,
+      "vertices": 17683,
+      "usemtl": []
+    },
+    {
+      "file": "Interior_197007.obj",
+      "bytes": 2617646,
+      "vertices": 18462,
+      "usemtl": []
+    },
+    {
+      "file": "bus_197534.obj",
+      "bytes": 2558433,
+      "vertices": 16772,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197290.obj",
+      "bytes": 2506451,
+      "vertices": 18289,
+      "usemtl": []
+    },
+    {
+      "file": "bus_197535.obj",
+      "bytes": 2453055,
+      "vertices": 16089,
+      "usemtl": []
+    },
+    {
+      "file": "Cherry_-_Single_axel_196686.obj",
+      "bytes": 2440832,
+      "vertices": 16768,
+      "usemtl": []
+    },
+    {
+      "file": "P1_Cox__road_Divider_81780.obj",
+      "bytes": 2439416,
+      "vertices": 17066,
+      "usemtl": []
+    },
+    {
+      "file": "body_196663.obj",
+      "bytes": 2369828,
+      "vertices": 15607,
+      "usemtl": []
+    },
+    {
+      "file": "body_196667.obj",
+      "bytes": 2369644,
+      "vertices": 15225,
+      "usemtl": []
+    },
+    {
+      "file": "Hino1_197269.obj",
+      "bytes": 2360762,
+      "vertices": 15514,
+      "usemtl": []
+    },
+    {
+      "file": "Single_Axle_body_197200.obj",
+      "bytes": 2358692,
+      "vertices": 15546,
+      "usemtl": []
+    },
+    {
+      "file": "P2_Cox_Divider_81805.obj",
+      "bytes": 2343137,
+      "vertices": 16860,
+      "usemtl": []
+    },
+    {
+      "file": "bilash.001_197398.obj",
+      "bytes": 2302924,
+      "vertices": 15009,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197291.obj",
+      "bytes": 2275561,
+      "vertices": 14522,
+      "usemtl": []
+    },
+    {
+      "file": "Bus_Body_196766.obj",
+      "bytes": 2258076,
+      "vertices": 14398,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197287.obj",
+      "bytes": 2252842,
+      "vertices": 15528,
+      "usemtl": []
+    },
+    {
+      "file": "Engine_196750.obj",
+      "bytes": 2244872,
+      "vertices": 18714,
+      "usemtl": []
+    },
+    {
+      "file": "body.002_196883.obj",
+      "bytes": 2174415,
+      "vertices": 14537,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197283.obj",
+      "bytes": 2164949,
+      "vertices": 13752,
+      "usemtl": []
+    },
+    {
+      "file": "Highpoly_Dashboard.002_197343.obj",
+      "bytes": 2156086,
+      "vertices": 12215,
+      "usemtl": []
+    },
+    {
+      "file": "Highpoly_Dashboard_196975.obj",
+      "bytes": 2080922,
+      "vertices": 12989,
+      "usemtl": []
+    },
+    {
+      "file": "P3_Cox_Tunel_81781.obj",
+      "bytes": 2079295,
+      "vertices": 15086,
+      "usemtl": []
+    },
+    {
+      "file": "Object002_196845.obj",
+      "bytes": 2071891,
+      "vertices": 13945,
+      "usemtl": []
+    },
+    {
+      "file": "SR2Body_196685.obj",
+      "bytes": 2019909,
+      "vertices": 13829,
+      "usemtl": []
+    },
+    {
+      "file": "bus.002_197188.obj",
+      "bytes": 2001148,
+      "vertices": 12997,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197296.obj",
+      "bytes": 1981733,
+      "vertices": 12979,
+      "usemtl": []
+    },
+    {
+      "file": "Karsan_E-ATA_10_197215.obj",
+      "bytes": 1979195,
+      "vertices": 14080,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197293.obj",
+      "bytes": 1953370,
+      "vertices": 15170,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197285.obj",
+      "bytes": 1925626,
+      "vertices": 12752,
+      "usemtl": []
+    },
+    {
+      "file": "Lowpoly_Dashboard_196850.obj",
+      "bytes": 1872175,
+      "vertices": 14007,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197292.obj",
+      "bytes": 1861878,
+      "vertices": 12614,
+      "usemtl": []
+    },
+    {
+      "file": "Crane_Body_61466.obj",
+      "bytes": 1820861,
+      "vertices": 12705,
+      "usemtl": []
+    },
+    {
+      "file": "Interior_197010.obj",
+      "bytes": 1819584,
+      "vertices": 12229,
+      "usemtl": []
+    },
+    {
+      "file": "Shamoli_Bus_197426.obj",
+      "bytes": 1802048,
+      "vertices": 11942,
+      "usemtl": []
+    },
+    {
+      "file": "Taj_Bus_196734.obj",
+      "bytes": 1795700,
+      "vertices": 11861,
+      "usemtl": []
+    },
+    {
+      "file": "Highpoly_Dashboard_1073.obj",
+      "bytes": 1767927,
+      "vertices": 10102,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197288.obj",
+      "bytes": 1740710,
+      "vertices": 11760,
+      "usemtl": []
+    },
+    {
+      "file": "body_196665.obj",
+      "bytes": 1740082,
+      "vertices": 11832,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197183.obj",
+      "bytes": 1735175,
+      "vertices": 12627,
+      "usemtl": []
+    },
+    {
+      "file": "bus_mesh_197278.obj",
+      "bytes": 1730946,
+      "vertices": 11479,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197282.obj",
+      "bytes": 1728115,
+      "vertices": 10921,
+      "usemtl": []
+    },
+    {
+      "file": "Connector_197243.obj",
+      "bytes": 1723498,
+      "vertices": 11434,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197070.obj",
+      "bytes": 1720360,
+      "vertices": 14956,
+      "usemtl": []
+    },
+    {
+      "file": "bus.003_196679.obj",
+      "bytes": 1694761,
+      "vertices": 11177,
+      "usemtl": []
+    },
+    {
+      "file": "Connector_197244.obj",
+      "bytes": 1689932,
+      "vertices": 11109,
+      "usemtl": []
+    },
+    {
+      "file": "P3_Cox_road_81774.obj",
+      "bytes": 1677355,
+      "vertices": 12024,
+      "usemtl": []
+    },
+    {
+      "file": "highpoly_dashboard_196652.obj",
+      "bytes": 1676496,
+      "vertices": 9719,
+      "usemtl": []
+    },
+    {
+      "file": "Landscape.001_72653.obj",
+      "bytes": 1661596,
+      "vertices": 8282,
+      "usemtl": []
+    },
+    {
+      "file": "bus_mesh_1075.obj",
+      "bytes": 1640911,
+      "vertices": 10966,
+      "usemtl": []
+    },
+    {
+      "file": "bus_mesh_197277.obj",
+      "bytes": 1521095,
+      "vertices": 10123,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197295.obj",
+      "bytes": 1451560,
+      "vertices": 9533,
+      "usemtl": []
+    },
+    {
+      "file": "dash_197368.obj",
+      "bytes": 1425946,
+      "vertices": 8475,
+      "usemtl": []
+    },
+    {
+      "file": "mesh_196658.obj",
+      "bytes": 1416418,
+      "vertices": 10215,
+      "usemtl": []
+    },
+    {
+      "file": "Chassis_197334.obj",
+      "bytes": 1393623,
+      "vertices": 10570,
+      "usemtl": []
+    },
+    {
+      "file": "Chassis_197179.obj",
+      "bytes": 1391485,
+      "vertices": 12580,
+      "usemtl": []
+    },
+    {
+      "file": "Chassis_197333.obj",
+      "bytes": 1286579,
+      "vertices": 9051,
+      "usemtl": []
+    },
+    {
+      "file": "Highpoly_Dashboard_196974.obj",
+      "bytes": 1175380,
+      "vertices": 7238,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197294.obj",
+      "bytes": 1140798,
+      "vertices": 7922,
+      "usemtl": []
+    },
+    {
+      "file": "female_driver_197427.obj",
+      "bytes": 1032680,
+      "vertices": 6624,
+      "usemtl": []
+    },
+    {
+      "file": "Body_197286.obj",
+      "bytes": 1031307,
+      "vertices": 7380,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_FR_196694.obj",
+      "bytes": 975823,
+      "vertices": 6214,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_RR_196935.obj",
+      "bytes": 975823,
+      "vertices": 6214,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_RL_196724.obj",
+      "bytes": 969713,
+      "vertices": 6214,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_FL_197362.obj",
+      "bytes": 969713,
+      "vertices": 6214,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_FR_196691.obj",
+      "bytes": 919725,
+      "vertices": 7379,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_RL_196721.obj",
+      "bytes": 919296,
+      "vertices": 7381,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_FL_197359.obj",
+      "bytes": 919296,
+      "vertices": 7381,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_RR_196932.obj",
+      "bytes": 916854,
+      "vertices": 7367,
+      "usemtl": []
+    },
+    {
+      "file": "Lowpoly_interior_197221.obj",
+      "bytes": 907834,
+      "vertices": 6352,
+      "usemtl": []
+    },
+    {
+      "file": "Interior_197011.obj",
+      "bytes": 898776,
+      "vertices": 6335,
+      "usemtl": []
+    },
+    {
+      "file": "Robot2_197062.obj",
+      "bytes": 880547,
+      "vertices": 5701,
+      "usemtl": []
+    },
+    {
+      "file": "Shamoli_Dashboard_197419.obj",
+      "bytes": 875285,
+      "vertices": 5862,
+      "usemtl": []
+    },
+    {
+      "file": "Cube_116847.obj",
+      "bytes": 844463,
+      "vertices": 6032,
+      "usemtl": []
+    },
+    {
+      "file": "Marja_197304.obj",
+      "bytes": 836922,
+      "vertices": 4770,
+      "usemtl": []
+    },
+    {
+      "file": "mesh_197078.obj",
+      "bytes": 832945,
+      "vertices": 4771,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_RR_197084.obj",
+      "bytes": 822107,
+      "vertices": 7364,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_FR_197185.obj",
+      "bytes": 822077,
+      "vertices": 7364,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_RL_197187.obj",
+      "bytes": 814803,
+      "vertices": 7338,
+      "usemtl": []
+    },
+    {
+      "file": "Wheel_FL_197186.obj",
+      "bytes": 814480,
+      "vertices": 7336,
+      "usemtl": []
+    },
+    {
+      "file": "bus.003_196678.obj",
+      "bytes": 806250,
+      "vertices": 5873,
+      "usemtl": []
+    },
+    {
+      "file": "Rubber_197245.obj",
+      "bytes": 798984,
+      "vertices": 5327,
+      "usemtl": []
+    },
+    {
+      "file": "Ch01_Body_197006.obj",
+      "bytes": 790646,
+      "vertices": 4272,
+      "usemtl": []
+    },
+    {
+      "file": "HighPoly_Dash_197440.obj",
+      "bytes": 788955,
+      "vertices": 4978,
+      "usemtl": []
+    },
+    {
+      "file": "Basement_197184.obj",
+      "bytes": 785403,
+      "vertices": 7259,
+      "usemtl": []
+    },
+    {
+      "file": "LowPoly_Dashboard._chair_196737.obj",
+      "bytes": 763907,
+      "vertices": 5628,
+      "usemtl": []
+    }
+  ],
+  "materials_with_tex": [
+    {
+      "material": "Prompt-Regular SDF Material",
+      "textures": {
+        "_MainTex": {
+          "path_id": 3,
+          "tex_name": "Scan (202652118163605)"
+        }
+      }
+    },
+    {
+      "material": "Coconut Tree",
+      "textures": {
+        "_MainTex": {
+          "path_id": 51,
+          "tex_name": "Scan (202426192120502)"
+        }
+      }
+    },
+    {
+      "material": "Skin 2_MB_001",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 749,
+          "tex_name": "Orange Skin 1"
+        }
+      }
+    },
+    {
+      "material": "Skin 1_MB_003",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 642,
+          "tex_name": "Paint"
+        }
+      }
+    },
+    {
+      "material": "Skin 2_MB_003",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 889,
+          "tex_name": "Skin"
+        }
+      }
+    },
+    {
+      "material": "Skin 1_MB_006",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 783,
+          "tex_name": "Shamoli"
+        }
+      }
+    },
+    {
+      "material": "Base 2_MB_002",
+      "textures": {
+        "_MainTex": {
+          "path_id": 293,
+          "tex_name": "Base 1"
+        }
+      }
+    },
+    {
+      "material": "Glass 4_MB_001",
+      "textures": {
+        "_Cube": {
+          "path_id": 2295,
+          "tex_name": ""
+        },
+        "_MainTex": {
+          "path_id": 755,
+          "tex_name": "glass"
+        }
+      }
+    },
+    {
+      "material": "Light 4",
+      "textures": {
+        "_EmissionMap": {
+          "path_id": 293,
+          "tex_name": "Base 1"
+        },
+        "_MainTex": {
+          "path_id": 293,
+          "tex_name": "Base 1"
+        }
+      }
+    },
+    {
+      "material": "Light 5",
+      "textures": {
+        "_EmissionMap": {
+          "path_id": 293,
+          "tex_name": "Base 1"
+        },
+        "_MainTex": {
+          "path_id": 293,
+          "tex_name": "Base 1"
+        }
+      }
+    },
+    {
+      "material": "RainGlass 2_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 755,
+          "tex_name": "glass"
+        },
+        "_WipeTex": {
+          "path_id": 750,
+          "tex_name": "OrrangeRain"
+        }
+      }
+    },
+    {
+      "material": "RainSkin 2_MB_003",
+      "textures": {
+        "_MainTex": {
+          "path_id": 582,
+          "tex_name": "Skin2"
+        },
+        "_RainTexture": {
+          "path_id": 925,
+          "tex_name": "RainMask"
+        }
+      }
+    },
+    {
+      "material": "Skin 2_MB_004",
+      "textures": {
+        "_DirtTexture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 582,
+          "tex_name": "Skin2"
+        }
+      }
+    },
+    {
+      "material": "Skin Multi",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 906,
+          "tex_name": "Skin1"
+        }
+      }
+    },
+    {
+      "material": "Skin 1_MB_009",
+      "textures": {
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 930,
+          "tex_name": "Skin"
+        }
+      }
+    },
+    {
+      "material": "01 1_MB_003",
+      "textures": {
+        "_MainTex": {
+          "path_id": 75,
+          "tex_name": "Mixed"
+        },
+        "_OcclusionMap": {
+          "path_id": 75,
+          "tex_name": "Mixed"
+        }
+      }
+    },
+    {
+      "material": "Skin 1_MB_010",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 799,
+          "tex_name": "Skin"
+        }
+      }
+    },
+    {
+      "material": "01_MB_007",
+      "textures": {
+        "_MainTex": {
+          "path_id": 151,
+          "tex_name": "Mosque (1) 1"
+        }
+      }
+    },
+    {
+      "material": "01_MB_008",
+      "textures": {
+        "_MainTex": {
+          "path_id": 214,
+          "tex_name": "Classic"
+        }
+      }
+    },
+    {
+      "material": "Skin 1_MB_011",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 878,
+          "tex_name": "Skin"
+        }
+      }
+    },
+    {
+      "material": "Skin 1_MB_012",
+      "textures": {
+        "_Cubemap": {
+          "path_id": 2294,
+          "tex_name": ""
+        },
+        "_Dirt_Texture": {
+          "path_id": 672,
+          "tex_name": "Dirt"
+        },
+        "_MainTex": {
+          "path_id": 740,
+          "tex_name": "Skin"
+        }
+      }
+    },
+    {
+      "material": "01_MB_015",
+      "textures": {
+        "_MainTex": {
+          "path_id": 343,
+          "tex_name": "Godown_DefaultMaterial_A"
+        }
+      }
+    },
+    {
+      "material": "Floor_MB_002",
+      "textures": {
+        "_MainTex": {
+          "path_id": 153,
+          "tex_name": "Scan (202398163649227)"
+        }
+      }
+    },
+    {
+      "material": "Wall_MB_003",
+      "textures": {
+        "_MainTex": {
+          "path_id": 59,
+          "tex_name": "Red"
+        }
+      }
+    },
+    {
+      "material": "garden_text",
+      "textures": {
+        "_MainTex": {
+          "path_id": 35,
+          "tex_name": "PicsArt_10-05-02.05.35"
+        }
+      }
+    },
+    {
+      "material": "M_Tree_Leaf",
+      "textures": {
+        "_MainTex": {
+          "path_id": 296,
+          "tex_name": "M_1_Leaf_filled"
+        },
+        "_OcclusionMap": {
+          "path_id": 296,
+          "tex_name": "M_1_Leaf_filled"
+        }
+      }
+    },
+    {
+      "material": "M_Tree_Trunk",
+      "textures": {
+        "_MainTex": {
+          "path_id": 342,
+          "tex_name": "M_1_Trunk"
+        }
+      }
+    },
+    {
+      "material": "Tree_Leaf",
+      "textures": {
+        "_MainTex": {
+          "path_id": 92,
+          "tex_name": "Grass_Soil_BaseColor"
+        },
+        "_OcclusionMap": {
+          "path_id": 92,
+          "tex_name": "Grass_Soil_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "Tree_Trunk",
+      "textures": {
+        "_MainTex": {
+          "path_id": 307,
+          "tex_name": "M_2_Trunk"
+        }
+      }
+    },
+    {
+      "material": "RCC_Sky",
+      "textures": {
+        "_BackTex": {
+          "path_id": 297,
+          "tex_name": "SkySunny03Back"
+        },
+        "_DownTex": {
+          "path_id": 93,
+          "tex_name": "2"
+        },
+        "_FrontTex": {
+          "path_id": 139,
+          "tex_name": "FloorsRegular"
+        },
+        "_LeftTex": {
+          "path_id": 43,
+          "tex_name": "Dark Road 2"
+        },
+        "_RightTex": {
+          "path_id": 68,
+          "tex_name": "bridge texture"
+        },
+        "_UpTex": {
+          "path_id": 243,
+          "tex_name": "SkySunny03Up"
+        }
+      }
+    },
+    {
+      "material": "Prompt-Bold SDF Material",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "HighPoly_dashboard",
+      "textures": {
+        "_MainTex": {
+          "path_id": 836,
+          "tex_name": "HighPoly_Dashboard"
+        }
+      }
+    },
+    {
+      "material": "Leaf 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 57,
+          "tex_name": "Scan (202449232055922)"
+        }
+      }
+    },
+    {
+      "material": "Leaf 7",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "Bus",
+      "textures": {
+        "_MainTex": {
+          "path_id": 69,
+          "tex_name": "M_10_Center"
+        }
+      }
+    },
+    {
+      "material": "glow1_ADD",
+      "textures": {
+        "_MainTex": {
+          "path_id": 66,
+          "tex_name": "TentTexture"
+        }
+      }
+    },
+    {
+      "material": "gradient_vertical_ADD",
+      "textures": {
+        "_MainTex": {
+          "path_id": 74,
+          "tex_name": "IMG_2553"
+        }
+      }
+    },
+    {
+      "material": "ring_nofade_ADD 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 48,
+          "tex_name": "Dokan 2 _Text"
+        }
+      }
+    },
+    {
+      "material": "01_MB_016",
+      "textures": {
+        "_MainTex": {
+          "path_id": 88,
+          "tex_name": "texture"
+        }
+      }
+    },
+    {
+      "material": "Latest Buildings_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 91,
+          "tex_name": "ground 5_NORM"
+        }
+      }
+    },
+    {
+      "material": "l building 3",
+      "textures": {
+        "_MainTex": {
+          "path_id": 53,
+          "tex_name": "SplatAlpha 0"
+        }
+      }
+    },
+    {
+      "material": "Latest Tree_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 85,
+          "tex_name": "Scan (202449232054488)"
+        }
+      }
+    },
+    {
+      "material": "Dokan 2_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 33,
+          "tex_name": "FloorsRegular"
+        }
+      }
+    },
+    {
+      "material": "Shop Banner",
+      "textures": {
+        "_MainTex": {
+          "path_id": 45,
+          "tex_name": "GroundAtlas01"
+        }
+      }
+    },
+    {
+      "material": "1 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 77,
+          "tex_name": "g1"
+        }
+      }
+    },
+    {
+      "material": "1 3",
+      "textures": {
+        "_MainTex": {
+          "path_id": 65,
+          "tex_name": "bord"
+        }
+      }
+    },
+    {
+      "material": "1 7",
+      "textures": {
+        "_MainTex": {
+          "path_id": 92,
+          "tex_name": "Grass_Soil_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "Dress 2_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 32,
+          "tex_name": "Scan (202371901419733)"
+        }
+      }
+    },
+    {
+      "material": "Skybox_Daytime_Mat",
+      "textures": {
+        "_Tex": {
+          "path_id": 2292,
+          "tex_name": ""
+        }
+      }
+    },
+    {
+      "material": "TrainRoad",
+      "textures": {
+        "_MainTex": {
+          "path_id": 76,
+          "tex_name": "08"
+        }
+      }
+    },
+    {
+      "material": "Tree_Mat 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 59,
+          "tex_name": "Red"
+        }
+      }
+    },
+    {
+      "material": "Latest Tree_Mat 1_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 61,
+          "tex_name": "Boundary wall"
+        }
+      }
+    },
+    {
+      "material": "RainMat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 47,
+          "tex_name": "Tower"
+        }
+      }
+    },
+    {
+      "material": "Broetown Signature SDF Material",
+      "textures": {
+        "_MainTex": {
+          "path_id": 95,
+          "tex_name": "OIP (7)"
+        }
+      }
+    },
+    {
+      "material": "01_MB_009",
+      "textures": {
+        "_MainTex": {
+          "path_id": 49,
+          "tex_name": "LZD_2_tex_rain"
+        }
+      }
+    },
+    {
+      "material": "01 1_MB_008",
+      "textures": {
+        "_MainTex": {
+          "path_id": 17,
+          "tex_name": "Scan (2026521181618985)"
+        }
+      }
+    },
+    {
+      "material": "01 2_MB_005",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "01 3_MB_002",
+      "textures": {
+        "_MainTex": {
+          "path_id": 10,
+          "tex_name": "Lightmap-0_comp_light"
+        }
+      }
+    },
+    {
+      "material": "01 4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 27,
+          "tex_name": "Scan (202652118163489)"
+        }
+      }
+    },
+    {
+      "material": "01_MB_021",
+      "textures": {
+        "_EmissionMap": {
+          "path_id": 65,
+          "tex_name": "bord"
+        },
+        "_MainTex": {
+          "path_id": 46,
+          "tex_name": "aerial_rocks_04_diff_4k"
+        }
+      }
+    },
+    {
+      "material": "01_MB_022",
+      "textures": {
+        "_MainTex": {
+          "path_id": 75,
+          "tex_name": "Mixed"
+        }
+      }
+    },
+    {
+      "material": "Flower",
+      "textures": {
+        "_MainTex": {
+          "path_id": 40,
+          "tex_name": "RoadBlock"
+        }
+      }
+    },
+    {
+      "material": "CraneMaterial",
+      "textures": {
+        "_MainTex": {
+          "path_id": 64,
+          "tex_name": "hill"
+        }
+      }
+    },
+    {
+      "material": "LampGlow",
+      "textures": {
+        "_EmissionMap": {
+          "path_id": 77,
+          "tex_name": "g1"
+        },
+        "_MainTex": {
+          "path_id": 45,
+          "tex_name": "GroundAtlas01"
+        }
+      }
+    },
+    {
+      "material": "Cloud_Mat_MB_001",
+      "textures": {
+        "_BackTex": {
+          "path_id": 80,
+          "tex_name": "Vanga road"
+        },
+        "_DownTex": {
+          "path_id": 54,
+          "tex_name": "SplatAlpha 4"
+        },
+        "_FrontTex": {
+          "path_id": 22,
+          "tex_name": "Scan (2026521181636285)"
+        },
+        "_LeftTex": {
+          "path_id": 70,
+          "tex_name": "M_10_Leaf_filled"
+        },
+        "_RightTex": {
+          "path_id": 71,
+          "tex_name": "stone_02_grey"
+        },
+        "_UpTex": {
+          "path_id": 47,
+          "tex_name": "Tower"
+        }
+      }
+    },
+    {
+      "material": "Night_Mat",
+      "textures": {
+        "_BackTex": {
+          "path_id": 80,
+          "tex_name": "Vanga road"
+        },
+        "_DownTex": {
+          "path_id": 54,
+          "tex_name": "SplatAlpha 4"
+        },
+        "_FrontTex": {
+          "path_id": 22,
+          "tex_name": "Scan (2026521181636285)"
+        },
+        "_LeftTex": {
+          "path_id": 70,
+          "tex_name": "M_10_Leaf_filled"
+        },
+        "_RightTex": {
+          "path_id": 71,
+          "tex_name": "stone_02_grey"
+        },
+        "_UpTex": {
+          "path_id": 47,
+          "tex_name": "Tower"
+        }
+      }
+    },
+    {
+      "material": "Dynamic_Mat",
+      "textures": {
+        "_BackTex": {
+          "path_id": 24,
+          "tex_name": "Scan (202652118161375)"
+        },
+        "_DownTex": {
+          "path_id": 56,
+          "tex_name": "water lily texsture"
+        },
+        "_FrontTex": {
+          "path_id": 74,
+          "tex_name": "IMG_2553"
+        },
+        "_LeftTex": {
+          "path_id": 72,
+          "tex_name": "ground 5"
+        },
+        "_RightTex": {
+          "path_id": 27,
+          "tex_name": "Scan (202652118163489)"
+        },
+        "_UpTex": {
+          "path_id": 65,
+          "tex_name": "bord"
+        }
+      }
+    },
+    {
+      "material": "Static_Mat",
+      "textures": {
+        "_BackTex": {
+          "path_id": 24,
+          "tex_name": "Scan (202652118161375)"
+        },
+        "_DownTex": {
+          "path_id": 56,
+          "tex_name": "water lily texsture"
+        },
+        "_FrontTex": {
+          "path_id": 74,
+          "tex_name": "IMG_2553"
+        },
+        "_LeftTex": {
+          "path_id": 72,
+          "tex_name": "ground 5"
+        },
+        "_RightTex": {
+          "path_id": 27,
+          "tex_name": "Scan (202652118163489)"
+        },
+        "_UpTex": {
+          "path_id": 65,
+          "tex_name": "bord"
+        }
+      }
+    },
+    {
+      "material": "bKash_billboard",
+      "textures": {
+        "_MainTex": {
+          "path_id": 63,
+          "tex_name": "Land_Grass"
+        }
+      }
+    },
+    {
+      "material": "Material.002",
+      "textures": {
+        "_MainTex": {
+          "path_id": 40,
+          "tex_name": "RoadBlock"
+        }
+      }
+    },
+    {
+      "material": "Leaf 4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "Leaf 5",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "Leaf 6",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "Leaf 8",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "03_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 39,
+          "tex_name": "06"
+        }
+      }
+    },
+    {
+      "material": "05_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 31,
+          "tex_name": "09"
+        }
+      }
+    },
+    {
+      "material": "Radisson Grill",
+      "textures": {
+        "_MainTex": {
+          "path_id": 41,
+          "tex_name": "BG_B_A"
+        }
+      }
+    },
+    {
+      "material": "Floor 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 33,
+          "tex_name": "FloorsRegular"
+        }
+      }
+    },
+    {
+      "material": "All Ground_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 30,
+          "tex_name": "Scan (2026521181641536)"
+        }
+      }
+    },
+    {
+      "material": "Hill",
+      "textures": {
+        "_MainTex": {
+          "path_id": 45,
+          "tex_name": "GroundAtlas01"
+        }
+      }
+    },
+    {
+      "material": "latest tree 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "Mini Shop 1_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 48,
+          "tex_name": "Dokan 2 _Text"
+        }
+      }
+    },
+    {
+      "material": "dual",
+      "textures": {
+        "_MainTex": {
+          "path_id": 37,
+          "tex_name": "all2_Text"
+        }
+      }
+    },
+    {
+      "material": "Main Road 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 43,
+          "tex_name": "Dark Road 2"
+        }
+      }
+    },
+    {
+      "material": "Road Rain",
+      "textures": {
+        "_TextureSample0": {
+          "path_id": 49,
+          "tex_name": "LZD_2_tex_rain"
+        },
+        "_TextureSample1": {
+          "path_id": 38,
+          "tex_name": "dotbig_MOBILE"
+        },
+        "_TextureSample2": {
+          "path_id": 44,
+          "tex_name": "skidmarks"
+        }
+      }
+    },
+    {
+      "material": "Road Traffic Blocks_Mat 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 40,
+          "tex_name": "RoadBlock"
+        }
+      }
+    },
+    {
+      "material": "Fruit veg shop mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 36,
+          "tex_name": "Picsart_23-01-02_16-08-51-650"
+        }
+      }
+    },
+    {
+      "material": "tinset",
+      "textures": {
+        "_MainTex": {
+          "path_id": 35,
+          "tex_name": "PicsArt_10-05-02.05.35"
+        }
+      }
+    },
+    {
+      "material": "cement",
+      "textures": {
+        "_MainTex": {
+          "path_id": 936,
+          "tex_name": "skylineDetail2"
+        }
+      }
+    },
+    {
+      "material": "Tower",
+      "textures": {
+        "_MainTex": {
+          "path_id": 47,
+          "tex_name": "Tower"
+        }
+      }
+    },
+    {
+      "material": "Ucha Mati New mat 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 28,
+          "tex_name": "Scan (2026521181556274)"
+        }
+      }
+    },
+    {
+      "material": "BHill",
+      "textures": {
+        "_MainTex": {
+          "path_id": 46,
+          "tex_name": "aerial_rocks_04_diff_4k"
+        }
+      }
+    },
+    {
+      "material": "Metal 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 29,
+          "tex_name": "Scan (2026521181616125)"
+        }
+      }
+    },
+    {
+      "material": "Metal 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 29,
+          "tex_name": "Scan (2026521181616125)"
+        }
+      }
+    },
+    {
+      "material": "Main",
+      "textures": {
+        "_MainTex": {
+          "path_id": 111,
+          "tex_name": "jaflong road"
+        }
+      }
+    },
+    {
+      "material": "Car1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 110,
+          "tex_name": "asset 3_Material.001_A"
+        }
+      }
+    },
+    {
+      "material": "Car2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 165,
+          "tex_name": "Car2"
+        }
+      }
+    },
+    {
+      "material": "Car4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 182,
+          "tex_name": "Car4"
+        }
+      }
+    },
+    {
+      "material": "Wheel",
+      "textures": {
+        "_MainTex": {
+          "path_id": 110,
+          "tex_name": "asset 3_Material.001_A"
+        }
+      }
+    },
+    {
+      "material": "02",
+      "textures": {
+        "_MainTex": {
+          "path_id": 174,
+          "tex_name": "1"
+        }
+      }
+    },
+    {
+      "material": "03",
+      "textures": {
+        "_MainTex": {
+          "path_id": 99,
+          "tex_name": "ROad"
+        }
+      }
+    },
+    {
+      "material": "04",
+      "textures": {
+        "_MainTex": {
+          "path_id": 181,
+          "tex_name": "2"
+        }
+      }
+    },
+    {
+      "material": "05",
+      "textures": {
+        "_MainTex": {
+          "path_id": 163,
+          "tex_name": "3"
+        }
+      }
+    },
+    {
+      "material": "02_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 108,
+          "tex_name": "47_ground -seamless_Text"
+        }
+      }
+    },
+    {
+      "material": "04_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 135,
+          "tex_name": "07"
+        }
+      }
+    },
+    {
+      "material": "06",
+      "textures": {
+        "_MainTex": {
+          "path_id": 184,
+          "tex_name": "05"
+        }
+      }
+    },
+    {
+      "material": "Hyndai bus text 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 122,
+          "tex_name": "Shymoni_Univ_skin (1)"
+        }
+      }
+    },
+    {
+      "material": "Hyndai bus text",
+      "textures": {
+        "_MainTex": {
+          "path_id": 130,
+          "tex_name": "Univ_fix_traffic"
+        }
+      }
+    },
+    {
+      "material": "Fuel",
+      "textures": {
+        "_MainTex": {
+          "path_id": 161,
+          "tex_name": "Fuel"
+        }
+      }
+    },
+    {
+      "material": "B3_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 144,
+          "tex_name": "B3_B3_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "B4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 136,
+          "tex_name": "B4_B4_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "B6_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 113,
+          "tex_name": "BenchDiffuse"
+        }
+      }
+    },
+    {
+      "material": "B7",
+      "textures": {
+        "_MainTex": {
+          "path_id": 172,
+          "tex_name": "B7_B7_BaseColorB"
+        }
+      }
+    },
+    {
+      "material": "B7_B",
+      "textures": {
+        "_MainTex": {
+          "path_id": 162,
+          "tex_name": "B8_B7_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "Boat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 123,
+          "tex_name": "SylhetAtlas01"
+        }
+      }
+    },
+    {
+      "material": "MosQue",
+      "textures": {
+        "_MainTex": {
+          "path_id": 151,
+          "tex_name": "Mosque (1) 1"
+        }
+      }
+    },
+    {
+      "material": "VillageHouse01_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 138,
+          "tex_name": "VillageHouse01_VillageHouse01_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "VillageHouse02_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 101,
+          "tex_name": "OIP (6)"
+        }
+      }
+    },
+    {
+      "material": "Dolphin",
+      "textures": {
+        "_MainTex": {
+          "path_id": 164,
+          "tex_name": "Dolfine_Chottor_DolfineMat_A"
+        }
+      }
+    },
+    {
+      "material": "beach atlas",
+      "textures": {
+        "_MainTex": {
+          "path_id": 121,
+          "tex_name": "plane_lambert1_A"
+        }
+      }
+    },
+    {
+      "material": "chawni",
+      "textures": {
+        "_MainTex": {
+          "path_id": 178,
+          "tex_name": "main2"
+        }
+      }
+    },
+    {
+      "material": "cox toll plaza",
+      "textures": {
+        "_MainTex": {
+          "path_id": 168,
+          "tex_name": "c_b_t_A"
+        }
+      }
+    },
+    {
+      "material": "Ground & Wall_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 100,
+          "tex_name": "clay_new1"
+        }
+      }
+    },
+    {
+      "material": "floor mat 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 124,
+          "tex_name": "bus_station_floor 1"
+        }
+      }
+    },
+    {
+      "material": "Floor 1_Mat 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 159,
+          "tex_name": "Patch grass 00 seamless"
+        }
+      }
+    },
+    {
+      "material": "Floor 1_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 120,
+          "tex_name": "SplatAlpha 2"
+        }
+      }
+    },
+    {
+      "material": "Floor 3_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 159,
+          "tex_name": "Patch grass 00 seamless"
+        }
+      }
+    },
+    {
+      "material": "Ground_MB_005",
+      "textures": {
+        "_MainTex": {
+          "path_id": 175,
+          "tex_name": "R (13)"
+        }
+      }
+    },
+    {
+      "material": "Ground1_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 105,
+          "tex_name": "WhatsApp Image 2024-03-27 at 12.18.40 AM"
+        }
+      }
+    },
+    {
+      "material": "New Material_MB_003",
+      "textures": {
+        "_MainTex": {
+          "path_id": 125,
+          "tex_name": "PoliceStation_Base_color"
+        }
+      }
+    },
+    {
+      "material": "01_MB_020",
+      "textures": {
+        "_EmissionMap": {
+          "path_id": 166,
+          "tex_name": "EM"
+        },
+        "_MainTex": {
+          "path_id": 149,
+          "tex_name": "Base"
+        }
+      }
+    },
+    {
+      "material": "fuel 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 154,
+          "tex_name": "PetrolStation2_A"
+        }
+      }
+    },
+    {
+      "material": "Human 1_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 133,
+          "tex_name": "business_man_albedo_Text"
+        }
+      }
+    },
+    {
+      "material": "Grass",
+      "textures": {
+        "_MainTex": {
+          "path_id": 156,
+          "tex_name": "Land_Grass"
+        }
+      }
+    },
+    {
+      "material": "Dokan 1_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 37,
+          "tex_name": "all2_Text"
+        }
+      }
+    },
+    {
+      "material": "1 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 119,
+          "tex_name": "SplatAlpha 1"
+        }
+      }
+    },
+    {
+      "material": "1 4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 171,
+          "tex_name": "7SB2_7SB2_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "1 5",
+      "textures": {
+        "_MainTex": {
+          "path_id": 137,
+          "tex_name": "7SB3_7SB3_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "1 6",
+      "textures": {
+        "_MainTex": {
+          "path_id": 169,
+          "tex_name": "7SB4_7SB4_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "Bamboo Set",
+      "textures": {
+        "_MainTex": {
+          "path_id": 147,
+          "tex_name": "B_D_A"
+        }
+      }
+    },
+    {
+      "material": "Brick Set",
+      "textures": {
+        "_MainTex": {
+          "path_id": 177,
+          "tex_name": "BP_B_A"
+        }
+      }
+    },
+    {
+      "material": "Dress 3_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 103,
+          "tex_name": "Rail_Bambo_Gate_A"
+        }
+      }
+    },
+    {
+      "material": "Main Road",
+      "textures": {
+        "_MainTex": {
+          "path_id": 141,
+          "tex_name": "r3"
+        }
+      }
+    },
+    {
+      "material": "ALL DIVIDER",
+      "textures": {
+        "_MainTex": {
+          "path_id": 176,
+          "tex_name": "Divider_and_Footpath (1)"
+        }
+      }
+    },
+    {
+      "material": "Cox",
+      "textures": {
+        "_MainTex": {
+          "path_id": 176,
+          "tex_name": "Divider_and_Footpath (1)"
+        }
+      }
+    },
+    {
+      "material": "jamuna toll plaza",
+      "textures": {
+        "_MainTex": {
+          "path_id": 170,
+          "tex_name": "Jamuna_Toll_Plaza_M_tollPlaza_A (1)"
+        }
+      }
+    },
+    {
+      "material": "Rickshaw 1_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 143,
+          "tex_name": "Rickshaw wheel_Text"
+        }
+      }
+    },
+    {
+      "material": "Rickshaw_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 132,
+          "tex_name": "Rickshaw Body_Text"
+        }
+      }
+    },
+    {
+      "material": "Road dividr mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 112,
+          "tex_name": "Albedo"
+        }
+      }
+    },
+    {
+      "material": "Road Traffic Blocks_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 40,
+          "tex_name": "RoadBlock"
+        }
+      }
+    },
+    {
+      "material": "Danda",
+      "textures": {
+        "_MainTex": {
+          "path_id": 118,
+          "tex_name": "Crane"
+        }
+      }
+    },
+    {
+      "material": "background tree",
+      "textures": {
+        "_MainTex": {
+          "path_id": 140,
+          "tex_name": "Picsart_22-12-22_02-08-11-000"
+        }
+      }
+    },
+    {
+      "material": "01_MB_031",
+      "textures": {
+        "_MainTex": {
+          "path_id": 116,
+          "tex_name": "Fire"
+        }
+      }
+    },
+    {
+      "material": "CNG Body_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 104,
+          "tex_name": "Ox_for_Eid_Event_Ox_A"
+        }
+      }
+    },
+    {
+      "material": "leguna_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 179,
+          "tex_name": "tempuu_Text"
+        }
+      }
+    },
+    {
+      "material": "Cover van truck",
+      "textures": {
+        "_MainTex": {
+          "path_id": 109,
+          "tex_name": "SAVE_20231206_241603"
+        }
+      }
+    },
+    {
+      "material": "Truck_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 145,
+          "tex_name": "body_Text"
+        }
+      }
+    },
+    {
+      "material": "Floor 1_MB_001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 139,
+          "tex_name": "FloorsRegular"
+        }
+      }
+    },
+    {
+      "material": "Grass 2_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 167,
+          "tex_name": "grass_Text"
+        }
+      }
+    },
+    {
+      "material": "Grass_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 167,
+          "tex_name": "grass_Text"
+        }
+      }
+    },
+    {
+      "material": "Tree_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 59,
+          "tex_name": "Red"
+        }
+      }
+    },
+    {
+      "material": "vanga road",
+      "textures": {
+        "_MainTex": {
+          "path_id": 134,
+          "tex_name": "Picsart_23-03-23_20-13-04-237"
+        }
+      }
+    },
+    {
+      "material": "Forground brick mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 126,
+          "tex_name": "Brick Final Update"
+        }
+      }
+    },
+    {
+      "material": "CombinedMat-mat 1",
+      "textures": {
+        "_MainTex": {
+          "path_id": 115,
+          "tex_name": "texture_main"
+        }
+      }
+    },
+    {
+      "material": "Double",
+      "textures": {
+        "_MainTex": {
+          "path_id": 115,
+          "tex_name": "texture_main"
+        }
+      }
+    },
+    {
+      "material": "Ground Uthan",
+      "textures": {
+        "_MainTex": {
+          "path_id": 152,
+          "tex_name": "Ground Uthan"
+        }
+      }
+    },
+    {
+      "material": "CombinedMat02-mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 158,
+          "tex_name": "CombinedMat02-mat-_MainTex-atlas-0"
+        }
+      }
+    },
+    {
+      "material": "Combine TINSET_Mat",
+      "textures": {
+        "_MainTex": {
+          "path_id": 131,
+          "tex_name": "combine tinset texture"
+        }
+      }
+    },
+    {
+      "material": "Vanga Rasta Texture",
+      "textures": {
+        "_MainTex": {
+          "path_id": 102,
+          "tex_name": "Bridge 1"
+        }
+      }
+    },
+    {
+      "material": "vanga rasta 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 129,
+          "tex_name": "Brick (1)"
+        }
+      }
+    },
+    {
+      "material": "vuldoser_text",
+      "textures": {
+        "_MainTex": {
+          "path_id": 157,
+          "tex_name": "Vuldoser texture"
+        }
+      }
+    },
+    {
+      "material": "building cox",
+      "textures": {
+        "_MainTex": {
+          "path_id": 148,
+          "tex_name": "plane_lambert1_A"
+        }
+      }
+    },
+    {
+      "material": "city gate",
+      "textures": {
+        "_MainTex": {
+          "path_id": 150,
+          "tex_name": "c_g_D_A"
+        }
+      }
+    },
+    {
+      "material": "holcime cement",
+      "textures": {
+        "_MainTex": {
+          "path_id": 160,
+          "tex_name": "Holcime_mat_A"
+        }
+      }
+    },
+    {
+      "material": "New Material_MB_013",
+      "textures": {
+        "_MainTex": {
+          "path_id": 180,
+          "tex_name": "PicsArt_10-27-07.30.38"
+        }
+      }
+    },
+    {
+      "material": "SmallSedanLights",
+      "textures": {
+        "_MainTex": {
+          "path_id": 142,
+          "tex_name": "SmallSedanEmission"
+        }
+      }
+    },
+    {
+      "material": "bubble cubemap skybox",
+      "textures": {
+        "_MainTex": {
+          "path_id": 114,
+          "tex_name": "Scan (202449232058297)"
+        }
+      }
+    },
+    {
+      "material": "Leaf_MB_003",
+      "textures": {
+        "_MainTex": {
+          "path_id": 98,
+          "tex_name": "Road8"
+        },
+        "_OcclusionMap": {
+          "path_id": 98,
+          "tex_name": "Road8"
+        }
+      }
+    },
+    {
+      "material": "Trunk_MB_005",
+      "textures": {
+        "_MainTex": {
+          "path_id": 107,
+          "tex_name": "u_uv_A"
+        }
+      }
+    },
+    {
+      "material": "M_carWasher",
+      "textures": {
+        "_MainTex": {
+          "path_id": 155,
+          "tex_name": "C_W__M_c_A"
+        }
+      }
+    },
+    {
+      "material": "grass05",
+      "textures": {
+        "_MainTex": {
+          "path_id": 146,
+          "tex_name": "TexturesCom_Grass0112_1_seamless_S"
+        }
+      }
+    },
+    {
+      "material": "WaterSample 1",
+      "textures": {
+        "_BumpMap": {
+          "path_id": 106,
+          "tex_name": "Soil_Rocks_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "WaterSample 4",
+      "textures": {
+        "_Foam": {
+          "path_id": 183,
+          "tex_name": "JUYemAOQ"
+        },
+        "_WaterNormal": {
+          "path_id": 106,
+          "tex_name": "Soil_Rocks_BaseColor"
+        }
+      }
+    },
+    {
+      "material": "Material #25",
+      "textures": {
+        "_MainTex": {
+          "path_id": 49,
+          "tex_name": "LZD_2_tex_rain"
+        }
+      }
+    },
+    {
+      "material": "Toyota",
+      "textures": {
+        "_MainTex": {
+          "path_id": 110,
+          "tex_name": "asset 3_Material.001_A"
+        }
+      }
+    },
+    {
+      "material": "Material.001",
+      "textures": {
+        "_MainTex": {
+          "path_id": 117,
+          "tex_name": "bangladeshi nouka skin"
+        }
+      }
+    },
+    {
+      "material": "Mango tree",
+      "textures": {
+        "_MainTex": {
+          "path_id": 34,
+          "tex_name": "TreeAtlas01_v2"
+        }
+      }
+    },
+    {
+      "material": "07",
+      "textures": {
+        "_MainTex": {
+          "path_id": 76,
+          "tex_name": "08"
+        }
+      }
+    },
+    {
+      "material": "blue",
+      "textures": {
+        "_MainTex": {
+          "path_id": 59,
+          "tex_name": "Red"
+        }
+      }
+    },
+    {
+      "material": "orange 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 105,
+          "tex_name": "WhatsApp Image 2024-03-27 at 12.18.40 AM"
+        }
+      }
+    },
+    {
+      "material": "Boundary wall",
+      "textures": {
+        "_MainTex": {
+          "path_id": 61,
+          "tex_name": "Boundary wall"
+        }
+      }
+    },
+    {
+      "material": "01_MB_017",
+      "textures": {
+        "_MainTex": {
+          "path_id": 87,
+          "tex_name": "VillageShop_DefaultMaterial_BaseMap"
+        }
+      }
+    },
+    {
+      "material": "Fire_fx",
+      "textures": {
+        "_MainTex": {
+          "path_id": 116,
+          "tex_name": "Fire"
+        }
+      }
+    },
+    {
+      "material": "SHop 3",
+      "textures": {
+        "_MainTex": {
+          "path_id": 94,
+          "tex_name": "StreetShopAtlas01"
+        }
+      }
+    },
+    {
+      "material": "SHop 4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 97,
+          "tex_name": "StreetShopAtlas02"
+        }
+      }
+    },
+    {
+      "material": "bhaite para",
+      "textures": {
+        "_MainTex": {
+          "path_id": 107,
+          "tex_name": "u_uv_A"
+        }
+      }
+    },
+    {
+      "material": "VILLAGE MATARIAL",
+      "textures": {
+        "_MainTex": {
+          "path_id": 110,
+          "tex_name": "asset 3_Material.001_A"
+        }
+      }
+    },
+    {
+      "material": "Bridge 2",
+      "textures": {
+        "_MainTex": {
+          "path_id": 102,
+          "tex_name": "Bridge 1"
+        }
+      }
+    },
+    {
+      "material": "Bridge 3",
+      "textures": {
+        "_MainTex": {
+          "path_id": 68,
+          "tex_name": "bridge texture"
+        }
+      }
+    },
+    {
+      "material": "Bridge 4",
+      "textures": {
+        "_MainTex": {
+          "path_id": 83,
+          "tex_name": "Bridge 4"
+        }
+      }
+    }
+  ],
+  "textures_sample": [
+    {
+      "path_id": 3,
+      "name": "Prompt-Regular SDF Atlas",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "Prompt-Regular_SDF_Atlas_2.png"
+      ]
+    },
+    {
+      "path_id": 4,
+      "name": "InputFieldBackground",
+      "size": [
+        32,
+        32
+      ],
+      "files": [
+        "InputFieldBackground_3.png"
+      ]
+    },
+    {
+      "path_id": 5,
+      "name": "Untitled design (16)",
+      "size": [
+        500,
+        500
+      ],
+      "files": [
+        "Untitled_design_(16)_4.png"
+      ]
+    },
+    {
+      "path_id": 6,
+      "name": "Login Button",
+      "size": [
+        1000,
+        160
+      ],
+      "files": [
+        "Login_Button_5.png"
+      ]
+    },
+    {
+      "path_id": 7,
+      "name": "pngwing.com",
+      "size": [
+        649,
+        594
+      ],
+      "files": [
+        "pngwing.com_6.png"
+      ]
+    },
+    {
+      "path_id": 8,
+      "name": "image",
+      "size": [
+        1920,
+        1080
+      ],
+      "files": [
+        "image_7.png"
+      ]
+    },
+    {
+      "path_id": 9,
+      "name": "login",
+      "size": [
+        2048,
+        343
+      ],
+      "files": [
+        "login_8.png"
+      ]
+    },
+    {
+      "path_id": 10,
+      "name": "Registration",
+      "size": [
+        498,
+        54
+      ],
+      "files": [
+        "Registration_9.png"
+      ]
+    },
+    {
+      "path_id": 11,
+      "name": "cancel",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "cancel_10.png"
+      ]
+    },
+    {
+      "path_id": 12,
+      "name": "mail",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "mail_11.png"
+      ]
+    },
+    {
+      "path_id": 13,
+      "name": "Untitled (1)",
+      "size": [
+        1088,
+        732
+      ],
+      "files": [
+        "Untitled_(1)_12.png",
+        "Untitled_(1)_1_19.png",
+        "Untitled_(1)_872.png",
+        "Untitled_(1)_1059.png",
+        "Untitled_(1)_60206.png"
+      ]
+    },
+    {
+      "path_id": 14,
+      "name": "Login with",
+      "size": [
+        212,
+        27
+      ],
+      "files": [
+        "Login_with_13.png"
+      ]
+    },
+    {
+      "path_id": 15,
+      "name": "lock",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "lock_14.png"
+      ]
+    },
+    {
+      "path_id": 16,
+      "name": "4",
+      "size": [
+        1088,
+        732
+      ],
+      "files": [
+        "4_15.png",
+        "4_738.png",
+        "4_81682.png"
+      ]
+    },
+    {
+      "path_id": 17,
+      "name": "checked",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "checked_16.png"
+      ]
+    },
+    {
+      "path_id": 18,
+      "name": "Avatar",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "Avatar_17.png"
+      ]
+    },
+    {
+      "path_id": 19,
+      "name": "Vector 1",
+      "size": [
+        46,
+        46
+      ],
+      "files": [
+        "Vector_1_18.png",
+        "Vector_1_814.png",
+        "Vector_1_1042.png"
+      ]
+    },
+    {
+      "path_id": 20,
+      "name": "Untitled (1) 1",
+      "size": [
+        680,
+        192
+      ],
+      "files": [
+        "Untitled_(1)_1_19.png"
+      ]
+    },
+    {
+      "path_id": 34,
+      "name": "Prompt-Bold SDF Atlas",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "Prompt-Bold_SDF_Atlas_732.png"
+      ]
+    },
+    {
+      "path_id": 35,
+      "name": "R (5)",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "R_(5)_733.png"
+      ]
+    },
+    {
+      "path_id": 36,
+      "name": "Otokar",
+      "size": [
+        768,
+        579
+      ],
+      "files": [
+        "Otokar_734.png"
+      ]
+    },
+    {
+      "path_id": 37,
+      "name": "Lightmap-9_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-9_comp_dir_735.png",
+        "Lightmap-9_comp_dir_60218.png"
+      ]
+    },
+    {
+      "path_id": 38,
+      "name": "OnOff",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "OnOff_736.png"
+      ]
+    },
+    {
+      "path_id": 39,
+      "name": "music",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "music_737.png"
+      ]
+    },
+    {
+      "path_id": 40,
+      "name": "4",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "4_15.png",
+        "4_738.png",
+        "4_81682.png"
+      ]
+    },
+    {
+      "path_id": 41,
+      "name": "LDR_LLL1_28",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_28_739.png"
+      ]
+    },
+    {
+      "path_id": 42,
+      "name": "Untitled 2",
+      "size": [
+        574,
+        446
+      ],
+      "files": [
+        "Untitled_2_740.png"
+      ]
+    },
+    {
+      "path_id": 43,
+      "name": "SkySunny03Left",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "SkySunny03Left_741.png"
+      ]
+    },
+    {
+      "path_id": 44,
+      "name": "Lightmap-16_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-16_comp_dir_742.png",
+        "Lightmap-16_comp_dir_60254.png"
+      ]
+    },
+    {
+      "path_id": 45,
+      "name": "Rectangle 411",
+      "size": [
+        114,
+        64
+      ],
+      "files": [
+        "Rectangle_411_743.png"
+      ]
+    },
+    {
+      "path_id": 46,
+      "name": "Handle_Outline",
+      "size": [
+        257,
+        256
+      ],
+      "files": [
+        "Handle_Outline_744.png"
+      ]
+    },
+    {
+      "path_id": 47,
+      "name": "Vector",
+      "size": [
+        316,
+        195
+      ],
+      "files": [
+        "Vector_1_18.png",
+        "Vector_745.png",
+        "Vector_1_814.png",
+        "Vector_1039.png",
+        "Vector_903.png"
+      ]
+    },
+    {
+      "path_id": 48,
+      "name": "Lightmap-6_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-6_comp_dir_746.png",
+        "Lightmap-6_comp_dir_60207.png"
+      ]
+    },
+    {
+      "path_id": 49,
+      "name": "Lightmap-6_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-6_comp_light_747.png",
+        "Lightmap-6_comp_light_60235.png"
+      ]
+    },
+    {
+      "path_id": 50,
+      "name": "LDR_LLL1_26",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_26_748.png"
+      ]
+    },
+    {
+      "path_id": 51,
+      "name": "Coconut_Palm_Tree_diffuse 1",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "Coconut_Palm_Tree_diffuse_1_749.png"
+      ]
+    },
+    {
+      "path_id": 52,
+      "name": "Lightmap-24_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-24_comp_light_750.png"
+      ]
+    },
+    {
+      "path_id": 53,
+      "name": "LDR_LLL1_35",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_35_751.png"
+      ]
+    },
+    {
+      "path_id": 54,
+      "name": "99",
+      "size": [
+        147,
+        154
+      ],
+      "files": [
+        "99_752.png"
+      ]
+    },
+    {
+      "path_id": 55,
+      "name": "Mail 1",
+      "size": [
+        103,
+        68
+      ],
+      "files": [
+        "Mail_1_753.png"
+      ]
+    },
+    {
+      "path_id": 56,
+      "name": "Group 1087",
+      "size": [
+        71,
+        57
+      ],
+      "files": [
+        "Group_1087_754.png"
+      ]
+    },
+    {
+      "path_id": 57,
+      "name": "5",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "5_755.png",
+        "5_Charms_5Charms_BaseMap_196607.png"
+      ]
+    },
+    {
+      "path_id": 58,
+      "name": "Day & Night-1",
+      "size": [
+        104,
+        104
+      ],
+      "files": [
+        "Day_&_Night-1_756.png"
+      ]
+    },
+    {
+      "path_id": 59,
+      "name": "Training_Material _50_BaseMap 1",
+      "size": [
+        1024,
+        1024
+      ],
+      "files": [
+        "Training_Material__50_BaseMap_1_757.png"
+      ]
+    },
+    {
+      "path_id": 60,
+      "name": "LDR_LLL1_1",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "LDR_LLL1_1_758.png",
+        "LDR_LLL1_1_813.png"
+      ]
+    },
+    {
+      "path_id": 61,
+      "name": "LDR_LLL1_30",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_30_759.png"
+      ]
+    },
+    {
+      "path_id": 62,
+      "name": "Steering wheel",
+      "size": [
+        300,
+        300
+      ],
+      "files": [
+        "Steering_wheel_760.png"
+      ]
+    },
+    {
+      "path_id": 63,
+      "name": "Lightmap-22_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-22_comp_dir_761.png"
+      ]
+    },
+    {
+      "path_id": 64,
+      "name": "Steering (1)",
+      "size": [
+        180,
+        180
+      ],
+      "files": [
+        "Steering_(1)_762.png"
+      ]
+    },
+    {
+      "path_id": 65,
+      "name": "LDR_LLL1_61",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_61_763.png"
+      ]
+    },
+    {
+      "path_id": 66,
+      "name": "LDR_LLL1_47",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_47_764.png"
+      ]
+    },
+    {
+      "path_id": 67,
+      "name": "1JOV",
+      "size": [
+        1173,
+        884
+      ],
+      "files": [
+        "1JOV_765.png"
+      ]
+    },
+    {
+      "path_id": 68,
+      "name": "SkySunny03Right",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "SkySunny03Right_766.png"
+      ]
+    },
+    {
+      "path_id": 69,
+      "name": "LDR_LLL1_16",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_16_767.png"
+      ]
+    },
+    {
+      "path_id": 70,
+      "name": "LDR_LLL1_44",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_44_768.png"
+      ]
+    },
+    {
+      "path_id": 71,
+      "name": "Season-0",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Season-0_769.png"
+      ]
+    },
+    {
+      "path_id": 72,
+      "name": "Rectangle 390 (3)",
+      "size": [
+        168,
+        114
+      ],
+      "files": [
+        "Rectangle_390_(3)_770.png"
+      ]
+    },
+    {
+      "path_id": 73,
+      "name": "Choose game mode",
+      "size": [
+        637,
+        44
+      ],
+      "files": [
+        "Choose_game_mode_771.png"
+      ]
+    },
+    {
+      "path_id": 74,
+      "name": "Lightmap-17_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-17_comp_dir_772.png",
+        "Lightmap-17_comp_dir_60240.png"
+      ]
+    },
+    {
+      "path_id": 75,
+      "name": "Box",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "Box_773.png",
+        "Box_196516.png"
+      ]
+    },
+    {
+      "path_id": 76,
+      "name": "Ghost_button_-_career_2",
+      "size": [
+        410,
+        512
+      ],
+      "files": [
+        "Ghost_button_-_career_2_774.png"
+      ]
+    },
+    {
+      "path_id": 77,
+      "name": "7",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "7_775.png"
+      ]
+    },
+    {
+      "path_id": 78,
+      "name": "LDR_LLL1_40",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_40_776.png"
+      ]
+    },
+    {
+      "path_id": 79,
+      "name": "LDR_LLL1_2",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "LDR_LLL1_2_777.png",
+        "LDR_LLL1_2_959.png"
+      ]
+    },
+    {
+      "path_id": 80,
+      "name": "8",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "8_778.png"
+      ]
+    },
+    {
+      "path_id": 81,
+      "name": "Circle",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "Circle_779.png",
+        "Circle_53921.png"
+      ]
+    },
+    {
+      "path_id": 82,
+      "name": "LDR_LLL1_37",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_37_780.png"
+      ]
+    },
+    {
+      "path_id": 83,
+      "name": "Get more updates",
+      "size": [
+        2048,
+        1152
+      ],
+      "files": [
+        "Get_more_updates_781.png"
+      ]
+    },
+    {
+      "path_id": 84,
+      "name": "Untitled 1",
+      "size": [
+        843,
+        270
+      ],
+      "files": [
+        "Untitled_1_782.png"
+      ]
+    },
+    {
+      "path_id": 85,
+      "name": "6",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "6_783.png"
+      ]
+    },
+    {
+      "path_id": 86,
+      "name": "NeutralLUT_32",
+      "size": [
+        1024,
+        32
+      ],
+      "files": [
+        "NeutralLUT_32_784.png"
+      ]
+    },
+    {
+      "path_id": 87,
+      "name": "Cash",
+      "size": [
+        732,
+        732
+      ],
+      "files": [
+        "Cash_785.png"
+      ]
+    },
+    {
+      "path_id": 88,
+      "name": "Gray",
+      "size": [
+        280,
+        280
+      ],
+      "files": [
+        "Gray_786.png"
+      ]
+    },
+    {
+      "path_id": 89,
+      "name": "bus",
+      "size": [
+        981,
+        390
+      ],
+      "files": [
+        "bus_787.png",
+        "bus_794.png",
+        "bus_ai24_984.png",
+        "bus_am96_893.png",
+        "bus_bg_v2_952.png"
+      ]
+    },
+    {
+      "path_id": 90,
+      "name": "SR2",
+      "size": [
+        1024,
+        772
+      ],
+      "files": [
+        "SR2_788.png"
+      ]
+    },
+    {
+      "path_id": 91,
+      "name": "sad",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "sad_789.png"
+      ]
+    },
+    {
+      "path_id": 92,
+      "name": "M_2_Leaf_filled",
+      "size": [
+        1024,
+        1024
+      ],
+      "files": [
+        "M_2_Leaf_filled_790.png"
+      ]
+    },
+    {
+      "path_id": 93,
+      "name": "SkySunny03Down",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "SkySunny03Down_791.png"
+      ]
+    },
+    {
+      "path_id": 94,
+      "name": "Lightmap-15_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-15_comp_dir_792.png",
+        "Lightmap-15_comp_dir_60248.png"
+      ]
+    },
+    {
+      "path_id": 95,
+      "name": "Ellipse 51",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Ellipse_51_793.png"
+      ]
+    },
+    {
+      "path_id": 96,
+      "name": "bus",
+      "size": [
+        56,
+        56
+      ],
+      "files": [
+        "bus_787.png",
+        "bus_794.png",
+        "bus_ai24_984.png",
+        "bus_am96_893.png",
+        "bus_bg_v2_952.png"
+      ]
+    },
+    {
+      "path_id": 97,
+      "name": "Rectangle 390",
+      "size": [
+        168,
+        114
+      ],
+      "files": [
+        "Rectangle_390_(3)_770.png",
+        "Rectangle_390_795.png",
+        "Rectangle_390_(1)_906.png"
+      ]
+    },
+    {
+      "path_id": 98,
+      "name": "Season-1-Silver",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Season-1-Silver_796.png"
+      ]
+    },
+    {
+      "path_id": 99,
+      "name": "Lightmap-7_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-7_comp_light_797.png",
+        "Lightmap-7_comp_light_60230.png"
+      ]
+    },
+    {
+      "path_id": 100,
+      "name": "ri_edit-2-fill",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "ri_edit-2-fill_798.png"
+      ]
+    },
+    {
+      "path_id": 101,
+      "name": "Lightmap-14_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-14_comp_light_799.png",
+        "Lightmap-14_comp_light_60259.png"
+      ]
+    },
+    {
+      "path_id": 102,
+      "name": "LDR_LLL1_15",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_15_800.png"
+      ]
+    },
+    {
+      "path_id": 103,
+      "name": "LDR_LLL1_34",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_34_801.png"
+      ]
+    },
+    {
+      "path_id": 104,
+      "name": "3",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "3_802.png",
+        "3_81746.png",
+        "3_196365.png"
+      ]
+    },
+    {
+      "path_id": 105,
+      "name": "LDR_LLL1_24",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_24_803.png"
+      ]
+    },
+    {
+      "path_id": 106,
+      "name": "LDR_LLL1_36",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_36_804.png"
+      ]
+    },
+    {
+      "path_id": 107,
+      "name": "Season-2",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Season-2_805.png"
+      ]
+    },
+    {
+      "path_id": 108,
+      "name": "Steering (4)",
+      "size": [
+        180,
+        180
+      ],
+      "files": [
+        "Steering_(4)_806.png"
+      ]
+    },
+    {
+      "path_id": 109,
+      "name": "LDR_LLL1_3",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_3_807.png",
+        "LDR_LLL1_3_1002.png"
+      ]
+    },
+    {
+      "path_id": 110,
+      "name": "Steering (3)",
+      "size": [
+        180,
+        180
+      ],
+      "files": [
+        "Steering_(3)_808.png"
+      ]
+    },
+    {
+      "path_id": 111,
+      "name": "Frame 1328",
+      "size": [
+        630,
+        58
+      ],
+      "files": [
+        "Frame_1328_809.png"
+      ]
+    },
+    {
+      "path_id": 112,
+      "name": "LDR_LLL1_7",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_7_810.png",
+        "LDR_LLL1_7_874.png"
+      ]
+    },
+    {
+      "path_id": 113,
+      "name": "Garage",
+      "size": [
+        1500,
+        192
+      ],
+      "files": [
+        "Garage_811.png",
+        "Garage_Material__40_A_60202.png",
+        "Garage_Glass_A_60219.png",
+        "Garage_Floor_A_60226.png",
+        "Garage_Material__39_A_60209.png"
+      ]
+    },
+    {
+      "path_id": 114,
+      "name": "1J23",
+      "size": [
+        1173,
+        884
+      ],
+      "files": [
+        "1J23_812.png"
+      ]
+    },
+    {
+      "path_id": 115,
+      "name": "LDR_LLL1_1",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_1_758.png",
+        "LDR_LLL1_1_813.png"
+      ]
+    },
+    {
+      "path_id": 116,
+      "name": "Vector 1",
+      "size": [
+        70,
+        56
+      ],
+      "files": [
+        "Vector_1_18.png",
+        "Vector_1_814.png",
+        "Vector_1_1042.png"
+      ]
+    },
+    {
+      "path_id": 117,
+      "name": "Lightmap-10_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-10_comp_light_815.png",
+        "Lightmap-10_comp_light_60210.png"
+      ]
+    },
+    {
+      "path_id": 118,
+      "name": "Lightmap-11_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-11_comp_light_816.png",
+        "Lightmap-11_comp_light_60261.png"
+      ]
+    },
+    {
+      "path_id": 119,
+      "name": "Coin",
+      "size": [
+        176,
+        152
+      ],
+      "files": [
+        "Coin_817.png",
+        "Coin_880.png"
+      ]
+    },
+    {
+      "path_id": 120,
+      "name": "LDR_LLL1_49",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_49_818.png"
+      ]
+    },
+    {
+      "path_id": 121,
+      "name": "Lightmap-7_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-7_comp_dir_819.png",
+        "Lightmap-7_comp_dir_60253.png"
+      ]
+    },
+    {
+      "path_id": 122,
+      "name": "LDR_LLL1_60",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_60_820.png"
+      ]
+    },
+    {
+      "path_id": 123,
+      "name": "Lightmap-23_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-23_comp_dir_821.png"
+      ]
+    },
+    {
+      "path_id": 124,
+      "name": "Group 1092",
+      "size": [
+        40,
+        32
+      ],
+      "files": [
+        "Group_1092_822.png"
+      ]
+    },
+    {
+      "path_id": 125,
+      "name": "Lightmap-21_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-21_comp_light_823.png"
+      ]
+    },
+    {
+      "path_id": 126,
+      "name": "happy",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "happy_824.png"
+      ]
+    },
+    {
+      "path_id": 127,
+      "name": "reset",
+      "size": [
+        140,
+        140
+      ],
+      "files": [
+        "reset_825.png"
+      ]
+    },
+    {
+      "path_id": 128,
+      "name": "Rectangle 391",
+      "size": [
+        24,
+        24
+      ],
+      "files": [
+        "Rectangle_391_826.png"
+      ]
+    },
+    {
+      "path_id": 129,
+      "name": "cross",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "cross_827.png"
+      ]
+    },
+    {
+      "path_id": 130,
+      "name": "LDR_LLL1_63",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_63_828.png"
+      ]
+    },
+    {
+      "path_id": 131,
+      "name": "Language",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "Language_829.png"
+      ]
+    },
+    {
+      "path_id": 132,
+      "name": "AllAxis_Ridged_Arrows",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "AllAxis_Ridged_Arrows_830.png"
+      ]
+    },
+    {
+      "path_id": 133,
+      "name": "Lightmap-16_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-16_comp_light_831.png",
+        "Lightmap-16_comp_light_60273.png"
+      ]
+    },
+    {
+      "path_id": 134,
+      "name": "PassLogo",
+      "size": [
+        404,
+        250
+      ],
+      "files": [
+        "PassLogo_832.png"
+      ]
+    },
+    {
+      "path_id": 135,
+      "name": "Acceletor",
+      "size": [
+        70,
+        140
+      ],
+      "files": [
+        "Acceletor_833.png"
+      ]
+    },
+    {
+      "path_id": 136,
+      "name": "LDR_LLL1_0",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_0_834.png",
+        "LDR_LLL1_0_855.png"
+      ]
+    },
+    {
+      "path_id": 137,
+      "name": "Time",
+      "size": [
+        652,
+        80
+      ],
+      "files": [
+        "Time_835.png"
+      ]
+    },
+    {
+      "path_id": 138,
+      "name": "arrow_right",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "arrow_right_836.png"
+      ]
+    },
+    {
+      "path_id": 139,
+      "name": "SkySunny03Front",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "SkySunny03Front_837.png"
+      ]
+    },
+    {
+      "path_id": 140,
+      "name": "LDR_LLL1_39",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_39_838.png"
+      ]
+    },
+    {
+      "path_id": 141,
+      "name": "RM2",
+      "size": [
+        1083,
+        950
+      ],
+      "files": [
+        "RM2_839.png"
+      ]
+    },
+    {
+      "path_id": 142,
+      "name": "Lightmap-9_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-9_comp_light_840.png",
+        "Lightmap-9_comp_light_60217.png"
+      ]
+    },
+    {
+      "path_id": 143,
+      "name": "Day & Night-2",
+      "size": [
+        104,
+        104
+      ],
+      "files": [
+        "Day_&_Night-2_841.png"
+      ]
+    },
+    {
+      "path_id": 144,
+      "name": "Frame",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "Frame_1328_809.png",
+        "Frame_842.png",
+        "Frame_1109_915.png",
+        "Frame_1235_1022.png",
+        "Frame_1351_(1)_53885.png"
+      ]
+    },
+    {
+      "path_id": 145,
+      "name": "Lightmap-18_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-18_comp_dir_843.png",
+        "Lightmap-18_comp_dir_60227.png"
+      ]
+    },
+    {
+      "path_id": 146,
+      "name": "ring",
+      "size": [
+        105,
+        104
+      ],
+      "files": [
+        "ring_844.png"
+      ]
+    },
+    {
+      "path_id": 147,
+      "name": "Lightmap-3_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-3_comp_dir_845.png",
+        "Lightmap-3_comp_dir_60233.png"
+      ]
+    },
+    {
+      "path_id": 148,
+      "name": "Lightmap-17_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-17_comp_light_846.png",
+        "Lightmap-17_comp_light_60229.png"
+      ]
+    },
+    {
+      "path_id": 149,
+      "name": "Select server",
+      "size": [
+        453,
+        44
+      ],
+      "files": [
+        "Select_server_847.png"
+      ]
+    },
+    {
+      "path_id": 150,
+      "name": "Season-4-Silver",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Season-4-Silver_848.png"
+      ]
+    },
+    {
+      "path_id": 151,
+      "name": "AC_Bus_fix",
+      "size": [
+        1024,
+        1024
+      ],
+      "files": [
+        "AC_Bus_fix_849.png"
+      ]
+    },
+    {
+      "path_id": 152,
+      "name": "Rectangle 420",
+      "size": [
+        704,
+        152
+      ],
+      "files": [
+        "Rectangle_420_850.png"
+      ]
+    },
+    {
+      "path_id": 153,
+      "name": "Floor Concrete_3D_p",
+      "size": [
+        1024,
+        1024
+      ],
+      "files": [
+        "Floor_Concrete_3D_p_851.png"
+      ]
+    },
+    {
+      "path_id": 154,
+      "name": "LDR_LLL1_55",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_55_852.png"
+      ]
+    },
+    {
+      "path_id": 155,
+      "name": "Lightmap-24_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-24_comp_dir_853.png"
+      ]
+    },
+    {
+      "path_id": 156,
+      "name": "Group_1129",
+      "size": [
+        249,
+        248
+      ],
+      "files": [
+        "Group_1129_854.png"
+      ]
+    },
+    {
+      "path_id": 157,
+      "name": "LDR_LLL1_0",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "LDR_LLL1_0_834.png",
+        "LDR_LLL1_0_855.png"
+      ]
+    },
+    {
+      "path_id": 158,
+      "name": "Sprite Shape Corner",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Sprite_Shape_Corner_856.png"
+      ]
+    },
+    {
+      "path_id": 159,
+      "name": "Lightmap-1_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-1_comp_dir_857.png",
+        "Lightmap-1_comp_dir_60203.png"
+      ]
+    },
+    {
+      "path_id": 160,
+      "name": "Lightmap-0_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-0_comp_dir_858.png",
+        "Lightmap-0_comp_dir_60264.png",
+        "Lightmap-0_comp_dir_191682.png"
+      ]
+    },
+    {
+      "path_id": 161,
+      "name": "Untitled design (15)",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "Untitled_design_(15)_859.png"
+      ]
+    },
+    {
+      "path_id": 162,
+      "name": "Component 11",
+      "size": [
+        48,
+        48
+      ],
+      "files": [
+        "Component_11_860.png"
+      ]
+    },
+    {
+      "path_id": 163,
+      "name": "check_circle",
+      "size": [
+        26,
+        26
+      ],
+      "files": [
+        "check_circle_861.png"
+      ]
+    },
+    {
+      "path_id": 164,
+      "name": "Lightmap-19_comp_dir",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-19_comp_dir_862.png"
+      ]
+    },
+    {
+      "path_id": 165,
+      "name": "SkinTicket",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "SkinTicket_863.png"
+      ]
+    },
+    {
+      "path_id": 166,
+      "name": "LDR_LLL1_13",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_13_864.png"
+      ]
+    },
+    {
+      "path_id": 167,
+      "name": "Settings BG",
+      "size": [
+        2048,
+        946
+      ],
+      "files": [
+        "Settings_BG_865.png"
+      ]
+    },
+    {
+      "path_id": 168,
+      "name": "Lightmap-3_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-3_comp_light_866.png",
+        "Lightmap-3_comp_light_60249.png"
+      ]
+    },
+    {
+      "path_id": 169,
+      "name": "LDR_LLL1_31",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_31_867.png"
+      ]
+    },
+    {
+      "path_id": 170,
+      "name": "Season-3-Silver",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Season-3-Silver_868.png"
+      ]
+    },
+    {
+      "path_id": 171,
+      "name": "LDR_LLL1_20",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_20_869.png"
+      ]
+    },
+    {
+      "path_id": 172,
+      "name": "Rectangle 418",
+      "size": [
+        320,
+        64
+      ],
+      "files": [
+        "Rectangle_418_870.png"
+      ]
+    },
+    {
+      "path_id": 173,
+      "name": "LDR_LLL1_4",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_4_871.png",
+        "LDR_LLL1_4_979.png"
+      ]
+    },
+    {
+      "path_id": 174,
+      "name": "Untitled (1)",
+      "size": [
+        70,
+        70
+      ],
+      "files": [
+        "Untitled_(1)_12.png",
+        "Untitled_(1)_1_19.png",
+        "Untitled_(1)_872.png",
+        "Untitled_(1)_1059.png",
+        "Untitled_(1)_60206.png"
+      ]
+    },
+    {
+      "path_id": 175,
+      "name": "Untitled",
+      "size": [
+        560,
+        240
+      ],
+      "files": [
+        "Untitled_design_(16)_4.png",
+        "Untitled_(1)_12.png",
+        "Untitled_(1)_1_19.png",
+        "Untitled_2_740.png",
+        "Untitled_1_782.png"
+      ]
+    },
+    {
+      "path_id": 176,
+      "name": "LDR_LLL1_7",
+      "size": [
+        256,
+        256
+      ],
+      "files": [
+        "LDR_LLL1_7_810.png",
+        "LDR_LLL1_7_874.png"
+      ]
+    },
+    {
+      "path_id": 177,
+      "name": "LDR_LLL1_56",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_56_875.png"
+      ]
+    },
+    {
+      "path_id": 178,
+      "name": "LDR_LLL1_9",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_9_876.png"
+      ]
+    },
+    {
+      "path_id": 179,
+      "name": "s7",
+      "size": [
+        1164,
+        655
+      ],
+      "files": [
+        "s7_877.png",
+        "s7_Sprite_196293.png"
+      ]
+    },
+    {
+      "path_id": 180,
+      "name": "LDR_LLL1_43",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_43_878.png"
+      ]
+    },
+    {
+      "path_id": 181,
+      "name": "Season",
+      "size": [
+        280,
+        280
+      ],
+      "files": [
+        "Season_879.png"
+      ]
+    },
+    {
+      "path_id": 182,
+      "name": "Coin",
+      "size": [
+        732,
+        732
+      ],
+      "files": [
+        "Coin_817.png",
+        "Coin_880.png"
+      ]
+    },
+    {
+      "path_id": 183,
+      "name": "LDR_LLL1_19",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_19_881.png"
+      ]
+    },
+    {
+      "path_id": 184,
+      "name": "Mailbox",
+      "size": [
+        2048,
+        946
+      ],
+      "files": [
+        "Mailbox_882.png"
+      ]
+    },
+    {
+      "path_id": 185,
+      "name": "Camera view",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Camera_view_883.png"
+      ]
+    },
+    {
+      "path_id": 186,
+      "name": "world",
+      "size": [
+        410,
+        512
+      ],
+      "files": [
+        "world_884.png"
+      ]
+    },
+    {
+      "path_id": 187,
+      "name": "AreaTex",
+      "size": [
+        160,
+        560
+      ],
+      "files": [
+        "AreaTex_885.png"
+      ]
+    },
+    {
+      "path_id": 188,
+      "name": "delete",
+      "size": [
+        80,
+        80
+      ],
+      "files": [
+        "delete_886.png"
+      ]
+    },
+    {
+      "path_id": 189,
+      "name": "LDR_LLL1_18",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_18_887.png"
+      ]
+    },
+    {
+      "path_id": 190,
+      "name": "LDR_LLL1_11",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_11_888.png"
+      ]
+    },
+    {
+      "path_id": 191,
+      "name": "CLAIM NOW!",
+      "size": [
+        342,
+        41
+      ],
+      "files": [
+        "CLAIM_NOW!_889.png"
+      ]
+    },
+    {
+      "path_id": 192,
+      "name": "Lightmap-5_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-5_comp_light_890.png",
+        "Lightmap-5_comp_light_60269.png"
+      ]
+    },
+    {
+      "path_id": 193,
+      "name": "Small start button",
+      "size": [
+        510,
+        144
+      ],
+      "files": [
+        "Small_start_button_891.png"
+      ]
+    },
+    {
+      "path_id": 194,
+      "name": "Button 1",
+      "size": [
+        366,
+        64
+      ],
+      "files": [
+        "Button_1_892.png"
+      ]
+    },
+    {
+      "path_id": 195,
+      "name": "bus am96",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "bus_am96_893.png"
+      ]
+    },
+    {
+      "path_id": 196,
+      "name": "Season-1",
+      "size": [
+        120,
+        120
+      ],
+      "files": [
+        "Season-1_894.png"
+      ]
+    },
+    {
+      "path_id": 197,
+      "name": "LDR_LLL1_6",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_6_942.png",
+        "LDR_LLL1_6_895.png"
+      ]
+    },
+    {
+      "path_id": 198,
+      "name": "Ata1",
+      "size": [
+        1024,
+        772
+      ],
+      "files": [
+        "Ata1_896.png"
+      ]
+    },
+    {
+      "path_id": 199,
+      "name": "Next button",
+      "size": [
+        414,
+        108
+      ],
+      "files": [
+        "Next_button_897.png"
+      ]
+    },
+    {
+      "path_id": 200,
+      "name": "meter",
+      "size": [
+        140,
+        140
+      ],
+      "files": [
+        "meter_898.png"
+      ]
+    },
+    {
+      "path_id": 201,
+      "name": "volkswagen-volkswagen-type-2-bus-old-car-hd-wallpaper-preview 1",
+      "size": [
+        2048,
+        946
+      ],
+      "files": [
+        "volkswagen-volkswagen-type-2-bus-old-car-hd-wallpaper-preview_1_899.png"
+      ]
+    },
+    {
+      "path_id": 202,
+      "name": "Day & Night",
+      "size": [
+        104,
+        104
+      ],
+      "files": [
+        "Day_&_Night_900.png"
+      ]
+    },
+    {
+      "path_id": 203,
+      "name": "2",
+      "size": [
+        732,
+        816
+      ],
+      "files": [
+        "2_901.png",
+        "2_81764.png",
+        "2_53905.png",
+        "2_116748.png"
+      ]
+    },
+    {
+      "path_id": 204,
+      "name": "Lightmap-1_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-1_comp_light_902.png",
+        "Lightmap-1_comp_light_60222.png"
+      ]
+    },
+    {
+      "path_id": 205,
+      "name": "Vector",
+      "size": [
+        32,
+        28
+      ],
+      "files": [
+        "Vector_1_18.png",
+        "Vector_745.png",
+        "Vector_1_814.png",
+        "Vector_1039.png",
+        "Vector_903.png"
+      ]
+    },
+    {
+      "path_id": 206,
+      "name": "Rectangle 166",
+      "size": [
+        32,
+        15
+      ],
+      "files": [
+        "Rectangle_166_904.png"
+      ]
+    },
+    {
+      "path_id": 207,
+      "name": "LDR_LLL1_58",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_58_905.png"
+      ]
+    },
+    {
+      "path_id": 208,
+      "name": "Rectangle 390 (1)",
+      "size": [
+        168,
+        114
+      ],
+      "files": [
+        "Rectangle_390_(1)_906.png"
+      ]
+    },
+    {
+      "path_id": 209,
+      "name": "Lightmap-8_comp_light",
+      "size": [
+        128,
+        128
+      ],
+      "files": [
+        "Lightmap-8_comp_light_907.png",
+        "Lightmap-8_comp_light_60237.png"
+      ]
+    },
+    {
+      "path_id": 210,
+      "name": "Padel",
+      "size": [
+        512,
+        512
+      ],
+      "files": [
+        "Padel_908.png"
+      ]
+    },
+    {
+      "path_id": 211,
+      "name": "LDR_LLL1_32",
+      "size": [
+        64,
+        64
+      ],
+      "files": [
+        "LDR_LLL1_32_909.png"
+      ]
+    },
+    {
+      "path_id": 212,
+      "name": "Headlight",
+      "size": [
+        48,
+        48
+      ],
+      "files": [
+        "Headlight_910.png"
+      ]
+    },
+    {
+      "path_id": 213,
+      "name": "mirror",
+      "size": [
+        140,
+        140
+      ],
+      "files": [
+        "mirror_911.png"
+      ]
+    },
+    {
+      "path_id": 214,
+      "name": "Classic",
+      "size": [
+        1024,
+        1024
+      ],
+      "files": [
+        "Classic_912.png"
+      ]
+    },
+    {
+      "path_id": 215,
+      "name": "Select terminal and weather mode",
+      "size": [
+        1179,
+        44
+      ],
+      "files": [
+        "Select_terminal_and_weather_mode_913.png"
+      ]
+    }
+  ]
+}

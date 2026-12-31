@@ -1,0 +1,8378 @@
+[
+  {
+    "file": "Interior_197009.obj",
+    "bytes": 6694890,
+    "vertices": 46830,
+    "usemtl": []
+  },
+  {
+    "file": "Truck(Clone)_197059.obj",
+    "bytes": 4954836,
+    "vertices": 35488,
+    "usemtl": []
+  },
+  {
+    "file": "bus_body_197470.obj",
+    "bytes": 4506346,
+    "vertices": 28347,
+    "usemtl": []
+  },
+  {
+    "file": "Chassis_197335.obj",
+    "bytes": 4480079,
+    "vertices": 35433,
+    "usemtl": []
+  },
+  {
+    "file": "P1_Cox_FootPath_81825.obj",
+    "bytes": 4459948,
+    "vertices": 32144,
+    "usemtl": []
+  },
+  {
+    "file": "1V1L_RoadSet_72654.obj",
+    "bytes": 3981811,
+    "vertices": 27426,
+    "usemtl": []
+  },
+  {
+    "file": "body_196666.obj",
+    "bytes": 3713899,
+    "vertices": 24510,
+    "usemtl": []
+  },
+  {
+    "file": "Station_117126.obj",
+    "bytes": 3657757,
+    "vertices": 31210,
+    "usemtl": []
+  },
+  {
+    "file": "P1_Cox__Road_81806.obj",
+    "bytes": 3588710,
+    "vertices": 24963,
+    "usemtl": []
+  },
+  {
+    "file": "body_196662.obj",
+    "bytes": 3562559,
+    "vertices": 23720,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_197008.obj",
+    "bytes": 3220681,
+    "vertices": 21920,
+    "usemtl": []
+  },
+  {
+    "file": "man_bus_197404.obj",
+    "bytes": 3025802,
+    "vertices": 19693,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.026hh_197274.obj",
+    "bytes": 2890951,
+    "vertices": 18618,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.026_196789.obj",
+    "bytes": 2745017,
+    "vertices": 18224,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197166.obj",
+    "bytes": 2699553,
+    "vertices": 21748,
+    "usemtl": []
+  },
+  {
+    "file": "model_196791.obj",
+    "bytes": 2697682,
+    "vertices": 17683,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_197007.obj",
+    "bytes": 2617646,
+    "vertices": 18462,
+    "usemtl": []
+  },
+  {
+    "file": "bus_197534.obj",
+    "bytes": 2558433,
+    "vertices": 16772,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197290.obj",
+    "bytes": 2506451,
+    "vertices": 18289,
+    "usemtl": []
+  },
+  {
+    "file": "bus_197535.obj",
+    "bytes": 2453055,
+    "vertices": 16089,
+    "usemtl": []
+  },
+  {
+    "file": "Cherry_-_Single_axel_196686.obj",
+    "bytes": 2440832,
+    "vertices": 16768,
+    "usemtl": []
+  },
+  {
+    "file": "P1_Cox__road_Divider_81780.obj",
+    "bytes": 2439416,
+    "vertices": 17066,
+    "usemtl": []
+  },
+  {
+    "file": "body_196663.obj",
+    "bytes": 2369828,
+    "vertices": 15607,
+    "usemtl": []
+  },
+  {
+    "file": "body_196667.obj",
+    "bytes": 2369644,
+    "vertices": 15225,
+    "usemtl": []
+  },
+  {
+    "file": "Hino1_197269.obj",
+    "bytes": 2360762,
+    "vertices": 15514,
+    "usemtl": []
+  },
+  {
+    "file": "Single_Axle_body_197200.obj",
+    "bytes": 2358692,
+    "vertices": 15546,
+    "usemtl": []
+  },
+  {
+    "file": "P2_Cox_Divider_81805.obj",
+    "bytes": 2343137,
+    "vertices": 16860,
+    "usemtl": []
+  },
+  {
+    "file": "bilash.001_197398.obj",
+    "bytes": 2302924,
+    "vertices": 15009,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197291.obj",
+    "bytes": 2275561,
+    "vertices": 14522,
+    "usemtl": []
+  },
+  {
+    "file": "Bus_Body_196766.obj",
+    "bytes": 2258076,
+    "vertices": 14398,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197287.obj",
+    "bytes": 2252842,
+    "vertices": 15528,
+    "usemtl": []
+  },
+  {
+    "file": "Engine_196750.obj",
+    "bytes": 2244872,
+    "vertices": 18714,
+    "usemtl": []
+  },
+  {
+    "file": "body.002_196883.obj",
+    "bytes": 2174415,
+    "vertices": 14537,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197283.obj",
+    "bytes": 2164949,
+    "vertices": 13752,
+    "usemtl": []
+  },
+  {
+    "file": "Highpoly_Dashboard.002_197343.obj",
+    "bytes": 2156086,
+    "vertices": 12215,
+    "usemtl": []
+  },
+  {
+    "file": "Highpoly_Dashboard_196975.obj",
+    "bytes": 2080922,
+    "vertices": 12989,
+    "usemtl": []
+  },
+  {
+    "file": "P3_Cox_Tunel_81781.obj",
+    "bytes": 2079295,
+    "vertices": 15086,
+    "usemtl": []
+  },
+  {
+    "file": "Object002_196845.obj",
+    "bytes": 2071891,
+    "vertices": 13945,
+    "usemtl": []
+  },
+  {
+    "file": "SR2Body_196685.obj",
+    "bytes": 2019909,
+    "vertices": 13829,
+    "usemtl": []
+  },
+  {
+    "file": "bus.002_197188.obj",
+    "bytes": 2001148,
+    "vertices": 12997,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197296.obj",
+    "bytes": 1981733,
+    "vertices": 12979,
+    "usemtl": []
+  },
+  {
+    "file": "Karsan_E-ATA_10_197215.obj",
+    "bytes": 1979195,
+    "vertices": 14080,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197293.obj",
+    "bytes": 1953370,
+    "vertices": 15170,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197285.obj",
+    "bytes": 1925626,
+    "vertices": 12752,
+    "usemtl": []
+  },
+  {
+    "file": "Lowpoly_Dashboard_196850.obj",
+    "bytes": 1872175,
+    "vertices": 14007,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197292.obj",
+    "bytes": 1861878,
+    "vertices": 12614,
+    "usemtl": []
+  },
+  {
+    "file": "Crane_Body_61466.obj",
+    "bytes": 1820861,
+    "vertices": 12705,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_197010.obj",
+    "bytes": 1819584,
+    "vertices": 12229,
+    "usemtl": []
+  },
+  {
+    "file": "Shamoli_Bus_197426.obj",
+    "bytes": 1802048,
+    "vertices": 11942,
+    "usemtl": []
+  },
+  {
+    "file": "Taj_Bus_196734.obj",
+    "bytes": 1795700,
+    "vertices": 11861,
+    "usemtl": []
+  },
+  {
+    "file": "Highpoly_Dashboard_1073.obj",
+    "bytes": 1767927,
+    "vertices": 10102,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197288.obj",
+    "bytes": 1740710,
+    "vertices": 11760,
+    "usemtl": []
+  },
+  {
+    "file": "body_196665.obj",
+    "bytes": 1740082,
+    "vertices": 11832,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197183.obj",
+    "bytes": 1735175,
+    "vertices": 12627,
+    "usemtl": []
+  },
+  {
+    "file": "bus_mesh_197278.obj",
+    "bytes": 1730946,
+    "vertices": 11479,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197282.obj",
+    "bytes": 1728115,
+    "vertices": 10921,
+    "usemtl": []
+  },
+  {
+    "file": "Connector_197243.obj",
+    "bytes": 1723498,
+    "vertices": 11434,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197070.obj",
+    "bytes": 1720360,
+    "vertices": 14956,
+    "usemtl": []
+  },
+  {
+    "file": "bus.003_196679.obj",
+    "bytes": 1694761,
+    "vertices": 11177,
+    "usemtl": []
+  },
+  {
+    "file": "Connector_197244.obj",
+    "bytes": 1689932,
+    "vertices": 11109,
+    "usemtl": []
+  },
+  {
+    "file": "P3_Cox_road_81774.obj",
+    "bytes": 1677355,
+    "vertices": 12024,
+    "usemtl": []
+  },
+  {
+    "file": "highpoly_dashboard_196652.obj",
+    "bytes": 1676496,
+    "vertices": 9719,
+    "usemtl": []
+  },
+  {
+    "file": "Landscape.001_72653.obj",
+    "bytes": 1661596,
+    "vertices": 8282,
+    "usemtl": []
+  },
+  {
+    "file": "bus_mesh_1075.obj",
+    "bytes": 1640911,
+    "vertices": 10966,
+    "usemtl": []
+  },
+  {
+    "file": "bus_mesh_197277.obj",
+    "bytes": 1521095,
+    "vertices": 10123,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197295.obj",
+    "bytes": 1451560,
+    "vertices": 9533,
+    "usemtl": []
+  },
+  {
+    "file": "dash_197368.obj",
+    "bytes": 1425946,
+    "vertices": 8475,
+    "usemtl": []
+  },
+  {
+    "file": "mesh_196658.obj",
+    "bytes": 1416418,
+    "vertices": 10215,
+    "usemtl": []
+  },
+  {
+    "file": "Chassis_197334.obj",
+    "bytes": 1393623,
+    "vertices": 10570,
+    "usemtl": []
+  },
+  {
+    "file": "Chassis_197179.obj",
+    "bytes": 1391485,
+    "vertices": 12580,
+    "usemtl": []
+  },
+  {
+    "file": "Chassis_197333.obj",
+    "bytes": 1286579,
+    "vertices": 9051,
+    "usemtl": []
+  },
+  {
+    "file": "Highpoly_Dashboard_196974.obj",
+    "bytes": 1175380,
+    "vertices": 7238,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197294.obj",
+    "bytes": 1140798,
+    "vertices": 7922,
+    "usemtl": []
+  },
+  {
+    "file": "female_driver_197427.obj",
+    "bytes": 1032680,
+    "vertices": 6624,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197286.obj",
+    "bytes": 1031307,
+    "vertices": 7380,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196694.obj",
+    "bytes": 975823,
+    "vertices": 6214,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196935.obj",
+    "bytes": 975823,
+    "vertices": 6214,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196724.obj",
+    "bytes": 969713,
+    "vertices": 6214,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197362.obj",
+    "bytes": 969713,
+    "vertices": 6214,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196691.obj",
+    "bytes": 919725,
+    "vertices": 7379,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196721.obj",
+    "bytes": 919296,
+    "vertices": 7381,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197359.obj",
+    "bytes": 919296,
+    "vertices": 7381,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196932.obj",
+    "bytes": 916854,
+    "vertices": 7367,
+    "usemtl": []
+  },
+  {
+    "file": "Lowpoly_interior_197221.obj",
+    "bytes": 907834,
+    "vertices": 6352,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_197011.obj",
+    "bytes": 898776,
+    "vertices": 6335,
+    "usemtl": []
+  },
+  {
+    "file": "Robot2_197062.obj",
+    "bytes": 880547,
+    "vertices": 5701,
+    "usemtl": []
+  },
+  {
+    "file": "Shamoli_Dashboard_197419.obj",
+    "bytes": 875285,
+    "vertices": 5862,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_116847.obj",
+    "bytes": 844463,
+    "vertices": 6032,
+    "usemtl": []
+  },
+  {
+    "file": "Marja_197304.obj",
+    "bytes": 836922,
+    "vertices": 4770,
+    "usemtl": []
+  },
+  {
+    "file": "mesh_197078.obj",
+    "bytes": 832945,
+    "vertices": 4771,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_197084.obj",
+    "bytes": 822107,
+    "vertices": 7364,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_197185.obj",
+    "bytes": 822077,
+    "vertices": 7364,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_197187.obj",
+    "bytes": 814803,
+    "vertices": 7338,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197186.obj",
+    "bytes": 814480,
+    "vertices": 7336,
+    "usemtl": []
+  },
+  {
+    "file": "bus.003_196678.obj",
+    "bytes": 806250,
+    "vertices": 5873,
+    "usemtl": []
+  },
+  {
+    "file": "Rubber_197245.obj",
+    "bytes": 798984,
+    "vertices": 5327,
+    "usemtl": []
+  },
+  {
+    "file": "Ch01_Body_197006.obj",
+    "bytes": 790646,
+    "vertices": 4272,
+    "usemtl": []
+  },
+  {
+    "file": "HighPoly_Dash_197440.obj",
+    "bytes": 788955,
+    "vertices": 4978,
+    "usemtl": []
+  },
+  {
+    "file": "Basement_197184.obj",
+    "bytes": 785403,
+    "vertices": 7259,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dashboard._chair_196737.obj",
+    "bytes": 763907,
+    "vertices": 5628,
+    "usemtl": []
+  },
+  {
+    "file": "Taj_Dashboard_197400.obj",
+    "bytes": 755960,
+    "vertices": 4909,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.047_196954.obj",
+    "bytes": 742255,
+    "vertices": 4541,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Axle_196993.obj",
+    "bytes": 725103,
+    "vertices": 5913,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Axle_197275.obj",
+    "bytes": 713445,
+    "vertices": 5872,
+    "usemtl": []
+  },
+  {
+    "file": "Chassis_197336.obj",
+    "bytes": 710956,
+    "vertices": 5650,
+    "usemtl": []
+  },
+  {
+    "file": "Lowpoly_Dashboard_interior_197354.obj",
+    "bytes": 704849,
+    "vertices": 5368,
+    "usemtl": []
+  },
+  {
+    "file": "P4_Cox_divider_81800.obj",
+    "bytes": 698172,
+    "vertices": 5338,
+    "usemtl": []
+  },
+  {
+    "file": "HighPoly_Dashboard_197411.obj",
+    "bytes": 672815,
+    "vertices": 4514,
+    "usemtl": []
+  },
+  {
+    "file": "HighPoly_Dashboard_197410.obj",
+    "bytes": 672815,
+    "vertices": 4514,
+    "usemtl": []
+  },
+  {
+    "file": "Highpoly_Dashboard.007_196687.obj",
+    "bytes": 672438,
+    "vertices": 4491,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Headlight_196961.obj",
+    "bytes": 651910,
+    "vertices": 4286,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Headlight_197320.obj",
+    "bytes": 651692,
+    "vertices": 4286,
+    "usemtl": []
+  },
+  {
+    "file": "Highpoly_Dashboard_196973.obj",
+    "bytes": 638380,
+    "vertices": 4213,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_Lenses_197533.obj",
+    "bytes": 635094,
+    "vertices": 3764,
+    "usemtl": []
+  },
+  {
+    "file": "P2_Cox_road_81827.obj",
+    "bytes": 629286,
+    "vertices": 4936,
+    "usemtl": []
+  },
+  {
+    "file": "High_poly_Dashboard_197197.obj",
+    "bytes": 626599,
+    "vertices": 3884,
+    "usemtl": []
+  },
+  {
+    "file": "Body(Clone)_197056.obj",
+    "bytes": 616944,
+    "vertices": 4213,
+    "usemtl": []
+  },
+  {
+    "file": "GSDWBeam1L_1_117012.obj",
+    "bytes": 616065,
+    "vertices": 4864,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_196986.obj",
+    "bytes": 614346,
+    "vertices": 4080,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.001_117049.obj",
+    "bytes": 614122,
+    "vertices": 4815,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.012_116839.obj",
+    "bytes": 611934,
+    "vertices": 5060,
+    "usemtl": []
+  },
+  {
+    "file": "Police_Siren_197076.obj",
+    "bytes": 610946,
+    "vertices": 5292,
+    "usemtl": []
+  },
+  {
+    "file": "Lowpoly_Dashboard_196849.obj",
+    "bytes": 608448,
+    "vertices": 4529,
+    "usemtl": []
+  },
+  {
+    "file": "P4_Cox_road_81798.obj",
+    "bytes": 598838,
+    "vertices": 4682,
+    "usemtl": []
+  },
+  {
+    "file": "GSDWBeam1R_1_117085.obj",
+    "bytes": 586817,
+    "vertices": 4636,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197284.obj",
+    "bytes": 582188,
+    "vertices": 4384,
+    "usemtl": []
+  },
+  {
+    "file": "GSDWBeam1L_117096.obj",
+    "bytes": 580940,
+    "vertices": 4484,
+    "usemtl": []
+  },
+  {
+    "file": "GSDWBeam1R_116851.obj",
+    "bytes": 580508,
+    "vertices": 4484,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dashboard_197422.obj",
+    "bytes": 579086,
+    "vertices": 4248,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197165.obj",
+    "bytes": 577000,
+    "vertices": 3839,
+    "usemtl": []
+  },
+  {
+    "file": "base_197117.obj",
+    "bytes": 545159,
+    "vertices": 3662,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dashboard_197420.obj",
+    "bytes": 542218,
+    "vertices": 3823,
+    "usemtl": []
+  },
+  {
+    "file": "Low_interior_196688.obj",
+    "bytes": 534058,
+    "vertices": 3905,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_197155.obj",
+    "bytes": 520280,
+    "vertices": 3660,
+    "usemtl": []
+  },
+  {
+    "file": "Lowpoly_interior_197220.obj",
+    "bytes": 518195,
+    "vertices": 4145,
+    "usemtl": []
+  },
+  {
+    "file": "chair_low_dashboard_196676.obj",
+    "bytes": 515678,
+    "vertices": 3765,
+    "usemtl": []
+  },
+  {
+    "file": "chair_low_dashboard_196677.obj",
+    "bytes": 509597,
+    "vertices": 3660,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196696.obj",
+    "bytes": 507309,
+    "vertices": 3395,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196937.obj",
+    "bytes": 507309,
+    "vertices": 3395,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197028.obj",
+    "bytes": 507059,
+    "vertices": 4201,
+    "usemtl": []
+  },
+  {
+    "file": "Low_poly_Dashboard_196838.obj",
+    "bytes": 504563,
+    "vertices": 3433,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196726.obj",
+    "bytes": 502135,
+    "vertices": 3395,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197364.obj",
+    "bytes": 502135,
+    "vertices": 3395,
+    "usemtl": []
+  },
+  {
+    "file": "chair_low_dashboard_1063.obj",
+    "bytes": 501217,
+    "vertices": 3660,
+    "usemtl": []
+  },
+  {
+    "file": "casual_male_196680.obj",
+    "bytes": 496981,
+    "vertices": 2905,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_Wheel_197217.obj",
+    "bytes": 481028,
+    "vertices": 3003,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_196733.obj",
+    "bytes": 480447,
+    "vertices": 3945,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Door(Clone)_197041.obj",
+    "bytes": 445147,
+    "vertices": 3966,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Door(Clone)_197042.obj",
+    "bytes": 444572,
+    "vertices": 3970,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_All_chair_197273.obj",
+    "bytes": 444417,
+    "vertices": 3200,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Chari_196907.obj",
+    "bytes": 444411,
+    "vertices": 3200,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Door_197037.obj",
+    "bytes": 409846,
+    "vertices": 3568,
+    "usemtl": []
+  },
+  {
+    "file": "M_P2_Tree_14_LOD0_116817.obj",
+    "bytes": 392650,
+    "vertices": 3126,
+    "usemtl": []
+  },
+  {
+    "file": "SteeringWheel_196638.obj",
+    "bytes": 382433,
+    "vertices": 2941,
+    "usemtl": []
+  },
+  {
+    "file": "M_P2_Tree_15_LOD0_81784.obj",
+    "bytes": 372587,
+    "vertices": 2908,
+    "usemtl": []
+  },
+  {
+    "file": "Bump_FR_196943.obj",
+    "bytes": 367166,
+    "vertices": 2708,
+    "usemtl": []
+  },
+  {
+    "file": "ChotpotiShop.001_116836.obj",
+    "bytes": 357886,
+    "vertices": 2406,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197169.obj",
+    "bytes": 336361,
+    "vertices": 2922,
+    "usemtl": []
+  },
+  {
+    "file": "Blake_53951.obj",
+    "bytes": 336222,
+    "vertices": 1946,
+    "usemtl": []
+  },
+  {
+    "file": "Blake_196819.obj",
+    "bytes": 336222,
+    "vertices": 1946,
+    "usemtl": []
+  },
+  {
+    "file": "P5_Cox_road_81823.obj",
+    "bytes": 332766,
+    "vertices": 2496,
+    "usemtl": []
+  },
+  {
+    "file": "P6_cox_road_81768.obj",
+    "bytes": 331471,
+    "vertices": 2565,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RL_196764.obj",
+    "bytes": 322942,
+    "vertices": 2547,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_wheel_196769.obj",
+    "bytes": 322874,
+    "vertices": 2008,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RR_196778.obj",
+    "bytes": 318838,
+    "vertices": 2547,
+    "usemtl": []
+  },
+  {
+    "file": "P7_Cox_road_81789.obj",
+    "bytes": 317345,
+    "vertices": 2617,
+    "usemtl": []
+  },
+  {
+    "file": "Door_197270.obj",
+    "bytes": 308457,
+    "vertices": 2230,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_196706.obj",
+    "bytes": 306786,
+    "vertices": 1798,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_196704.obj",
+    "bytes": 297909,
+    "vertices": 1766,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FR001_197523.obj",
+    "bytes": 296200,
+    "vertices": 2243,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FL001_197261.obj",
+    "bytes": 295929,
+    "vertices": 2243,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RL001_197522.obj",
+    "bytes": 294535,
+    "vertices": 2227,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RR001_196824.obj",
+    "bytes": 293539,
+    "vertices": 2227,
+    "usemtl": []
+  },
+  {
+    "file": "Business_Man_Body_81771.obj",
+    "bytes": 288533,
+    "vertices": 1613,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_196988.obj",
+    "bytes": 279815,
+    "vertices": 1928,
+    "usemtl": []
+  },
+  {
+    "file": "P7_cox_divider_81824.obj",
+    "bytes": 276611,
+    "vertices": 2248,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_197178.obj",
+    "bytes": 269862,
+    "vertices": 2237,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_197181.obj",
+    "bytes": 269694,
+    "vertices": 2237,
+    "usemtl": []
+  },
+  {
+    "file": "CNG.body_81788.obj",
+    "bytes": 269464,
+    "vertices": 2051,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_197175.obj",
+    "bytes": 265060,
+    "vertices": 2237,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197171.obj",
+    "bytes": 264912,
+    "vertices": 2237,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_wheel_196768.obj",
+    "bytes": 264488,
+    "vertices": 1537,
+    "usemtl": []
+  },
+  {
+    "file": "Top_197100.obj",
+    "bytes": 259045,
+    "vertices": 2153,
+    "usemtl": []
+  },
+  {
+    "file": "Mosque_81799.obj",
+    "bytes": 258650,
+    "vertices": 2328,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_196887.obj",
+    "bytes": 258239,
+    "vertices": 1844,
+    "usemtl": []
+  },
+  {
+    "file": "Dashboard_197417.obj",
+    "bytes": 256954,
+    "vertices": 1788,
+    "usemtl": []
+  },
+  {
+    "file": "Trunk(Clone)_197045.obj",
+    "bytes": 256532,
+    "vertices": 1845,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Door(Clone)_197043.obj",
+    "bytes": 255931,
+    "vertices": 2136,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Door(Clone)_197044.obj",
+    "bytes": 255239,
+    "vertices": 2142,
+    "usemtl": []
+  },
+  {
+    "file": "Main_Building.001_81808.obj",
+    "bytes": 253110,
+    "vertices": 2436,
+    "usemtl": []
+  },
+  {
+    "file": "Buttom_197340.obj",
+    "bytes": 248314,
+    "vertices": 2110,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_196888.obj",
+    "bytes": 244793,
+    "vertices": 1898,
+    "usemtl": []
+  },
+  {
+    "file": "Coconut_Palm_LOD0_1067.obj",
+    "bytes": 244543,
+    "vertices": 1827,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel_197192.obj",
+    "bytes": 240410,
+    "vertices": 1332,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.001_197350.obj",
+    "bytes": 238920,
+    "vertices": 1404,
+    "usemtl": []
+  },
+  {
+    "file": "stearing_197229.obj",
+    "bytes": 238808,
+    "vertices": 1404,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197363.obj",
+    "bytes": 237196,
+    "vertices": 1897,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196725.obj",
+    "bytes": 237165,
+    "vertices": 1897,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_Wheel_197219.obj",
+    "bytes": 237083,
+    "vertices": 1312,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196936.obj",
+    "bytes": 237073,
+    "vertices": 1897,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196695.obj",
+    "bytes": 237066,
+    "vertices": 1897,
+    "usemtl": []
+  },
+  {
+    "file": "Spare_Wheel_197448.obj",
+    "bytes": 236332,
+    "vertices": 1769,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_197128.obj",
+    "bytes": 232550,
+    "vertices": 2211,
+    "usemtl": []
+  },
+  {
+    "file": "Body_197289.obj",
+    "bytes": 224817,
+    "vertices": 1490,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_197174.obj",
+    "bytes": 224704,
+    "vertices": 1758,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_197170.obj",
+    "bytes": 224691,
+    "vertices": 1758,
+    "usemtl": []
+  },
+  {
+    "file": "BRwheel_197094.obj",
+    "bytes": 222885,
+    "vertices": 1446,
+    "usemtl": []
+  },
+  {
+    "file": "FRwheel_197110.obj",
+    "bytes": 222691,
+    "vertices": 1446,
+    "usemtl": []
+  },
+  {
+    "file": "FLwheel_197102.obj",
+    "bytes": 222573,
+    "vertices": 1446,
+    "usemtl": []
+  },
+  {
+    "file": "BLwheel_197087.obj",
+    "bytes": 222573,
+    "vertices": 1446,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_197177.obj",
+    "bytes": 222472,
+    "vertices": 1758,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197069.obj",
+    "bytes": 222452,
+    "vertices": 1758,
+    "usemtl": []
+  },
+  {
+    "file": "Circle_81792.obj",
+    "bytes": 217035,
+    "vertices": 1979,
+    "usemtl": []
+  },
+  {
+    "file": "model_116841.obj",
+    "bytes": 216190,
+    "vertices": 1890,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_81782.obj",
+    "bytes": 216154,
+    "vertices": 1573,
+    "usemtl": []
+  },
+  {
+    "file": "StearingWheel_197494.obj",
+    "bytes": 209506,
+    "vertices": 1169,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197088.obj",
+    "bytes": 209049,
+    "vertices": 1717,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197025.obj",
+    "bytes": 208018,
+    "vertices": 1691,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FL_197236.obj",
+    "bytes": 206854,
+    "vertices": 1630,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FR_196651.obj",
+    "bytes": 206413,
+    "vertices": 1630,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196934.obj",
+    "bytes": 196176,
+    "vertices": 1506,
+    "usemtl": []
+  },
+  {
+    "file": "coxBazarTollPlaza_81778.obj",
+    "bytes": 195510,
+    "vertices": 1532,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196723.obj",
+    "bytes": 195046,
+    "vertices": 1506,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_Headlight_196829.obj",
+    "bytes": 194496,
+    "vertices": 1575,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_Headlight_197349.obj",
+    "bytes": 194262,
+    "vertices": 1572,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_Wheel_197218.obj",
+    "bytes": 192883,
+    "vertices": 1081,
+    "usemtl": []
+  },
+  {
+    "file": "Business_Male_Suit_81773.obj",
+    "bytes": 188076,
+    "vertices": 1122,
+    "usemtl": []
+  },
+  {
+    "file": "torusTree_196857.obj",
+    "bytes": 185600,
+    "vertices": 1143,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_60274.obj",
+    "bytes": 183859,
+    "vertices": 1432,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_196732.obj",
+    "bytes": 183332,
+    "vertices": 1452,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Door_2_197305.obj",
+    "bytes": 181796,
+    "vertices": 1558,
+    "usemtl": []
+  },
+  {
+    "file": "Coconut_Palm_LOD1_53963.obj",
+    "bytes": 180437,
+    "vertices": 1349,
+    "usemtl": []
+  },
+  {
+    "file": "TeaStall_116902.obj",
+    "bytes": 180300,
+    "vertices": 1217,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_197112.obj",
+    "bytes": 178712,
+    "vertices": 1697,
+    "usemtl": []
+  },
+  {
+    "file": "Crane_holderUp_61467.obj",
+    "bytes": 176765,
+    "vertices": 1419,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_196885.obj",
+    "bytes": 175371,
+    "vertices": 1334,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_196702.obj",
+    "bytes": 174610,
+    "vertices": 1019,
+    "usemtl": []
+  },
+  {
+    "file": "Vert_196798.obj",
+    "bytes": 173269,
+    "vertices": 1406,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RL1_197352.obj",
+    "bytes": 172086,
+    "vertices": 1348,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_Door(Clone)_197049.obj",
+    "bytes": 169565,
+    "vertices": 1214,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RR1_196972.obj",
+    "bytes": 169265,
+    "vertices": 1346,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_Door(Clone)_197050.obj",
+    "bytes": 168570,
+    "vertices": 1214,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_72655.obj",
+    "bytes": 165343,
+    "vertices": 1278,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_197137.obj",
+    "bytes": 165147,
+    "vertices": 1388,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_196703.obj",
+    "bytes": 165134,
+    "vertices": 1026,
+    "usemtl": []
+  },
+  {
+    "file": "RearBump_196761.obj",
+    "bytes": 163528,
+    "vertices": 1134,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Door_1_196783.obj",
+    "bytes": 159657,
+    "vertices": 1545,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Door_2_197353.obj",
+    "bytes": 158944,
+    "vertices": 1532,
+    "usemtl": []
+  },
+  {
+    "file": "Grill_196636.obj",
+    "bytes": 158767,
+    "vertices": 1368,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_Shaft_196813.obj",
+    "bytes": 157867,
+    "vertices": 1492,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Door_1_197509.obj",
+    "bytes": 157727,
+    "vertices": 1526,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Trunk_197144.obj",
+    "bytes": 156660,
+    "vertices": 1340,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Door_2_197526.obj",
+    "bytes": 155665,
+    "vertices": 1517,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Door_1_197447.obj",
+    "bytes": 155665,
+    "vertices": 1517,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Door_003_197488.obj",
+    "bytes": 155655,
+    "vertices": 1517,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Door_004_197437.obj",
+    "bytes": 155655,
+    "vertices": 1517,
+    "usemtl": []
+  },
+  {
+    "file": "body_196664.obj",
+    "bytes": 154109,
+    "vertices": 1113,
+    "usemtl": []
+  },
+  {
+    "file": "stearing_197228.obj",
+    "bytes": 154033,
+    "vertices": 895,
+    "usemtl": []
+  },
+  {
+    "file": "Trunk_197092.obj",
+    "bytes": 153967,
+    "vertices": 1229,
+    "usemtl": []
+  },
+  {
+    "file": "P6_cox_divider_81812.obj",
+    "bytes": 151333,
+    "vertices": 1252,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.L_197233.obj",
+    "bytes": 151188,
+    "vertices": 1052,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197150.obj",
+    "bytes": 150977,
+    "vertices": 1251,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.R_196927.obj",
+    "bytes": 149530,
+    "vertices": 1052,
+    "usemtl": []
+  },
+  {
+    "file": "Holcime_81802.obj",
+    "bytes": 149222,
+    "vertices": 1346,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Inicator_196944.obj",
+    "bytes": 148092,
+    "vertices": 1017,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Right_Door(Clone)_197053.obj",
+    "bytes": 147585,
+    "vertices": 1065,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Inicator_197328.obj",
+    "bytes": 147031,
+    "vertices": 1017,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR1_197299.obj",
+    "bytes": 146630,
+    "vertices": 1062,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196930.obj",
+    "bytes": 146626,
+    "vertices": 1062,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_wheel_196767.obj",
+    "bytes": 146589,
+    "vertices": 852,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196693.obj",
+    "bytes": 146121,
+    "vertices": 1084,
+    "usemtl": []
+  },
+  {
+    "file": "Grill_197164.obj",
+    "bytes": 145722,
+    "vertices": 1254,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197361.obj",
+    "bytes": 145215,
+    "vertices": 1084,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196689.obj",
+    "bytes": 145146,
+    "vertices": 1048,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196719.obj",
+    "bytes": 145139,
+    "vertices": 1062,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL1_196964.obj",
+    "bytes": 145063,
+    "vertices": 1062,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Left_Door(Clone)_197052.obj",
+    "bytes": 144908,
+    "vertices": 1043,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197357.obj",
+    "bytes": 143750,
+    "vertices": 1048,
+    "usemtl": []
+  },
+  {
+    "file": "Coconut_Palm_LOD2_53960.obj",
+    "bytes": 139257,
+    "vertices": 1025,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Axle_197135.obj",
+    "bytes": 137863,
+    "vertices": 1443,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Axle_197173.obj",
+    "bytes": 137135,
+    "vertices": 1450,
+    "usemtl": []
+  },
+  {
+    "file": "Red_light_197199.obj",
+    "bytes": 135722,
+    "vertices": 880,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.001_81811.obj",
+    "bytes": 132743,
+    "vertices": 1071,
+    "usemtl": []
+  },
+  {
+    "file": "Collider_196870.obj",
+    "bytes": 132297,
+    "vertices": 1255,
+    "usemtl": []
+  },
+  {
+    "file": "Exhaust_Pipes_196681.obj",
+    "bytes": 130511,
+    "vertices": 1250,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Door(Clone)_197047.obj",
+    "bytes": 129297,
+    "vertices": 1139,
+    "usemtl": []
+  },
+  {
+    "file": "Indicator_R_197450.obj",
+    "bytes": 128960,
+    "vertices": 928,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Door(Clone)_197046.obj",
+    "bytes": 128471,
+    "vertices": 1124,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_196705.obj",
+    "bytes": 127873,
+    "vertices": 759,
+    "usemtl": []
+  },
+  {
+    "file": "Indicator_L_196775.obj",
+    "bytes": 126883,
+    "vertices": 928,
+    "usemtl": []
+  },
+  {
+    "file": "Trunk_197079.obj",
+    "bytes": 126738,
+    "vertices": 1008,
+    "usemtl": []
+  },
+  {
+    "file": "Exhaust_Muffler_197326.obj",
+    "bytes": 126223,
+    "vertices": 1055,
+    "usemtl": []
+  },
+  {
+    "file": "Rotator_61463.obj",
+    "bytes": 121313,
+    "vertices": 1040,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.001_117048.obj",
+    "bytes": 119916,
+    "vertices": 916,
+    "usemtl": []
+  },
+  {
+    "file": "R_Wheel_B_196821.obj",
+    "bytes": 118162,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Scania_SKS_410_Single_Axle_Wheel.Bk.R_196853.obj",
+    "bytes": 117977,
+    "vertices": 876,
+    "usemtl": []
+  },
+  {
+    "file": "L_Wheel_B_196806.obj",
+    "bytes": 117583,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Scania_SKS_410_Single_Axle_Wheel.Bk.L_196807.obj",
+    "bytes": 117572,
+    "vertices": 876,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_197149.obj",
+    "bytes": 116564,
+    "vertices": 798,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_197160.obj",
+    "bytes": 116452,
+    "vertices": 798,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197142.obj",
+    "bytes": 116377,
+    "vertices": 798,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_197156.obj",
+    "bytes": 116354,
+    "vertices": 798,
+    "usemtl": []
+  },
+  {
+    "file": "B_wheel_L_197520.obj",
+    "bytes": 116188,
+    "vertices": 836,
+    "usemtl": []
+  },
+  {
+    "file": "FruitShopVar02_116997.obj",
+    "bytes": 115813,
+    "vertices": 907,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_196942.obj",
+    "bytes": 115520,
+    "vertices": 729,
+    "usemtl": []
+  },
+  {
+    "file": "B_wheel_R_197313.obj",
+    "bytes": 114900,
+    "vertices": 816,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_B_196817.obj",
+    "bytes": 114512,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "group5_81803.obj",
+    "bytes": 114021,
+    "vertices": 968,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_B_196861.obj",
+    "bytes": 113971,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_B_R_197431.obj",
+    "bytes": 113944,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Scania_SKS_410_Single_Axle_Steering_197502.obj",
+    "bytes": 113878,
+    "vertices": 695,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_R_196793.obj",
+    "bytes": 113703,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "M_P2_Tree_14_LOD2_1069.obj",
+    "bytes": 113668,
+    "vertices": 1040,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_B_R.001_197425.obj",
+    "bytes": 113547,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_R_196794.obj",
+    "bytes": 113537,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_197104.obj",
+    "bytes": 113537,
+    "vertices": 859,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_B_L_196736.obj",
+    "bytes": 113514,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_L_196833.obj",
+    "bytes": 113258,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_L_196832.obj",
+    "bytes": 113253,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_B_L.001_197507.obj",
+    "bytes": 113189,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_197063.obj",
+    "bytes": 113165,
+    "vertices": 1071,
+    "usemtl": []
+  },
+  {
+    "file": "B_wheel_R_197314.obj",
+    "bytes": 112886,
+    "vertices": 788,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Fender_197162.obj",
+    "bytes": 112476,
+    "vertices": 908,
+    "usemtl": []
+  },
+  {
+    "file": "B_wheel_L_197521.obj",
+    "bytes": 112272,
+    "vertices": 788,
+    "usemtl": []
+  },
+  {
+    "file": "B_wheel_R_1077.obj",
+    "bytes": 111866,
+    "vertices": 788,
+    "usemtl": []
+  },
+  {
+    "file": "B_wheel_L_1082.obj",
+    "bytes": 111192,
+    "vertices": 788,
+    "usemtl": []
+  },
+  {
+    "file": "stearing_197231.obj",
+    "bytes": 110552,
+    "vertices": 749,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Fender_197124.obj",
+    "bytes": 109235,
+    "vertices": 876,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196690.obj",
+    "bytes": 109227,
+    "vertices": 734,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196931.obj",
+    "bytes": 109227,
+    "vertices": 734,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196720.obj",
+    "bytes": 108958,
+    "vertices": 734,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197358.obj",
+    "bytes": 108958,
+    "vertices": 734,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196692.obj",
+    "bytes": 108491,
+    "vertices": 809,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196933.obj",
+    "bytes": 108491,
+    "vertices": 809,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Md.L_196812.obj",
+    "bytes": 108378,
+    "vertices": 776,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Md.R_197444.obj",
+    "bytes": 108335,
+    "vertices": 776,
+    "usemtl": []
+  },
+  {
+    "file": "R_B_wheel_197312.obj",
+    "bytes": 108191,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_B_R_197430.obj",
+    "bytes": 108085,
+    "vertices": 736,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196722.obj",
+    "bytes": 107669,
+    "vertices": 809,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197360.obj",
+    "bytes": 107669,
+    "vertices": 809,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_B_L_196735.obj",
+    "bytes": 107572,
+    "vertices": 736,
+    "usemtl": []
+  },
+  {
+    "file": "L_B_wheel_197517.obj",
+    "bytes": 107454,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_wheel_197246.obj",
+    "bytes": 106452,
+    "vertices": 654,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_Bk_R_197452.obj",
+    "bytes": 106434,
+    "vertices": 736,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_B01_196830.obj",
+    "bytes": 106433,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_B02_197501.obj",
+    "bytes": 106329,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.L_197402.obj",
+    "bytes": 106122,
+    "vertices": 764,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_Bk_L_197536.obj",
+    "bytes": 106059,
+    "vertices": 736,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_B01_197405.obj",
+    "bytes": 105739,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_R_196792.obj",
+    "bytes": 105709,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.011_81818.obj",
+    "bytes": 105668,
+    "vertices": 834,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_B02_197460.obj",
+    "bytes": 105653,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Object003_196859.obj",
+    "bytes": 105631,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_B_196816.obj",
+    "bytes": 105619,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.R_197529.obj",
+    "bytes": 105362,
+    "vertices": 764,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_B_196860.obj",
+    "bytes": 105051,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Dash_196717.obj",
+    "bytes": 105016,
+    "vertices": 839,
+    "usemtl": []
+  },
+  {
+    "file": "R_B_wheel_197309.obj",
+    "bytes": 104970,
+    "vertices": 732,
+    "usemtl": []
+  },
+  {
+    "file": "L_B_wheel_197514.obj",
+    "bytes": 104918,
+    "vertices": 739,
+    "usemtl": []
+  },
+  {
+    "file": "Object002_196846.obj",
+    "bytes": 104795,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "R_B_wheel.001_197510.obj",
+    "bytes": 104740,
+    "vertices": 742,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_L.001_197249.obj",
+    "bytes": 104671,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Rb_tire_197003.obj",
+    "bytes": 104635,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper(Clone)_197051.obj",
+    "bytes": 104567,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "L_B_wheel_197513.obj",
+    "bytes": 104520,
+    "vertices": 732,
+    "usemtl": []
+  },
+  {
+    "file": "R_B_wheel_197310.obj",
+    "bytes": 104363,
+    "vertices": 739,
+    "usemtl": []
+  },
+  {
+    "file": "L_B_wheel_197516.obj",
+    "bytes": 104221,
+    "vertices": 742,
+    "usemtl": []
+  },
+  {
+    "file": "wheel_R_B_197377.obj",
+    "bytes": 104049,
+    "vertices": 739,
+    "usemtl": []
+  },
+  {
+    "file": "Lb_tire.001_196858.obj",
+    "bytes": 103956,
+    "vertices": 740,
+    "usemtl": []
+  },
+  {
+    "file": "Hook_RL_197468.obj",
+    "bytes": 103956,
+    "vertices": 826,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Right_196996.obj",
+    "bytes": 103932,
+    "vertices": 741,
+    "usemtl": []
+  },
+  {
+    "file": "Hook_RR_196910.obj",
+    "bytes": 103916,
+    "vertices": 826,
+    "usemtl": []
+  },
+  {
+    "file": "wheel_L_B_197308.obj",
+    "bytes": 103558,
+    "vertices": 739,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Left_196915.obj",
+    "bytes": 103543,
+    "vertices": 741,
+    "usemtl": []
+  },
+  {
+    "file": "R_B_wheel_197311.obj",
+    "bytes": 103403,
+    "vertices": 719,
+    "usemtl": []
+  },
+  {
+    "file": "Hook_FL_196711.obj",
+    "bytes": 103373,
+    "vertices": 824,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dashboard_197421.obj",
+    "bytes": 103359,
+    "vertices": 765,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Left_197483.obj",
+    "bytes": 103127,
+    "vertices": 741,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Right_196997.obj",
+    "bytes": 103056,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Right_197300.obj",
+    "bytes": 102970,
+    "vertices": 741,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_197130.obj",
+    "bytes": 102917,
+    "vertices": 895,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.R_196926.obj",
+    "bytes": 102692,
+    "vertices": 716,
+    "usemtl": []
+  },
+  {
+    "file": "L_B_wheel_197515.obj",
+    "bytes": 102688,
+    "vertices": 719,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.L_197232.obj",
+    "bytes": 102677,
+    "vertices": 716,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Taillight_196867.obj",
+    "bytes": 102125,
+    "vertices": 823,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Taillight_197413.obj",
+    "bytes": 101957,
+    "vertices": 822,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Left_197484.obj",
+    "bytes": 101950,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "B.Baria_Roundabout_117020.obj",
+    "bytes": 101875,
+    "vertices": 876,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.L_197234.obj",
+    "bytes": 101563,
+    "vertices": 716,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.R_196928.obj",
+    "bytes": 101530,
+    "vertices": 716,
+    "usemtl": []
+  },
+  {
+    "file": "Fog_Lights2_197512.obj",
+    "bytes": 100908,
+    "vertices": 788,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_196987.obj",
+    "bytes": 100565,
+    "vertices": 665,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_197030.obj",
+    "bytes": 100364,
+    "vertices": 580,
+    "usemtl": []
+  },
+  {
+    "file": "RB_wheel_1_196714.obj",
+    "bytes": 100212,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "RB_wheel_2_196776.obj",
+    "bytes": 100132,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "LB_wheel_1_197394.obj",
+    "bytes": 99542,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "LB_wheel_2_196797.obj",
+    "bytes": 99462,
+    "vertices": 718,
+    "usemtl": []
+  },
+  {
+    "file": "Single_Axle_light.R_197527.obj",
+    "bytes": 98868,
+    "vertices": 826,
+    "usemtl": []
+  },
+  {
+    "file": "Hook_FR_197306.obj",
+    "bytes": 98743,
+    "vertices": 784,
+    "usemtl": []
+  },
+  {
+    "file": "Fog_Lights_197325.obj",
+    "bytes": 98460,
+    "vertices": 762,
+    "usemtl": []
+  },
+  {
+    "file": "R_F_wheel_197021.obj",
+    "bytes": 98274,
+    "vertices": 689,
+    "usemtl": []
+  },
+  {
+    "file": "R_F_wheel_197022.obj",
+    "bytes": 97907,
+    "vertices": 679,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dash_197271.obj",
+    "bytes": 97809,
+    "vertices": 785,
+    "usemtl": []
+  },
+  {
+    "file": "L_F_wheel_197380.obj",
+    "bytes": 97484,
+    "vertices": 689,
+    "usemtl": []
+  },
+  {
+    "file": "L_F_wheel_197382.obj",
+    "bytes": 97207,
+    "vertices": 679,
+    "usemtl": []
+  },
+  {
+    "file": "Single_Axle_light.L_196648.obj",
+    "bytes": 97198,
+    "vertices": 826,
+    "usemtl": []
+  },
+  {
+    "file": "Exhaust_196971.obj",
+    "bytes": 97018,
+    "vertices": 755,
+    "usemtl": []
+  },
+  {
+    "file": "brush_1_81815.obj",
+    "bytes": 96582,
+    "vertices": 744,
+    "usemtl": []
+  },
+  {
+    "file": "Chaka_197240.obj",
+    "bytes": 96556,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper(Clone)_197048.obj",
+    "bytes": 96544,
+    "vertices": 697,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel_197194.obj",
+    "bytes": 96271,
+    "vertices": 595,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_F02_196880.obj",
+    "bytes": 96213,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "brush_2_81819.obj",
+    "bytes": 96198,
+    "vertices": 744,
+    "usemtl": []
+  },
+  {
+    "file": "R_Wheel_F_197242.obj",
+    "bytes": 96189,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_R_196780.obj",
+    "bytes": 96187,
+    "vertices": 677,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_F01_196718.obj",
+    "bytes": 96183,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "RedLight_196842.obj",
+    "bytes": 96105,
+    "vertices": 662,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_196748.obj",
+    "bytes": 95863,
+    "vertices": 684,
+    "usemtl": []
+  },
+  {
+    "file": "Object001_196871.obj",
+    "bytes": 95705,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "L_signal_light_197031.obj",
+    "bytes": 95695,
+    "vertices": 721,
+    "usemtl": []
+  },
+  {
+    "file": "L_Wheel_F_196848.obj",
+    "bytes": 95608,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_F_196673.obj",
+    "bytes": 95566,
+    "vertices": 681,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_F01_196922.obj",
+    "bytes": 95456,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "Rf_tire_196995.obj",
+    "bytes": 95431,
+    "vertices": 679,
+    "usemtl": []
+  },
+  {
+    "file": "L_F_wheel_197379.obj",
+    "bytes": 95424,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_L_197206.obj",
+    "bytes": 95408,
+    "vertices": 677,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_F02_197344.obj",
+    "bytes": 95293,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "F_wheel_L_197337.obj",
+    "bytes": 95251,
+    "vertices": 690,
+    "usemtl": []
+  },
+  {
+    "file": "R_F_wheel.001_197241.obj",
+    "bytes": 95033,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_196653.obj",
+    "bytes": 94911,
+    "vertices": 684,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.L_197401.obj",
+    "bytes": 94881,
+    "vertices": 658,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.R_197528.obj",
+    "bytes": 94798,
+    "vertices": 656,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_F_196977.obj",
+    "bytes": 94715,
+    "vertices": 681,
+    "usemtl": []
+  },
+  {
+    "file": "wheel_R_F_197317.obj",
+    "bytes": 94669,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "L_F_wheel_197381.obj",
+    "bytes": 94597,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "Lf_tire_196772.obj",
+    "bytes": 94586,
+    "vertices": 679,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_Light_197464.obj",
+    "bytes": 94546,
+    "vertices": 691,
+    "usemtl": []
+  },
+  {
+    "file": "R_signal_light_196752.obj",
+    "bytes": 94414,
+    "vertices": 721,
+    "usemtl": []
+  },
+  {
+    "file": "F_wheel_R_196785.obj",
+    "bytes": 94374,
+    "vertices": 672,
+    "usemtl": []
+  },
+  {
+    "file": "wheel_L_F_196831.obj",
+    "bytes": 94263,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "Chrome_Parts_197157.obj",
+    "bytes": 94170,
+    "vertices": 875,
+    "usemtl": []
+  },
+  {
+    "file": "R_F_wheel_197020.obj",
+    "bytes": 94140,
+    "vertices": 682,
+    "usemtl": []
+  },
+  {
+    "file": "glasses_197068.obj",
+    "bytes": 93859,
+    "vertices": 598,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_196749.obj",
+    "bytes": 93738,
+    "vertices": 661,
+    "usemtl": []
+  },
+  {
+    "file": "RedLight_196843.obj",
+    "bytes": 93626,
+    "vertices": 632,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_R_F_196674.obj",
+    "bytes": 93494,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_R_196781.obj",
+    "bytes": 93080,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_196654.obj",
+    "bytes": 93023,
+    "vertices": 661,
+    "usemtl": []
+  },
+  {
+    "file": "F_wheel_R_196786.obj",
+    "bytes": 93014,
+    "vertices": 646,
+    "usemtl": []
+  },
+  {
+    "file": "R_siggnal_light_197393.obj",
+    "bytes": 92867,
+    "vertices": 642,
+    "usemtl": []
+  },
+  {
+    "file": "Windows_196836.obj",
+    "bytes": 92859,
+    "vertices": 790,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_L_F_196978.obj",
+    "bytes": 92803,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Right_197301.obj",
+    "bytes": 92694,
+    "vertices": 658,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.L_197403.obj",
+    "bytes": 92663,
+    "vertices": 662,
+    "usemtl": []
+  },
+  {
+    "file": "F_wheel_R_1065.obj",
+    "bytes": 92623,
+    "vertices": 646,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dashboard_197424.obj",
+    "bytes": 92480,
+    "vertices": 637,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_L_197207.obj",
+    "bytes": 92384,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "F_wheel_L_197338.obj",
+    "bytes": 92368,
+    "vertices": 646,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_Light_196948.obj",
+    "bytes": 92179,
+    "vertices": 691,
+    "usemtl": []
+  },
+  {
+    "file": "RF_wheel_196814.obj",
+    "bytes": 92070,
+    "vertices": 661,
+    "usemtl": []
+  },
+  {
+    "file": "Middle_Left_196916.obj",
+    "bytes": 92051,
+    "vertices": 658,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.R_197530.obj",
+    "bytes": 91860,
+    "vertices": 660,
+    "usemtl": []
+  },
+  {
+    "file": "L_signal_light_197032.obj",
+    "bytes": 91832,
+    "vertices": 642,
+    "usemtl": []
+  },
+  {
+    "file": "F_wheel_L_1078.obj",
+    "bytes": 91810,
+    "vertices": 646,
+    "usemtl": []
+  },
+  {
+    "file": "LF_wheel_197238.obj",
+    "bytes": 91229,
+    "vertices": 661,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Sidewindows_197095.obj",
+    "bytes": 90604,
+    "vertices": 778,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_Ft_R_196787.obj",
+    "bytes": 90122,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_R_196782.obj",
+    "bytes": 90044,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_Ft_L_196966.obj",
+    "bytes": 90026,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_Light_196950.obj",
+    "bytes": 89887,
+    "vertices": 681,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_F_R.001_196826.obj",
+    "bytes": 89653,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_F_R_197001.obj",
+    "bytes": 89634,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_L_197208.obj",
+    "bytes": 89608,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_F_R_197002.obj",
+    "bytes": 89217,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_F_L_196795.obj",
+    "bytes": 89042,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_F_L.001_197489.obj",
+    "bytes": 89037,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "R_F_wheel_197019.obj",
+    "bytes": 88785,
+    "vertices": 618,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_F_L_196796.obj",
+    "bytes": 88598,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Scania_SKS_410_Single_Axle_Wheel.Ft.L_197329.obj",
+    "bytes": 88492,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "G_mesh_197013.obj",
+    "bytes": 88390,
+    "vertices": 655,
+    "usemtl": []
+  },
+  {
+    "file": "L_F_wheel_197378.obj",
+    "bytes": 88207,
+    "vertices": 618,
+    "usemtl": []
+  },
+  {
+    "file": "RB_wheel_197196.obj",
+    "bytes": 87712,
+    "vertices": 676,
+    "usemtl": []
+  },
+  {
+    "file": "stearing_wheel_196925.obj",
+    "bytes": 87555,
+    "vertices": 528,
+    "usemtl": []
+  },
+  {
+    "file": "CarWasherBase_81785.obj",
+    "bytes": 87477,
+    "vertices": 754,
+    "usemtl": []
+  },
+  {
+    "file": "LB_wheel_196751.obj",
+    "bytes": 87227,
+    "vertices": 676,
+    "usemtl": []
+  },
+  {
+    "file": "Scania_SKS_410_Single_Axle_Wheel.Ft.R_197014.obj",
+    "bytes": 87189,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_197111.obj",
+    "bytes": 86713,
+    "vertices": 729,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_197108.obj",
+    "bytes": 86279,
+    "vertices": 792,
+    "usemtl": []
+  },
+  {
+    "file": "Di_ball_197017.obj",
+    "bytes": 85923,
+    "vertices": 559,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel_197191.obj",
+    "bytes": 84867,
+    "vertices": 515,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_Light_197466.obj",
+    "bytes": 84298,
+    "vertices": 625,
+    "usemtl": []
+  },
+  {
+    "file": "Dashboard_197418.obj",
+    "bytes": 84013,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_4_117004.obj",
+    "bytes": 83904,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_7_116803.obj",
+    "bytes": 83720,
+    "vertices": 648,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.L.001_197438.obj",
+    "bytes": 83430,
+    "vertices": 622,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Bk.R.001_197367.obj",
+    "bytes": 83174,
+    "vertices": 621,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLight_L_196951.obj",
+    "bytes": 83028,
+    "vertices": 593,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R_197374.obj",
+    "bytes": 82483,
+    "vertices": 574,
+    "usemtl": []
+  },
+  {
+    "file": "Box1482_197067.obj",
+    "bytes": 82346,
+    "vertices": 915,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel.001_196684.obj",
+    "bytes": 82292,
+    "vertices": 522,
+    "usemtl": []
+  },
+  {
+    "file": "StearingWheel_197493.obj",
+    "bytes": 82158,
+    "vertices": 490,
+    "usemtl": []
+  },
+  {
+    "file": "Iindicator_Right_197213.obj",
+    "bytes": 82020,
+    "vertices": 505,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L_197475.obj",
+    "bytes": 81569,
+    "vertices": 574,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLight_R_196851.obj",
+    "bytes": 81313,
+    "vertices": 574,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L_197471.obj",
+    "bytes": 80893,
+    "vertices": 544,
+    "usemtl": []
+  },
+  {
+    "file": "RF_wheel_196815.obj",
+    "bytes": 80658,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RR_196777.obj",
+    "bytes": 80504,
+    "vertices": 640,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FR_196650.obj",
+    "bytes": 80466,
+    "vertices": 640,
+    "usemtl": []
+  },
+  {
+    "file": "LF_wheel_197239.obj",
+    "bytes": 80218,
+    "vertices": 620,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_Light_197463.obj",
+    "bytes": 79919,
+    "vertices": 536,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_Light_196947.obj",
+    "bytes": 78796,
+    "vertices": 536,
+    "usemtl": []
+  },
+  {
+    "file": "Bumper04_196847.obj",
+    "bytes": 78713,
+    "vertices": 638,
+    "usemtl": []
+  },
+  {
+    "file": "Iindicator_left_197376.obj",
+    "bytes": 77844,
+    "vertices": 502,
+    "usemtl": []
+  },
+  {
+    "file": "Box001_117061.obj",
+    "bytes": 76941,
+    "vertices": 832,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R_197375.obj",
+    "bytes": 76711,
+    "vertices": 561,
+    "usemtl": []
+  },
+  {
+    "file": "Lights_197141.obj",
+    "bytes": 76335,
+    "vertices": 689,
+    "usemtl": []
+  },
+  {
+    "file": "pCube15_197201.obj",
+    "bytes": 76285,
+    "vertices": 554,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L_197476.obj",
+    "bytes": 75462,
+    "vertices": 560,
+    "usemtl": []
+  },
+  {
+    "file": "Bumper03_196701.obj",
+    "bytes": 75025,
+    "vertices": 628,
+    "usemtl": []
+  },
+  {
+    "file": "stearing_197230.obj",
+    "bytes": 74232,
+    "vertices": 445,
+    "usemtl": []
+  },
+  {
+    "file": "Back_light_197039.obj",
+    "bytes": 74021,
+    "vertices": 500,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R_197370.obj",
+    "bytes": 73872,
+    "vertices": 490,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_R_01_197330.obj",
+    "bytes": 73595,
+    "vertices": 512,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_R_02_196965.obj",
+    "bytes": 73461,
+    "vertices": 512,
+    "usemtl": []
+  },
+  {
+    "file": "GameObject_197033.obj",
+    "bytes": 73104,
+    "vertices": 576,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_L_01_196713.obj",
+    "bytes": 72835,
+    "vertices": 512,
+    "usemtl": []
+  },
+  {
+    "file": "B_Wheel_L_02_197409.obj",
+    "bytes": 72725,
+    "vertices": 512,
+    "usemtl": []
+  },
+  {
+    "file": "back_red_light_196801.obj",
+    "bytes": 72497,
+    "vertices": 504,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197027.obj",
+    "bytes": 72182,
+    "vertices": 570,
+    "usemtl": []
+  },
+  {
+    "file": "model_0_197369.obj",
+    "bytes": 72126,
+    "vertices": 424,
+    "usemtl": []
+  },
+  {
+    "file": "High_beam_196882.obj",
+    "bytes": 71844,
+    "vertices": 496,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FR_196697.obj",
+    "bytes": 70310,
+    "vertices": 464,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RL_196727.obj",
+    "bytes": 70310,
+    "vertices": 464,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_RR_196938.obj",
+    "bytes": 70310,
+    "vertices": 464,
+    "usemtl": []
+  },
+  {
+    "file": "Wheel_FL_197365.obj",
+    "bytes": 70310,
+    "vertices": 464,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.L.001_197384.obj",
+    "bytes": 69880,
+    "vertices": 530,
+    "usemtl": []
+  },
+  {
+    "file": "wheel.Ft.R.001_197189.obj",
+    "bytes": 69879,
+    "vertices": 527,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_RL_196763.obj",
+    "bytes": 68759,
+    "vertices": 552,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FL_197235.obj",
+    "bytes": 68687,
+    "vertices": 552,
+    "usemtl": []
+  },
+  {
+    "file": "Circle_81791.obj",
+    "bytes": 68570,
+    "vertices": 576,
+    "usemtl": []
+  },
+  {
+    "file": "R_yellow_light_196655.obj",
+    "bytes": 68182,
+    "vertices": 507,
+    "usemtl": []
+  },
+  {
+    "file": "Parking_Light_196874.obj",
+    "bytes": 67578,
+    "vertices": 440,
+    "usemtl": []
+  },
+  {
+    "file": "truck.Bk.L_truck.Bk.L.001_117130.obj",
+    "bytes": 67433,
+    "vertices": 493,
+    "usemtl": []
+  },
+  {
+    "file": "Red_Light_197486.obj",
+    "bytes": 67276,
+    "vertices": 474,
+    "usemtl": []
+  },
+  {
+    "file": "L_yellow_light.001_197332.obj",
+    "bytes": 67262,
+    "vertices": 507,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_Light_197465.obj",
+    "bytes": 67126,
+    "vertices": 464,
+    "usemtl": []
+  },
+  {
+    "file": "Break_Light_197390.obj",
+    "bytes": 66802,
+    "vertices": 452,
+    "usemtl": []
+  },
+  {
+    "file": "M_P1_Tree_14_LOD3_1074.obj",
+    "bytes": 64636,
+    "vertices": 594,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLight_L_196952.obj",
+    "bytes": 64425,
+    "vertices": 442,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLight_L_1072.obj",
+    "bytes": 63816,
+    "vertices": 442,
+    "usemtl": []
+  },
+  {
+    "file": "Windows_196835.obj",
+    "bytes": 63428,
+    "vertices": 546,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLight_R_196852.obj",
+    "bytes": 63128,
+    "vertices": 426,
+    "usemtl": []
+  },
+  {
+    "file": "Circle.005_197467.obj",
+    "bytes": 63013,
+    "vertices": 448,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLight_R_1068.obj",
+    "bytes": 62552,
+    "vertices": 426,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel_197193.obj",
+    "bytes": 61872,
+    "vertices": 378,
+    "usemtl": []
+  },
+  {
+    "file": "light___indicator_right_196878.obj",
+    "bytes": 61529,
+    "vertices": 377,
+    "usemtl": []
+  },
+  {
+    "file": "light___indicator_left_197416.obj",
+    "bytes": 61283,
+    "vertices": 381,
+    "usemtl": []
+  },
+  {
+    "file": "pCube1_53967.obj",
+    "bytes": 61265,
+    "vertices": 387,
+    "usemtl": []
+  },
+  {
+    "file": "BrakeLights_197016.obj",
+    "bytes": 60489,
+    "vertices": 407,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Door(Clone)_197055.obj",
+    "bytes": 60212,
+    "vertices": 459,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Door(Clone)_197054.obj",
+    "bytes": 60140,
+    "vertices": 462,
+    "usemtl": []
+  },
+  {
+    "file": "indicator_right_197280.obj",
+    "bytes": 59686,
+    "vertices": 366,
+    "usemtl": []
+  },
+  {
+    "file": "TreeV1_53948.obj",
+    "bytes": 59544,
+    "vertices": 460,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel_197298.obj",
+    "bytes": 59538,
+    "vertices": 376,
+    "usemtl": []
+  },
+  {
+    "file": "indicator_left_197302.obj",
+    "bytes": 59167,
+    "vertices": 366,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_Light_196949.obj",
+    "bytes": 59063,
+    "vertices": 416,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R_197372.obj",
+    "bytes": 58368,
+    "vertices": 401,
+    "usemtl": []
+  },
+  {
+    "file": "indicator_right_196956.obj",
+    "bytes": 58230,
+    "vertices": 394,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.001_53968.obj",
+    "bytes": 58056,
+    "vertices": 532,
+    "usemtl": []
+  },
+  {
+    "file": "Bumper05_197525.obj",
+    "bytes": 57962,
+    "vertices": 486,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_R_196779.obj",
+    "bytes": 57907,
+    "vertices": 396,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L_197474.obj",
+    "bytes": 57896,
+    "vertices": 425,
+    "usemtl": []
+  },
+  {
+    "file": "pCylinder1_196811.obj",
+    "bytes": 57858,
+    "vertices": 430,
+    "usemtl": []
+  },
+  {
+    "file": "Back_RedLight_197508.obj",
+    "bytes": 57842,
+    "vertices": 374,
+    "usemtl": []
+  },
+  {
+    "file": "F_Wheel_L_197205.obj",
+    "bytes": 57774,
+    "vertices": 396,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L_197473.obj",
+    "bytes": 57768,
+    "vertices": 401,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R_197373.obj",
+    "bytes": 57729,
+    "vertices": 417,
+    "usemtl": []
+  },
+  {
+    "file": "steering_wheel_197195.obj",
+    "bytes": 57519,
+    "vertices": 372,
+    "usemtl": []
+  },
+  {
+    "file": "Stearing_196707.obj",
+    "bytes": 57278,
+    "vertices": 390,
+    "usemtl": []
+  },
+  {
+    "file": "Back_RedLight_1081.obj",
+    "bytes": 57179,
+    "vertices": 374,
+    "usemtl": []
+  },
+  {
+    "file": "headlight_196855.obj",
+    "bytes": 57072,
+    "vertices": 414,
+    "usemtl": []
+  },
+  {
+    "file": "indicator_left_196958.obj",
+    "bytes": 56613,
+    "vertices": 384,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196896.obj",
+    "bytes": 56318,
+    "vertices": 440,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196898.obj",
+    "bytes": 56202,
+    "vertices": 420,
+    "usemtl": []
+  },
+  {
+    "file": "StearingWheel_197492.obj",
+    "bytes": 55438,
+    "vertices": 390,
+    "usemtl": []
+  },
+  {
+    "file": "Engine_Cover_196760.obj",
+    "bytes": 55029,
+    "vertices": 497,
+    "usemtl": []
+  },
+  {
+    "file": "LowPoly_Dashboard_197423.obj",
+    "bytes": 54961,
+    "vertices": 416,
+    "usemtl": []
+  },
+  {
+    "file": "M_P1_Tree_3_LOD3_81786.obj",
+    "bytes": 54891,
+    "vertices": 514,
+    "usemtl": []
+  },
+  {
+    "file": "Buttom_197341.obj",
+    "bytes": 54429,
+    "vertices": 460,
+    "usemtl": []
+  },
+  {
+    "file": "SteeringWheel_196637.obj",
+    "bytes": 54017,
+    "vertices": 415,
+    "usemtl": []
+  },
+  {
+    "file": "Red_Light_197487.obj",
+    "bytes": 53538,
+    "vertices": 386,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorRight_196712.obj",
+    "bytes": 52276,
+    "vertices": 388,
+    "usemtl": []
+  },
+  {
+    "file": "M_P2_Tree_12_LOD3_1064.obj",
+    "bytes": 51993,
+    "vertices": 478,
+    "usemtl": []
+  },
+  {
+    "file": "Circle.003_197519.obj",
+    "bytes": 51815,
+    "vertices": 310,
+    "usemtl": []
+  },
+  {
+    "file": "IndicatorLeft_197331.obj",
+    "bytes": 51810,
+    "vertices": 388,
+    "usemtl": []
+  },
+  {
+    "file": "head_light_197324.obj",
+    "bytes": 51587,
+    "vertices": 362,
+    "usemtl": []
+  },
+  {
+    "file": "red_light_197446.obj",
+    "bytes": 51141,
+    "vertices": 372,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_2_116863.obj",
+    "bytes": 50966,
+    "vertices": 392,
+    "usemtl": []
+  },
+  {
+    "file": "light_laal_batti_196728.obj",
+    "bytes": 49727,
+    "vertices": 328,
+    "usemtl": []
+  },
+  {
+    "file": "steer_197129.obj",
+    "bytes": 49321,
+    "vertices": 322,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_117110.obj",
+    "bytes": 49096,
+    "vertices": 377,
+    "usemtl": []
+  },
+  {
+    "file": "TreeV2_53950.obj",
+    "bytes": 48862,
+    "vertices": 352,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196905.obj",
+    "bytes": 48678,
+    "vertices": 370,
+    "usemtl": []
+  },
+  {
+    "file": "Body.001_196908.obj",
+    "bytes": 48290,
+    "vertices": 336,
+    "usemtl": []
+  },
+  {
+    "file": "body.007_197347.obj",
+    "bytes": 47689,
+    "vertices": 344,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_196886.obj",
+    "bytes": 47400,
+    "vertices": 343,
+    "usemtl": []
+  },
+  {
+    "file": "GameObject_197034.obj",
+    "bytes": 47177,
+    "vertices": 384,
+    "usemtl": []
+  },
+  {
+    "file": "Bumper01_196924.obj",
+    "bytes": 46891,
+    "vertices": 400,
+    "usemtl": []
+  },
+  {
+    "file": "Bumper02_196909.obj",
+    "bytes": 46825,
+    "vertices": 400,
+    "usemtl": []
+  },
+  {
+    "file": "bamboo_gate_117042.obj",
+    "bytes": 46147,
+    "vertices": 416,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_197167.obj",
+    "bytes": 45975,
+    "vertices": 417,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_Headlight_196828.obj",
+    "bytes": 45366,
+    "vertices": 304,
+    "usemtl": []
+  },
+  {
+    "file": "Trunk_197407.obj",
+    "bytes": 45156,
+    "vertices": 331,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_Headlight_197348.obj",
+    "bytes": 45069,
+    "vertices": 303,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R.001_196862.obj",
+    "bytes": 45063,
+    "vertices": 330,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L.001_197478.obj",
+    "bytes": 44944,
+    "vertices": 330,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_4_116944.obj",
+    "bytes": 44457,
+    "vertices": 341,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_7_116961.obj",
+    "bytes": 44185,
+    "vertices": 338,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_1_117124.obj",
+    "bytes": 43350,
+    "vertices": 330,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLights_197392.obj",
+    "bytes": 43341,
+    "vertices": 318,
+    "usemtl": []
+  },
+  {
+    "file": "yellow_R_196773.obj",
+    "bytes": 42867,
+    "vertices": 309,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_116894.obj",
+    "bytes": 42668,
+    "vertices": 326,
+    "usemtl": []
+  },
+  {
+    "file": "yellow_L_196917.obj",
+    "bytes": 42347,
+    "vertices": 309,
+    "usemtl": []
+  },
+  {
+    "file": "Business_Man_Internal_aParts_81807.obj",
+    "bytes": 42223,
+    "vertices": 267,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_Light_197461.obj",
+    "bytes": 42107,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_Light._196671.obj",
+    "bytes": 41707,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "Exhaust_196970.obj",
+    "bytes": 41609,
+    "vertices": 322,
+    "usemtl": []
+  },
+  {
+    "file": "RHS_signalLight_196762.obj",
+    "bytes": 41567,
+    "vertices": 286,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Wings_196923.obj",
+    "bytes": 41532,
+    "vertices": 328,
+    "usemtl": []
+  },
+  {
+    "file": "Box001_197383.obj",
+    "bytes": 41515,
+    "vertices": 300,
+    "usemtl": []
+  },
+  {
+    "file": "LHS_gignalLight_197342.obj",
+    "bytes": 41220,
+    "vertices": 287,
+    "usemtl": []
+  },
+  {
+    "file": "Head_light_197356.obj",
+    "bytes": 41051,
+    "vertices": 282,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL7_1_116846.obj",
+    "bytes": 40957,
+    "vertices": 308,
+    "usemtl": []
+  },
+  {
+    "file": "Exhausts_197080.obj",
+    "bytes": 40954,
+    "vertices": 386,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_light_197355.obj",
+    "bytes": 40922,
+    "vertices": 301,
+    "usemtl": []
+  },
+  {
+    "file": "Headlight_196982.obj",
+    "bytes": 40738,
+    "vertices": 298,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR7_116983.obj",
+    "bytes": 40706,
+    "vertices": 308,
+    "usemtl": []
+  },
+  {
+    "file": "Pin_02_197505.obj",
+    "bytes": 40372,
+    "vertices": 300,
+    "usemtl": []
+  },
+  {
+    "file": "Shaft_Rear_196747.obj",
+    "bytes": 40363,
+    "vertices": 326,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL6_4_116804.obj",
+    "bytes": 40269,
+    "vertices": 288,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.003_81769.obj",
+    "bytes": 40129,
+    "vertices": 404,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR6_2_116859.obj",
+    "bytes": 39946,
+    "vertices": 290,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_6_116936.obj",
+    "bytes": 39586,
+    "vertices": 336,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_light_197366.obj",
+    "bytes": 39542,
+    "vertices": 285,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR8_2_117058.obj",
+    "bytes": 38937,
+    "vertices": 304,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Fender_197180.obj",
+    "bytes": 38746,
+    "vertices": 322,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Fender_197118.obj",
+    "bytes": 38459,
+    "vertices": 322,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_R_197371.obj",
+    "bytes": 38188,
+    "vertices": 285,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L_197472.obj",
+    "bytes": 37686,
+    "vertices": 285,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL8_3_117107.obj",
+    "bytes": 37514,
+    "vertices": 284,
+    "usemtl": []
+  },
+  {
+    "file": "Shaft_Front_197454.obj",
+    "bytes": 37380,
+    "vertices": 314,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_116931.obj",
+    "bytes": 37304,
+    "vertices": 268,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_116855.obj",
+    "bytes": 37272,
+    "vertices": 268,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR10_117113.obj",
+    "bytes": 36912,
+    "vertices": 273,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL10_1_116821.obj",
+    "bytes": 36340,
+    "vertices": 270,
+    "usemtl": []
+  },
+  {
+    "file": "prop_asteroid_02_197064.obj",
+    "bytes": 36208,
+    "vertices": 403,
+    "usemtl": []
+  },
+  {
+    "file": "Speed_Meter_pin_196672.obj",
+    "bytes": 36099,
+    "vertices": 240,
+    "usemtl": []
+  },
+  {
+    "file": "Object340_197105.obj",
+    "bytes": 36089,
+    "vertices": 314,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.003_116782.obj",
+    "bytes": 35994,
+    "vertices": 331,
+    "usemtl": []
+  },
+  {
+    "file": "Speed_pin_196863.obj",
+    "bytes": 35975,
+    "vertices": 240,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_3_116889.obj",
+    "bytes": 35831,
+    "vertices": 296,
+    "usemtl": []
+  },
+  {
+    "file": "Object341_197119.obj",
+    "bytes": 35783,
+    "vertices": 314,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_196800.obj",
+    "bytes": 35735,
+    "vertices": 290,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_6_116895.obj",
+    "bytes": 35572,
+    "vertices": 296,
+    "usemtl": []
+  },
+  {
+    "file": "Object335_197120.obj",
+    "bytes": 35431,
+    "vertices": 309,
+    "usemtl": []
+  },
+  {
+    "file": "Buttom_197339.obj",
+    "bytes": 34962,
+    "vertices": 287,
+    "usemtl": []
+  },
+  {
+    "file": "wheel3_197147.obj",
+    "bytes": 34949,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "wheel4_197140.obj",
+    "bytes": 34892,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "Object333_197146.obj",
+    "bytes": 34749,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "wheel1_197172.obj",
+    "bytes": 34734,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "Object334_197139.obj",
+    "bytes": 34702,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_116892.obj",
+    "bytes": 34660,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "Object342_197152.obj",
+    "bytes": 34478,
+    "vertices": 306,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_117118.obj",
+    "bytes": 34163,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_5_116953.obj",
+    "bytes": 33659,
+    "vertices": 248,
+    "usemtl": []
+  },
+  {
+    "file": "Rim_197319.obj",
+    "bytes": 33616,
+    "vertices": 271,
+    "usemtl": []
+  },
+  {
+    "file": "Rim_197018.obj",
+    "bytes": 33616,
+    "vertices": 271,
+    "usemtl": []
+  },
+  {
+    "file": "Rim_197395.obj",
+    "bytes": 33616,
+    "vertices": 271,
+    "usemtl": []
+  },
+  {
+    "file": "Circle.001_197497.obj",
+    "bytes": 33488,
+    "vertices": 276,
+    "usemtl": []
+  },
+  {
+    "file": "HighPoly_chair_196945.obj",
+    "bytes": 33040,
+    "vertices": 259,
+    "usemtl": []
+  },
+  {
+    "file": "back_light_197500.obj",
+    "bytes": 32871,
+    "vertices": 230,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197026.obj",
+    "bytes": 32794,
+    "vertices": 249,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_5_116811.obj",
+    "bytes": 32705,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "BackLight_red_197511.obj",
+    "bytes": 32703,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_14_116866.obj",
+    "bytes": 32492,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_6_116932.obj",
+    "bytes": 32348,
+    "vertices": 239,
+    "usemtl": []
+  },
+  {
+    "file": "Wipers_196960.obj",
+    "bytes": 32239,
+    "vertices": 312,
+    "usemtl": []
+  },
+  {
+    "file": "speed_meter_dial_2_197346.obj",
+    "bytes": 32227,
+    "vertices": 208,
+    "usemtl": []
+  },
+  {
+    "file": "speed_meter_dial_1_196746.obj",
+    "bytes": 32218,
+    "vertices": 208,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_10_117056.obj",
+    "bytes": 31861,
+    "vertices": 249,
+    "usemtl": []
+  },
+  {
+    "file": "Box1491_197073.obj",
+    "bytes": 31784,
+    "vertices": 317,
+    "usemtl": []
+  },
+  {
+    "file": "R_yellow_light_196657.obj",
+    "bytes": 31658,
+    "vertices": 224,
+    "usemtl": []
+  },
+  {
+    "file": "signal_left_196729.obj",
+    "bytes": 31654,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_9_116979.obj",
+    "bytes": 31463,
+    "vertices": 245,
+    "usemtl": []
+  },
+  {
+    "file": "Trunk_197406.obj",
+    "bytes": 31418,
+    "vertices": 243,
+    "usemtl": []
+  },
+  {
+    "file": "BuildingBase_53961.obj",
+    "bytes": 31279,
+    "vertices": 312,
+    "usemtl": []
+  },
+  {
+    "file": "L_yellow_light_197036.obj",
+    "bytes": 31268,
+    "vertices": 224,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR6_4_116816.obj",
+    "bytes": 31088,
+    "vertices": 227,
+    "usemtl": []
+  },
+  {
+    "file": "Exhaust_197176.obj",
+    "bytes": 31029,
+    "vertices": 304,
+    "usemtl": []
+  },
+  {
+    "file": "Lights_197131.obj",
+    "bytes": 30687,
+    "vertices": 273,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_117005.obj",
+    "bytes": 30381,
+    "vertices": 224,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_2_116969.obj",
+    "bytes": 30367,
+    "vertices": 225,
+    "usemtl": []
+  },
+  {
+    "file": "back_white_light_196981.obj",
+    "bytes": 30219,
+    "vertices": 206,
+    "usemtl": []
+  },
+  {
+    "file": "headlight_196856.obj",
+    "bytes": 30194,
+    "vertices": 226,
+    "usemtl": []
+  },
+  {
+    "file": "Red_Light_197485.obj",
+    "bytes": 30182,
+    "vertices": 216,
+    "usemtl": []
+  },
+  {
+    "file": "signal_right_196790.obj",
+    "bytes": 30159,
+    "vertices": 228,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_196731.obj",
+    "bytes": 29817,
+    "vertices": 217,
+    "usemtl": []
+  },
+  {
+    "file": "light_right_turn_197397.obj",
+    "bytes": 29647,
+    "vertices": 195,
+    "usemtl": []
+  },
+  {
+    "file": "light_left_turn_196976.obj",
+    "bytes": 29406,
+    "vertices": 195,
+    "usemtl": []
+  },
+  {
+    "file": "P5_Cox_G_Plane_81787.obj",
+    "bytes": 29257,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_13_116972.obj",
+    "bytes": 29107,
+    "vertices": 216,
+    "usemtl": []
+  },
+  {
+    "file": "Box002_116913.obj",
+    "bytes": 29073,
+    "vertices": 256,
+    "usemtl": []
+  },
+  {
+    "file": "taillight_196700.obj",
+    "bytes": 28867,
+    "vertices": 194,
+    "usemtl": []
+  },
+  {
+    "file": "indicator_right_196957.obj",
+    "bytes": 28775,
+    "vertices": 182,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_13_117112.obj",
+    "bytes": 28696,
+    "vertices": 214,
+    "usemtl": []
+  },
+  {
+    "file": "indicator_left_196959.obj",
+    "bytes": 28502,
+    "vertices": 182,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_KMH_197453.obj",
+    "bytes": 28483,
+    "vertices": 264,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_Fuel_196669.obj",
+    "bytes": 28463,
+    "vertices": 264,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_Heat_197316.obj",
+    "bytes": 28399,
+    "vertices": 264,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_RPM_197482.obj",
+    "bytes": 28398,
+    "vertices": 264,
+    "usemtl": []
+  },
+  {
+    "file": "Head_Light_197480.obj",
+    "bytes": 28239,
+    "vertices": 202,
+    "usemtl": []
+  },
+  {
+    "file": "Crane_holderDown_61465.obj",
+    "bytes": 27708,
+    "vertices": 249,
+    "usemtl": []
+  },
+  {
+    "file": "Steering_Wheel_196985.obj",
+    "bytes": 27695,
+    "vertices": 206,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_1_117007.obj",
+    "bytes": 27684,
+    "vertices": 232,
+    "usemtl": []
+  },
+  {
+    "file": "Head_Lights_197159.obj",
+    "bytes": 27623,
+    "vertices": 244,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_2_117045.obj",
+    "bytes": 27530,
+    "vertices": 206,
+    "usemtl": []
+  },
+  {
+    "file": "Red_light_Back_197345.obj",
+    "bytes": 27476,
+    "vertices": 192,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_117120.obj",
+    "bytes": 27467,
+    "vertices": 232,
+    "usemtl": []
+  },
+  {
+    "file": "yellow_light_Right_197212.obj",
+    "bytes": 27324,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_2_116996.obj",
+    "bytes": 27177,
+    "vertices": 204,
+    "usemtl": []
+  },
+  {
+    "file": "yellow_light_Left_197211.obj",
+    "bytes": 27111,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "Light_04_60275.obj",
+    "bytes": 26818,
+    "vertices": 220,
+    "usemtl": []
+  },
+  {
+    "file": "RedLight_196841.obj",
+    "bytes": 26794,
+    "vertices": 190,
+    "usemtl": []
+  },
+  {
+    "file": "SmallMarket001_53957.obj",
+    "bytes": 26768,
+    "vertices": 278,
+    "usemtl": []
+  },
+  {
+    "file": "SmallMarket_81790.obj",
+    "bytes": 26752,
+    "vertices": 278,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_4_116832.obj",
+    "bytes": 26728,
+    "vertices": 214,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder301_197093.obj",
+    "bytes": 26608,
+    "vertices": 220,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder302_197101.obj",
+    "bytes": 26608,
+    "vertices": 220,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder304_197116.obj",
+    "bytes": 26608,
+    "vertices": 220,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder303_197109.obj",
+    "bytes": 26608,
+    "vertices": 220,
+    "usemtl": []
+  },
+  {
+    "file": "B_Red_Light_197451.obj",
+    "bytes": 26534,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "Body.010_196784.obj",
+    "bytes": 26181,
+    "vertices": 192,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder316_197114.obj",
+    "bytes": 25810,
+    "vertices": 205,
+    "usemtl": []
+  },
+  {
+    "file": "Brake_Lights_197182.obj",
+    "bytes": 25630,
+    "vertices": 221,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_3_116918.obj",
+    "bytes": 25552,
+    "vertices": 192,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_11_117018.obj",
+    "bytes": 25525,
+    "vertices": 192,
+    "usemtl": []
+  },
+  {
+    "file": "Dokan_workhop_53956.obj",
+    "bytes": 25502,
+    "vertices": 236,
+    "usemtl": []
+  },
+  {
+    "file": "L_Yellow_Light_196946.obj",
+    "bytes": 25484,
+    "vertices": 178,
+    "usemtl": []
+  },
+  {
+    "file": "R_Yellow_Light_197462.obj",
+    "bytes": 25414,
+    "vertices": 178,
+    "usemtl": []
+  },
+  {
+    "file": "wheel2_197163.obj",
+    "bytes": 25152,
+    "vertices": 202,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_117028.obj",
+    "bytes": 25133,
+    "vertices": 194,
+    "usemtl": []
+  },
+  {
+    "file": "light___red_light_196820.obj",
+    "bytes": 25024,
+    "vertices": 170,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL15_116796.obj",
+    "bytes": 25000,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196889.obj",
+    "bytes": 24982,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR15_117025.obj",
+    "bytes": 24926,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_3_116783.obj",
+    "bytes": 24777,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_2_116828.obj",
+    "bytes": 24735,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder317_197138.obj",
+    "bytes": 24680,
+    "vertices": 202,
+    "usemtl": []
+  },
+  {
+    "file": "Box1493_197072.obj",
+    "bytes": 24648,
+    "vertices": 246,
+    "usemtl": []
+  },
+  {
+    "file": "MobileTower_81804.obj",
+    "bytes": 24614,
+    "vertices": 214,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_4_116966.obj",
+    "bytes": 24608,
+    "vertices": 196,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_117109.obj",
+    "bytes": 24491,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "Windshield_197457.obj",
+    "bytes": 24434,
+    "vertices": 179,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_116900.obj",
+    "bytes": 24243,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "light_back_197318.obj",
+    "bytes": 24242,
+    "vertices": 164,
+    "usemtl": []
+  },
+  {
+    "file": "TailLights_197262.obj",
+    "bytes": 24155,
+    "vertices": 182,
+    "usemtl": []
+  },
+  {
+    "file": "High_Beam_light_196754.obj",
+    "bytes": 24131,
+    "vertices": 174,
+    "usemtl": []
+  },
+  {
+    "file": "Collider_196868.obj",
+    "bytes": 24085,
+    "vertices": 167,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Windows_197532.obj",
+    "bytes": 24036,
+    "vertices": 203,
+    "usemtl": []
+  },
+  {
+    "file": "Plane_81797.obj",
+    "bytes": 24005,
+    "vertices": 169,
+    "usemtl": []
+  },
+  {
+    "file": "poke_197123.obj",
+    "bytes": 23861,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_116858.obj",
+    "bytes": 23639,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_1_116999.obj",
+    "bytes": 23611,
+    "vertices": 180,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196902.obj",
+    "bytes": 23496,
+    "vertices": 176,
+    "usemtl": []
+  },
+  {
+    "file": "backlight_red_196682.obj",
+    "bytes": 23338,
+    "vertices": 160,
+    "usemtl": []
+  },
+  {
+    "file": "Red_light_B_196955.obj",
+    "bytes": 23208,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-36232_81895.obj",
+    "bytes": 23101,
+    "vertices": 212,
+    "usemtl": []
+  },
+  {
+    "file": "back_gear_197227.obj",
+    "bytes": 23075,
+    "vertices": 170,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_197024.obj",
+    "bytes": 23066,
+    "vertices": 183,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Door(Clone)_197058.obj",
+    "bytes": 22806,
+    "vertices": 161,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_10_117072.obj",
+    "bytes": 22701,
+    "vertices": 168,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Door(Clone)_197057.obj",
+    "bytes": 22689,
+    "vertices": 161,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR7_3_116853.obj",
+    "bytes": 22615,
+    "vertices": 168,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_12_116908.obj",
+    "bytes": 22602,
+    "vertices": 168,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL7_4_117015.obj",
+    "bytes": 22561,
+    "vertices": 168,
+    "usemtl": []
+  },
+  {
+    "file": "Pin_03_196979.obj",
+    "bytes": 22493,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.005_117001.obj",
+    "bytes": 22247,
+    "vertices": 210,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR8_3_116896.obj",
+    "bytes": 22218,
+    "vertices": 164,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL8_2_116884.obj",
+    "bytes": 22180,
+    "vertices": 164,
+    "usemtl": []
+  },
+  {
+    "file": "dash.001_197503.obj",
+    "bytes": 22149,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "dash.005_197415.obj",
+    "bytes": 22149,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder_117008.obj",
+    "bytes": 21924,
+    "vertices": 196,
+    "usemtl": []
+  },
+  {
+    "file": "PoliceTollPlaza_81775.obj",
+    "bytes": 21904,
+    "vertices": 214,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_7_116925.obj",
+    "bytes": 21887,
+    "vertices": 170,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196890.obj",
+    "bytes": 21773,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_8_117093.obj",
+    "bytes": 21764,
+    "vertices": 166,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_6_116984.obj",
+    "bytes": 21704,
+    "vertices": 166,
+    "usemtl": []
+  },
+  {
+    "file": "Blue_Light_196753.obj",
+    "bytes": 21679,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_3_116951.obj",
+    "bytes": 21383,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "FlyerAsteroidB001_197066.obj",
+    "bytes": 21331,
+    "vertices": 186,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_3_116868.obj",
+    "bytes": 21292,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "whiteLight_197237.obj",
+    "bytes": 21225,
+    "vertices": 164,
+    "usemtl": []
+  },
+  {
+    "file": "3SB1_53947.obj",
+    "bytes": 21209,
+    "vertices": 204,
+    "usemtl": []
+  },
+  {
+    "file": "Pin_01_196710.obj",
+    "bytes": 20951,
+    "vertices": 142,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL14_116809.obj",
+    "bytes": 20839,
+    "vertices": 152,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_1_116815.obj",
+    "bytes": 20818,
+    "vertices": 162,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR14_116791.obj",
+    "bytes": 20714,
+    "vertices": 152,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Bumper_Lip_197143.obj",
+    "bytes": 20632,
+    "vertices": 182,
+    "usemtl": []
+  },
+  {
+    "file": "Pin_02_197504.obj",
+    "bytes": 20586,
+    "vertices": 137,
+    "usemtl": []
+  },
+  {
+    "file": "Pin_01_196709.obj",
+    "bytes": 20585,
+    "vertices": 137,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_5_116822.obj",
+    "bytes": 20330,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_7_117086.obj",
+    "bytes": 20301,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_1_116975.obj",
+    "bytes": 20292,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "U003_116844.obj",
+    "bytes": 20212,
+    "vertices": 193,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL8_116870.obj",
+    "bytes": 20071,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "body.001_197251.obj",
+    "bytes": 19992,
+    "vertices": 144,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR8_1_116981.obj",
+    "bytes": 19954,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL6_117116.obj",
+    "bytes": 19855,
+    "vertices": 160,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR6_116845.obj",
+    "bytes": 19843,
+    "vertices": 160,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_1_116976.obj",
+    "bytes": 19714,
+    "vertices": 160,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_1_117128.obj",
+    "bytes": 19693,
+    "vertices": 160,
+    "usemtl": []
+  },
+  {
+    "file": "Markers7_116933.obj",
+    "bytes": 19605,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_5_116843.obj",
+    "bytes": 19526,
+    "vertices": 144,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_6_116861.obj",
+    "bytes": 19481,
+    "vertices": 144,
+    "usemtl": []
+  },
+  {
+    "file": "Markers8_3_116805.obj",
+    "bytes": 19468,
+    "vertices": 158,
+    "usemtl": []
+  },
+  {
+    "file": "4SB1_53965.obj",
+    "bytes": 19453,
+    "vertices": 194,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder.004_1080.obj",
+    "bytes": 19419,
+    "vertices": 170,
+    "usemtl": []
+  },
+  {
+    "file": "Star_196788.obj",
+    "bytes": 19397,
+    "vertices": 122,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_1_117127.obj",
+    "bytes": 19296,
+    "vertices": 146,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.006_81795.obj",
+    "bytes": 19286,
+    "vertices": 173,
+    "usemtl": []
+  },
+  {
+    "file": "Swing_RR_196941.obj",
+    "bytes": 19201,
+    "vertices": 152,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_1_117106.obj",
+    "bytes": 19148,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "Single_Axle_red_light_197429.obj",
+    "bytes": 19060,
+    "vertices": 142,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL16_117041.obj",
+    "bytes": 19015,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "Swing_FR_196990.obj",
+    "bytes": 18992,
+    "vertices": 152,
+    "usemtl": []
+  },
+  {
+    "file": "Box1392_197061.obj",
+    "bytes": 18984,
+    "vertices": 191,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR16_116837.obj",
+    "bytes": 18900,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR6_3_116974.obj",
+    "bytes": 18817,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight.001_197258.obj",
+    "bytes": 18805,
+    "vertices": 134,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Brakelight_196740.obj",
+    "bytes": 18786,
+    "vertices": 146,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL6_2_116873.obj",
+    "bytes": 18745,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "Object001_196872.obj",
+    "bytes": 18605,
+    "vertices": 152,
+    "usemtl": []
+  },
+  {
+    "file": "Swing_RL_196741.obj",
+    "bytes": 18474,
+    "vertices": 146,
+    "usemtl": []
+  },
+  {
+    "file": "Markers6_2_116874.obj",
+    "bytes": 18336,
+    "vertices": 144,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Brakelight_197204.obj",
+    "bytes": 18305,
+    "vertices": 145,
+    "usemtl": []
+  },
+  {
+    "file": "Hood_196884.obj",
+    "bytes": 18238,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "Collider_196869.obj",
+    "bytes": 18233,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR11_117117.obj",
+    "bytes": 18162,
+    "vertices": 136,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL11_117074.obj",
+    "bytes": 18105,
+    "vertices": 136,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_7_117075.obj",
+    "bytes": 17962,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_7_117083.obj",
+    "bytes": 17947,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_6_116882.obj",
+    "bytes": 17943,
+    "vertices": 156,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_8_116910.obj",
+    "bytes": 17930,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_8_117105.obj",
+    "bytes": 17892,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_116899.obj",
+    "bytes": 17842,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "P4_Cox_G_Plane_81810.obj",
+    "bytes": 17838,
+    "vertices": 129,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_6_117062.obj",
+    "bytes": 17763,
+    "vertices": 144,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_117108.obj",
+    "bytes": 17750,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_6_117047.obj",
+    "bytes": 17721,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "RedLightBack_196939.obj",
+    "bytes": 17432,
+    "vertices": 126,
+    "usemtl": []
+  },
+  {
+    "file": "Antenna_196823.obj",
+    "bytes": 17403,
+    "vertices": 166,
+    "usemtl": []
+  },
+  {
+    "file": "Pavement_116852.obj",
+    "bytes": 17369,
+    "vertices": 131,
+    "usemtl": []
+  },
+  {
+    "file": "headlight_196854.obj",
+    "bytes": 17320,
+    "vertices": 144,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_116914.obj",
+    "bytes": 17255,
+    "vertices": 134,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR8_116954.obj",
+    "bytes": 17223,
+    "vertices": 128,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL8_1_117021.obj",
+    "bytes": 17152,
+    "vertices": 128,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_8_117100.obj",
+    "bytes": 17152,
+    "vertices": 128,
+    "usemtl": []
+  },
+  {
+    "file": "Circle_116916.obj",
+    "bytes": 17139,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_9_117030.obj",
+    "bytes": 17112,
+    "vertices": 128,
+    "usemtl": []
+  },
+  {
+    "file": "tail_light_197436.obj",
+    "bytes": 17028,
+    "vertices": 120,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL13_116787.obj",
+    "bytes": 16855,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "Indicator_Lights_197148.obj",
+    "bytes": 16846,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR13_117084.obj",
+    "bytes": 16706,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "Markers10_116978.obj",
+    "bytes": 16685,
+    "vertices": 134,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR9_2_117019.obj",
+    "bytes": 16636,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR10_2_117038.obj",
+    "bytes": 16594,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "P3_Cox__G_Plane_81821.obj",
+    "bytes": 16592,
+    "vertices": 137,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_12_117079.obj",
+    "bytes": 16564,
+    "vertices": 122,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR7_2_116883.obj",
+    "bytes": 16519,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL7_3_116886.obj",
+    "bytes": 16499,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_11_116922.obj",
+    "bytes": 16494,
+    "vertices": 122,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL9_2_117088.obj",
+    "bytes": 16476,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL10_2_116842.obj",
+    "bytes": 16416,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder_197268.obj",
+    "bytes": 16387,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "back_red_light_196803.obj",
+    "bytes": 16303,
+    "vertices": 120,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL12_117054.obj",
+    "bytes": 16208,
+    "vertices": 120,
+    "usemtl": []
+  },
+  {
+    "file": "Body.002_197247.obj",
+    "bytes": 16200,
+    "vertices": 122,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_5_116906.obj",
+    "bytes": 16143,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR12_117087.obj",
+    "bytes": 16073,
+    "vertices": 120,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_10_117002.obj",
+    "bytes": 16068,
+    "vertices": 132,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_5_116801.obj",
+    "bytes": 15924,
+    "vertices": 136,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_Suspension_196708.obj",
+    "bytes": 15907,
+    "vertices": 127,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_Suspension_196659.obj",
+    "bytes": 15730,
+    "vertices": 127,
+    "usemtl": []
+  },
+  {
+    "file": "High_Beam_light_196758.obj",
+    "bytes": 15666,
+    "vertices": 112,
+    "usemtl": []
+  },
+  {
+    "file": "RoadMesh_116786.obj",
+    "bytes": 15653,
+    "vertices": 126,
+    "usemtl": []
+  },
+  {
+    "file": "red_light.001_197216.obj",
+    "bytes": 15602,
+    "vertices": 108,
+    "usemtl": []
+  },
+  {
+    "file": "back_red_light_196802.obj",
+    "bytes": 15562,
+    "vertices": 110,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_116987.obj",
+    "bytes": 15530,
+    "vertices": 116,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_116792.obj",
+    "bytes": 15524,
+    "vertices": 122,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_6_117097.obj",
+    "bytes": 15321,
+    "vertices": 116,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_8_117114.obj",
+    "bytes": 15321,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "RoadCut1_116827.obj",
+    "bytes": 15308,
+    "vertices": 114,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_8_117094.obj",
+    "bytes": 15287,
+    "vertices": 116,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_7_116800.obj",
+    "bytes": 15194,
+    "vertices": 112,
+    "usemtl": []
+  },
+  {
+    "file": "BackLight_W_197023.obj",
+    "bytes": 15177,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_5_116779.obj",
+    "bytes": 15123,
+    "vertices": 112,
+    "usemtl": []
+  },
+  {
+    "file": "ParkingLight_196744.obj",
+    "bytes": 14811,
+    "vertices": 108,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196906.obj",
+    "bytes": 14807,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "RedLight_196844.obj",
+    "bytes": 14733,
+    "vertices": 106,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder_197266.obj",
+    "bytes": 14594,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_Glass_197029.obj",
+    "bytes": 14409,
+    "vertices": 110,
+    "usemtl": []
+  },
+  {
+    "file": "RedLight_196840.obj",
+    "bytes": 14388,
+    "vertices": 102,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Windshield_196643.obj",
+    "bytes": 14235,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_2_116881.obj",
+    "bytes": 14221,
+    "vertices": 108,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_1_117091.obj",
+    "bytes": 14177,
+    "vertices": 108,
+    "usemtl": []
+  },
+  {
+    "file": "Markers6_3_117000.obj",
+    "bytes": 14160,
+    "vertices": 114,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_6_117034.obj",
+    "bytes": 14091,
+    "vertices": 114,
+    "usemtl": []
+  },
+  {
+    "file": "Side_Lights_196770.obj",
+    "bytes": 14076,
+    "vertices": 140,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_1_116789.obj",
+    "bytes": 14045,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "Spaceship_197065.obj",
+    "bytes": 14030,
+    "vertices": 134,
+    "usemtl": []
+  },
+  {
+    "file": "Windscreen_197075.obj",
+    "bytes": 13994,
+    "vertices": 122,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_3_116956.obj",
+    "bytes": 13940,
+    "vertices": 112,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_2_117063.obj",
+    "bytes": 13789,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Windows_197531.obj",
+    "bytes": 13753,
+    "vertices": 119,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196904.obj",
+    "bytes": 13747,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_116930.obj",
+    "bytes": 13733,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "front_light_197495.obj",
+    "bytes": 13695,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_10_116982.obj",
+    "bytes": 13679,
+    "vertices": 148,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_116854.obj",
+    "bytes": 13579,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_1070.obj",
+    "bytes": 13577,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "BrakeLights_Glass_196998.obj",
+    "bytes": 13550,
+    "vertices": 108,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_7_117060.obj",
+    "bytes": 13401,
+    "vertices": 128,
+    "usemtl": []
+  },
+  {
+    "file": "white_light_197250.obj",
+    "bytes": 13389,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_3_116959.obj",
+    "bytes": 13364,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_5_116780.obj",
+    "bytes": 13328,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_8_116911.obj",
+    "bytes": 13292,
+    "vertices": 112,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196899.obj",
+    "bytes": 13228,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_9_116867.obj",
+    "bytes": 13214,
+    "vertices": 112,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_7_117125.obj",
+    "bytes": 13211,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_7_116862.obj",
+    "bytes": 13197,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "Swing_FL_196879.obj",
+    "bytes": 13112,
+    "vertices": 106,
+    "usemtl": []
+  },
+  {
+    "file": "Windshield_197455.obj",
+    "bytes": 12994,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "headLight_196920.obj",
+    "bytes": 12797,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Circle_53955.obj",
+    "bytes": 12752,
+    "vertices": 108,
+    "usemtl": []
+  },
+  {
+    "file": "Single_Axle_headlight_197408.obj",
+    "bytes": 12716,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Circle.001_81826.obj",
+    "bytes": 12705,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_7_116994.obj",
+    "bytes": 12689,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_1_116890.obj",
+    "bytes": 12590,
+    "vertices": 102,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_2_197432.obj",
+    "bytes": 12577,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_2_197433.obj",
+    "bytes": 12516,
+    "vertices": 97,
+    "usemtl": []
+  },
+  {
+    "file": "pin_03_196642.obj",
+    "bytes": 12509,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "Wiper_197279.obj",
+    "bytes": 12459,
+    "vertices": 102,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL4_3_116887.obj",
+    "bytes": 12454,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR4_1_117115.obj",
+    "bytes": 12452,
+    "vertices": 95,
+    "usemtl": []
+  },
+  {
+    "file": "Wiper_197307.obj",
+    "bytes": 12442,
+    "vertices": 102,
+    "usemtl": []
+  },
+  {
+    "file": "pin_197439.obj",
+    "bytes": 12408,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "pin_02_196918.obj",
+    "bytes": 12390,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "pin_02-4_196759.obj",
+    "bytes": 12338,
+    "vertices": 154,
+    "usemtl": []
+  },
+  {
+    "file": "Break_Light_197391.obj",
+    "bytes": 12245,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Crane_holderRope_61462.obj",
+    "bytes": 12230,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FL1_197254.obj",
+    "bytes": 12173,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Bumper_196730.obj",
+    "bytes": 12129,
+    "vertices": 99,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_1_116992.obj",
+    "bytes": 12127,
+    "vertices": 92,
+    "usemtl": []
+  },
+  {
+    "file": "Suspension_FR1_197004.obj",
+    "bytes": 12126,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_3_116778.obj",
+    "bytes": 12124,
+    "vertices": 92,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR7_4_116980.obj",
+    "bytes": 12124,
+    "vertices": 92,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_3_117067.obj",
+    "bytes": 12095,
+    "vertices": 92,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_1_117006.obj",
+    "bytes": 11990,
+    "vertices": 92,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_10_117039.obj",
+    "bytes": 11980,
+    "vertices": 100,
+    "usemtl": []
+  },
+  {
+    "file": "back_light_197498.obj",
+    "bytes": 11960,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_12_116872.obj",
+    "bytes": 11907,
+    "vertices": 97,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_116790.obj",
+    "bytes": 11739,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_12_117076.obj",
+    "bytes": 11729,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_4_117070.obj",
+    "bytes": 11602,
+    "vertices": 88,
+    "usemtl": []
+  },
+  {
+    "file": "Cube001_116964.obj",
+    "bytes": 11564,
+    "vertices": 124,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_11_117017.obj",
+    "bytes": 11555,
+    "vertices": 88,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_116857.obj",
+    "bytes": 11542,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Back_RedLight.001_197224.obj",
+    "bytes": 11409,
+    "vertices": 94,
+    "usemtl": []
+  },
+  {
+    "file": "headLight_196919.obj",
+    "bytes": 11392,
+    "vertices": 82,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_8_117055.obj",
+    "bytes": 11355,
+    "vertices": 92,
+    "usemtl": []
+  },
+  {
+    "file": "Head_Light_197479.obj",
+    "bytes": 11265,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Markers15_116824.obj",
+    "bytes": 11237,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196893.obj",
+    "bytes": 11232,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_2_117081.obj",
+    "bytes": 11222,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_117027.obj",
+    "bytes": 11110,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_8_116946.obj",
+    "bytes": 11081,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "U004_72657.obj",
+    "bytes": 11057,
+    "vertices": 111,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_8_116871.obj",
+    "bytes": 11055,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "U2_53953.obj",
+    "bytes": 11053,
+    "vertices": 111,
+    "usemtl": []
+  },
+  {
+    "file": "High_BeamLight_196661.obj",
+    "bytes": 11009,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR3_6_116903.obj",
+    "bytes": 10930,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL3_6_116864.obj",
+    "bytes": 10892,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "Rock_116955.obj",
+    "bytes": 10892,
+    "vertices": 120,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_9_116935.obj",
+    "bytes": 10865,
+    "vertices": 106,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_1_116891.obj",
+    "bytes": 10793,
+    "vertices": 116,
+    "usemtl": []
+  },
+  {
+    "file": "HighBeem_197260.obj",
+    "bytes": 10788,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_7_117077.obj",
+    "bytes": 10758,
+    "vertices": 82,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.008_81801.obj",
+    "bytes": 10748,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_8_116797.obj",
+    "bytes": 10694,
+    "vertices": 82,
+    "usemtl": []
+  },
+  {
+    "file": "front_light_197496.obj",
+    "bytes": 10628,
+    "vertices": 74,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_Lights_196716.obj",
+    "bytes": 10619,
+    "vertices": 104,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL7_2_117098.obj",
+    "bytes": 10549,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "parkingLight_197387.obj",
+    "bytes": 10527,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_3_116968.obj",
+    "bytes": 10508,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_117066.obj",
+    "bytes": 10503,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_1_116998.obj",
+    "bytes": 10445,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "parkingLight_1079.obj",
+    "bytes": 10422,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_13_116928.obj",
+    "bytes": 10420,
+    "vertices": 87,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.001_197351.obj",
+    "bytes": 10372,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Object332_197098.obj",
+    "bytes": 10204,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "Markers7_2_116781.obj",
+    "bytes": 10194,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_13_116807.obj",
+    "bytes": 10173,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "Markers8_2_116905.obj",
+    "bytes": 10092,
+    "vertices": 82,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_3_116833.obj",
+    "bytes": 10069,
+    "vertices": 82,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_8_116927.obj",
+    "bytes": 9961,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196900.obj",
+    "bytes": 9820,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR9_117052.obj",
+    "bytes": 9796,
+    "vertices": 76,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL9_117003.obj",
+    "bytes": 9747,
+    "vertices": 76,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_3_117057.obj",
+    "bytes": 9705,
+    "vertices": 78,
+    "usemtl": []
+  },
+  {
+    "file": "Side_Parkinglights_197222.obj",
+    "bytes": 9610,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "High_beem_light_197248.obj",
+    "bytes": 9579,
+    "vertices": 70,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Right_Suspension_196670.obj",
+    "bytes": 9567,
+    "vertices": 78,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Left_Suspension_196699.obj",
+    "bytes": 9539,
+    "vertices": 78,
+    "usemtl": []
+  },
+  {
+    "file": "Interior_Lights_196715.obj",
+    "bytes": 9513,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_9_116989.obj",
+    "bytes": 9512,
+    "vertices": 76,
+    "usemtl": []
+  },
+  {
+    "file": "windows_inside_197107.obj",
+    "bytes": 9507,
+    "vertices": 96,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_6_117023.obj",
+    "bytes": 9465,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "SignalLeft_Glass_R_197223.obj",
+    "bytes": 9431,
+    "vertices": 73,
+    "usemtl": []
+  },
+  {
+    "file": "Markers14_116909.obj",
+    "bytes": 9426,
+    "vertices": 76,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_1_116879.obj",
+    "bytes": 9381,
+    "vertices": 77,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196897.obj",
+    "bytes": 9359,
+    "vertices": 70,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL9_1_116831.obj",
+    "bytes": 9357,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_5_116860.obj",
+    "bytes": 9326,
+    "vertices": 74,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR9_1_116915.obj",
+    "bytes": 9309,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Brake_197506.obj",
+    "bytes": 9156,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_2_116788.obj",
+    "bytes": 9105,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Brake_197015.obj",
+    "bytes": 9057,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "Markers8_1_117090.obj",
+    "bytes": 9039,
+    "vertices": 74,
+    "usemtl": []
+  },
+  {
+    "file": "White_196822.obj",
+    "bytes": 9008,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "Glass_197085.obj",
+    "bytes": 8963,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "High_Beam_light_196755.obj",
+    "bytes": 8942,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_81783.obj",
+    "bytes": 8909,
+    "vertices": 84,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_12_116850.obj",
+    "bytes": 8899,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "Parking_Light_196876.obj",
+    "bytes": 8875,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_116912.obj",
+    "bytes": 8857,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL10_116947.obj",
+    "bytes": 8825,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196892.obj",
+    "bytes": 8822,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_3_116921.obj",
+    "bytes": 8803,
+    "vertices": 70,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR10_1_116965.obj",
+    "bytes": 8796,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_2_116929.obj",
+    "bytes": 8791,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196891.obj",
+    "bytes": 8791,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "bus.017_196834.obj",
+    "bytes": 8750,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_9_117035.obj",
+    "bytes": 8709,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_2_197303.obj",
+    "bytes": 8664,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_196913.obj",
+    "bytes": 8660,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder_117009.obj",
+    "bytes": 8628,
+    "vertices": 88,
+    "usemtl": []
+  },
+  {
+    "file": "Markers6_4_116794.obj",
+    "bytes": 8613,
+    "vertices": 70,
+    "usemtl": []
+  },
+  {
+    "file": "Markers16_116888.obj",
+    "bytes": 8600,
+    "vertices": 70,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_Glass_197518.obj",
+    "bytes": 8555,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Window_197136.obj",
+    "bytes": 8541,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Side_Indicator_197524.obj",
+    "bytes": 8539,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_2_116840.obj",
+    "bytes": 8497,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Tail_Lights_196645.obj",
+    "bytes": 8491,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_2_1076.obj",
+    "bytes": 8483,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_1071.obj",
+    "bytes": 8479,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_2_117095.obj",
+    "bytes": 8454,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.001_72659.obj",
+    "bytes": 8374,
+    "vertices": 90,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Side_Indicator_197385.obj",
+    "bytes": 8364,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "Icosphere001_197012.obj",
+    "bytes": 8339,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "Object330_197082.obj",
+    "bytes": 8322,
+    "vertices": 99,
+    "usemtl": []
+  },
+  {
+    "file": "Icosphere_197198.obj",
+    "bytes": 8295,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196903.obj",
+    "bytes": 8284,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_Indicator_196984.obj",
+    "bytes": 8270,
+    "vertices": 63,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_5_117068.obj",
+    "bytes": 8240,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_9_116934.obj",
+    "bytes": 8223,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_6_117040.obj",
+    "bytes": 8215,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_6_116958.obj",
+    "bytes": 8203,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_117026.obj",
+    "bytes": 8111,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "Back_light_197038.obj",
+    "bytes": 8089,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_10_116810.obj",
+    "bytes": 8032,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR5_5_116813.obj",
+    "bytes": 8019,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "SignalRight_Glass_R_197257.obj",
+    "bytes": 8013,
+    "vertices": 61,
+    "usemtl": []
+  },
+  {
+    "file": "Markers6_1_116917.obj",
+    "bytes": 8011,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_Indicator_197000.obj",
+    "bytes": 7954,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "Markers8_117051.obj",
+    "bytes": 7947,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Cube.002_116923.obj",
+    "bytes": 7874,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR7_1_116785.obj",
+    "bytes": 7839,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR1_117119.obj",
+    "bytes": 7818,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_5_117104.obj",
+    "bytes": 7816,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_4_116823.obj",
+    "bytes": 7815,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL7_117123.obj",
+    "bytes": 7797,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196894.obj",
+    "bytes": 7784,
+    "vertices": 57,
+    "usemtl": []
+  },
+  {
+    "file": "Markers11_116990.obj",
+    "bytes": 7760,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_8_116865.obj",
+    "bytes": 7747,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL1_116893.obj",
+    "bytes": 7733,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "Markers9_2_117033.obj",
+    "bytes": 7692,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "Markers10_2_117069.obj",
+    "bytes": 7670,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_117029.obj",
+    "bytes": 7660,
+    "vertices": 81,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_116901.obj",
+    "bytes": 7630,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_117111.obj",
+    "bytes": 7630,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "Markers7_4_116876.obj",
+    "bytes": 7619,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "Markers13_116957.obj",
+    "bytes": 7608,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_2_197434.obj",
+    "bytes": 7605,
+    "vertices": 54,
+    "usemtl": []
+  },
+  {
+    "file": "Object334_197089.obj",
+    "bytes": 7604,
+    "vertices": 80,
+    "usemtl": []
+  },
+  {
+    "file": "High_Beam_light_196756.obj",
+    "bytes": 7597,
+    "vertices": 56,
+    "usemtl": []
+  },
+  {
+    "file": "DRL_light_196992.obj",
+    "bytes": 7505,
+    "vertices": 54,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Window_197096.obj",
+    "bytes": 7403,
+    "vertices": 64,
+    "usemtl": []
+  },
+  {
+    "file": "light___back_gear_197256.obj",
+    "bytes": 7402,
+    "vertices": 50,
+    "usemtl": []
+  },
+  {
+    "file": "DRL_light_196991.obj",
+    "bytes": 7301,
+    "vertices": 54,
+    "usemtl": []
+  },
+  {
+    "file": "Markers12_117022.obj",
+    "bytes": 7277,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "F_2_196827.obj",
+    "bytes": 7271,
+    "vertices": 62,
+    "usemtl": []
+  },
+  {
+    "file": "fogLight_196865.obj",
+    "bytes": 7246,
+    "vertices": 54,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_72656.obj",
+    "bytes": 7193,
+    "vertices": 78,
+    "usemtl": []
+  },
+  {
+    "file": "Object263_197099.obj",
+    "bytes": 7187,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "F2_197491.obj",
+    "bytes": 7164,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_9_117044.obj",
+    "bytes": 7085,
+    "vertices": 72,
+    "usemtl": []
+  },
+  {
+    "file": "F2_197490.obj",
+    "bytes": 7068,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "F3_196640.obj",
+    "bytes": 7004,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_4_117099.obj",
+    "bytes": 6999,
+    "vertices": 56,
+    "usemtl": []
+  },
+  {
+    "file": "Fan_01_196774.obj",
+    "bytes": 6998,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_10_117053.obj",
+    "bytes": 6997,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "F3_196639.obj",
+    "bytes": 6921,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "F_3_197445.obj",
+    "bytes": 6916,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "F_1_196929.obj",
+    "bytes": 6881,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_1_116798.obj",
+    "bytes": 6861,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_4_116949.obj",
+    "bytes": 6851,
+    "vertices": 78,
+    "usemtl": []
+  },
+  {
+    "file": "ReverseLight_Glass_196745.obj",
+    "bytes": 6844,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Fan_02.001_197040.obj",
+    "bytes": 6841,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "Fan_01.001_196914.obj",
+    "bytes": 6827,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "High_beem_196805.obj",
+    "bytes": 6813,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Fan_03.001_196771.obj",
+    "bytes": 6810,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "F1_197388.obj",
+    "bytes": 6783,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "Fan_03_197225.obj",
+    "bytes": 6766,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "F1_197389.obj",
+    "bytes": 6766,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "Fan_02_197297.obj",
+    "bytes": 6759,
+    "vertices": 58,
+    "usemtl": []
+  },
+  {
+    "file": "Divider_UShape_81779.obj",
+    "bytes": 6698,
+    "vertices": 69,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Brakelight_197203.obj",
+    "bytes": 6684,
+    "vertices": 45,
+    "usemtl": []
+  },
+  {
+    "file": "Divider_UShape180_81817.obj",
+    "bytes": 6678,
+    "vertices": 69,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Brakelight_196739.obj",
+    "bytes": 6632,
+    "vertices": 45,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_2_117121.obj",
+    "bytes": 6579,
+    "vertices": 54,
+    "usemtl": []
+  },
+  {
+    "file": "RedLight_196839.obj",
+    "bytes": 6527,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "headLight_196921.obj",
+    "bytes": 6526,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Window_197151.obj",
+    "bytes": 6516,
+    "vertices": 56,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_11_116924.obj",
+    "bytes": 6501,
+    "vertices": 54,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_3_116820.obj",
+    "bytes": 6471,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.002_81820.obj",
+    "bytes": 6456,
+    "vertices": 56,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_1_117064.obj",
+    "bytes": 6419,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.003_81777.obj",
+    "bytes": 6417,
+    "vertices": 56,
+    "usemtl": []
+  },
+  {
+    "file": "light___headlights_196953.obj",
+    "bytes": 6393,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "Plane_81796.obj",
+    "bytes": 6374,
+    "vertices": 68,
+    "usemtl": []
+  },
+  {
+    "file": "High_BeamLight_196660.obj",
+    "bytes": 6313,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL5_8_116986.obj",
+    "bytes": 6302,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "SignalRight_Glass_197214.obj",
+    "bytes": 6290,
+    "vertices": 45,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR6_1_117092.obj",
+    "bytes": 6285,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_7_116962.obj",
+    "bytes": 6277,
+    "vertices": 51,
+    "usemtl": []
+  },
+  {
+    "file": "SignalLeft_Glass_197005.obj",
+    "bytes": 6265,
+    "vertices": 45,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_4_117122.obj",
+    "bytes": 6251,
+    "vertices": 50,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Light_197263.obj",
+    "bytes": 6244,
+    "vertices": 46,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL6_1_116856.obj",
+    "bytes": 6224,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_4_117082.obj",
+    "bytes": 6220,
+    "vertices": 66,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Window_197122.obj",
+    "bytes": 6077,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_8_116812.obj",
+    "bytes": 6073,
+    "vertices": 50,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.001_81814.obj",
+    "bytes": 6004,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Light_197264.obj",
+    "bytes": 5999,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "backLight.001_196837.obj",
+    "bytes": 5984,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "Revarse_Light_197459.obj",
+    "bytes": 5858,
+    "vertices": 43,
+    "usemtl": []
+  },
+  {
+    "file": "Markers4_116988.obj",
+    "bytes": 5833,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "Divider_UShape_116818.obj",
+    "bytes": 5826,
+    "vertices": 53,
+    "usemtl": []
+  },
+  {
+    "file": "Divider_UShape180_117059.obj",
+    "bytes": 5818,
+    "vertices": 53,
+    "usemtl": []
+  },
+  {
+    "file": "backLight_197255.obj",
+    "bytes": 5817,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "fogLight_196864.obj",
+    "bytes": 5730,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196895.obj",
+    "bytes": 5729,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_2_117037.obj",
+    "bytes": 5689,
+    "vertices": 46,
+    "usemtl": []
+  },
+  {
+    "file": "BridgeSmallPillar_72658.obj",
+    "bytes": 5674,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_116963.obj",
+    "bytes": 5669,
+    "vertices": 46,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_5_116806.obj",
+    "bytes": 5644,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "R_red_light_196940.obj",
+    "bytes": 5599,
+    "vertices": 41,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_14_117024.obj",
+    "bytes": 5587,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "head_light_197323.obj",
+    "bytes": 5542,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "L_red_light_197209.obj",
+    "bytes": 5512,
+    "vertices": 41,
+    "usemtl": []
+  },
+  {
+    "file": "Box1393_197121.obj",
+    "bytes": 5419,
+    "vertices": 76,
+    "usemtl": []
+  },
+  {
+    "file": "Box1394_197074.obj",
+    "bytes": 5419,
+    "vertices": 76,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_5_116819.obj",
+    "bytes": 5375,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "ReverseLight_197396.obj",
+    "bytes": 5370,
+    "vertices": 40,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_6_116940.obj",
+    "bytes": 5364,
+    "vertices": 56,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_8_117013.obj",
+    "bytes": 5316,
+    "vertices": 52,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.001_117050.obj",
+    "bytes": 5249,
+    "vertices": 60,
+    "usemtl": []
+  },
+  {
+    "file": "HighBeem_197259.obj",
+    "bytes": 5243,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Indicator_196809.obj",
+    "bytes": 5206,
+    "vertices": 36,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Indicator_197442.obj",
+    "bytes": 5169,
+    "vertices": 36,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_7_117089.obj",
+    "bytes": 5143,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Headlight_196962.obj",
+    "bytes": 5097,
+    "vertices": 37,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR2_3_117103.obj",
+    "bytes": 5055,
+    "vertices": 40,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Headlight_197321.obj",
+    "bytes": 5052,
+    "vertices": 37,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_116848.obj",
+    "bytes": 5031,
+    "vertices": 50,
+    "usemtl": []
+  },
+  {
+    "file": "Markers3_6_116920.obj",
+    "bytes": 5022,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_7_116799.obj",
+    "bytes": 4976,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "Markers7_3_116869.obj",
+    "bytes": 4964,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "fog_light_196698.obj",
+    "bytes": 4937,
+    "vertices": 40,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_3_117010.obj",
+    "bytes": 4872,
+    "vertices": 40,
+    "usemtl": []
+  },
+  {
+    "file": "Body.005_197190.obj",
+    "bytes": 4850,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_1_116942.obj",
+    "bytes": 4812,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "Body.003_196989.obj",
+    "bytes": 4799,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "Windshield_197456.obj",
+    "bytes": 4795,
+    "vertices": 42,
+    "usemtl": []
+  },
+  {
+    "file": "Hazerd_Light_197399.obj",
+    "bytes": 4723,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_9_116878.obj",
+    "bytes": 4630,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-2410478_117183.obj",
+    "bytes": 4624,
+    "vertices": 40,
+    "usemtl": []
+  },
+  {
+    "file": "Object259_197083.obj",
+    "bytes": 4588,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-2410782_117281.obj",
+    "bytes": 4517,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "Markers9_116941.obj",
+    "bytes": 4515,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-767034_117203.obj",
+    "bytes": 4515,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-219468_117205.obj",
+    "bytes": 4515,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-766632_117245.obj",
+    "bytes": 4515,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-66344_117217.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-70630_117248.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-87664_117283.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-66744_117226.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-78636_117227.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-49152_117240.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-83272_117262.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-71056_117273.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-49552_117275.obj",
+    "bytes": 4513,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "Yellow_L.001_197477.obj",
+    "bytes": 4508,
+    "vertices": 33,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_9_116907.obj",
+    "bytes": 4473,
+    "vertices": 45,
+    "usemtl": []
+  },
+  {
+    "file": "BreakLightMain_196994.obj",
+    "bytes": 4453,
+    "vertices": 32,
+    "usemtl": []
+  },
+  {
+    "file": "Tail_Lights_196646.obj",
+    "bytes": 4421,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Parklights_197281.obj",
+    "bytes": 4374,
+    "vertices": 48,
+    "usemtl": []
+  },
+  {
+    "file": "SCutR0_12_117032.obj",
+    "bytes": 4354,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "BackLight_196967.obj",
+    "bytes": 4350,
+    "vertices": 32,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL2_1_116991.obj",
+    "bytes": 4308,
+    "vertices": 35,
+    "usemtl": []
+  },
+  {
+    "file": "SCutL0_9_116830.obj",
+    "bytes": 4302,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "bus_mesh.005_197449.obj",
+    "bytes": 4280,
+    "vertices": 32,
+    "usemtl": []
+  },
+  {
+    "file": "Markers9_1_116948.obj",
+    "bytes": 4274,
+    "vertices": 36,
+    "usemtl": []
+  },
+  {
+    "file": "Fog_Light_196683.obj",
+    "bytes": 4236,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_1_116970.obj",
+    "bytes": 4222,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "backlight_197276.obj",
+    "bytes": 4150,
+    "vertices": 31,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_2_117101.obj",
+    "bytes": 4149,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_7_116838.obj",
+    "bytes": 4142,
+    "vertices": 39,
+    "usemtl": []
+  },
+  {
+    "file": "Markers10_1_117043.obj",
+    "bytes": 4030,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "Crane_Hook_61464.obj",
+    "bytes": 4028,
+    "vertices": 44,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_117065.obj",
+    "bytes": 3951,
+    "vertices": 32,
+    "usemtl": []
+  },
+  {
+    "file": "ParkingLight_196743.obj",
+    "bytes": 3950,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Back_Light_196675.obj",
+    "bytes": 3917,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_10_116829.obj",
+    "bytes": 3790,
+    "vertices": 32,
+    "usemtl": []
+  },
+  {
+    "file": "BackLight_196968.obj",
+    "bytes": 3752,
+    "vertices": 28,
+    "usemtl": []
+  },
+  {
+    "file": "P2_Cox_G_Plane_81809.obj",
+    "bytes": 3742,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Brake_Lights_197161.obj",
+    "bytes": 3725,
+    "vertices": 38,
+    "usemtl": []
+  },
+  {
+    "file": "Markers5_7_116808.obj",
+    "bytes": 3714,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Back_WhiteLight.001_196881.obj",
+    "bytes": 3712,
+    "vertices": 32,
+    "usemtl": []
+  },
+  {
+    "file": "Markers1_116793.obj",
+    "bytes": 3636,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Markers7_1_116919.obj",
+    "bytes": 3629,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Indicator_196810.obj",
+    "bytes": 3538,
+    "vertices": 25,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Indicator_197443.obj",
+    "bytes": 3495,
+    "vertices": 25,
+    "usemtl": []
+  },
+  {
+    "file": "Parking_Light_196875.obj",
+    "bytes": 3226,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "back_light_197499.obj",
+    "bytes": 3192,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_1066.obj",
+    "bytes": 3181,
+    "vertices": 36,
+    "usemtl": []
+  },
+  {
+    "file": "Cylinder_197267.obj",
+    "bytes": 3140,
+    "vertices": 30,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_5_116814.obj",
+    "bytes": 3006,
+    "vertices": 31,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_1_116880.obj",
+    "bytes": 2985,
+    "vertices": 34,
+    "usemtl": []
+  },
+  {
+    "file": "Markers6_116960.obj",
+    "bytes": 2911,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Divider_MID_81770.obj",
+    "bytes": 2882,
+    "vertices": 36,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Right_Window_197265.obj",
+    "bytes": 2845,
+    "vertices": 21,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Left_Window_197435.obj",
+    "bytes": 2828,
+    "vertices": 21,
+    "usemtl": []
+  },
+  {
+    "file": "back_gear_197226.obj",
+    "bytes": 2781,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "red_R_197428.obj",
+    "bytes": 2665,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "red_L_196804.obj",
+    "bytes": 2621,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_11_116971.obj",
+    "bytes": 2609,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "BackLightWhite_197469.obj",
+    "bytes": 2607,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.005_81772.obj",
+    "bytes": 2606,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "BackLight_196969.obj",
+    "bytes": 2588,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Divider_MID_116784.obj",
+    "bytes": 2584,
+    "vertices": 28,
+    "usemtl": []
+  },
+  {
+    "file": "Road5_Inter4_TiledExt_116967.obj",
+    "bytes": 2555,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "glass_197091.obj",
+    "bytes": 2550,
+    "vertices": 28,
+    "usemtl": []
+  },
+  {
+    "file": "B_red_light_196818.obj",
+    "bytes": 2546,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Road13_Inter11_TiledExt_117014.obj",
+    "bytes": 2462,
+    "vertices": 23,
+    "usemtl": []
+  },
+  {
+    "file": "Road1_Inter3_TiledExt_116802.obj",
+    "bytes": 2454,
+    "vertices": 23,
+    "usemtl": []
+  },
+  {
+    "file": "Road6_Inter5_TiledExt_116939.obj",
+    "bytes": 2435,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.001_81813.obj",
+    "bytes": 2422,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Road14_Inter11_TiledExt_116973.obj",
+    "bytes": 2417,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road4_Inter4_TiledExt_116835.obj",
+    "bytes": 2411,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road6_Inter6_TiledExt_117102.obj",
+    "bytes": 2407,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road4_Inter5_TiledExt_116875.obj",
+    "bytes": 2371,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road12_Inter9_TiledExt_116777.obj",
+    "bytes": 2365,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road13_Inter10_TiledExt_116898.obj",
+    "bytes": 2356,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road8_Inter7_TiledExt_116943.obj",
+    "bytes": 2355,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Road7_Inter6_TiledExt_116937.obj",
+    "bytes": 2352,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Object329_197060.obj",
+    "bytes": 2347,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Road9_Inter7_TiledExt_117078.obj",
+    "bytes": 2345,
+    "vertices": 21,
+    "usemtl": []
+  },
+  {
+    "file": "Road2_Inter2_TiledExt_116834.obj",
+    "bytes": 2344,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Cube001_197210.obj",
+    "bytes": 2318,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.001_72660.obj",
+    "bytes": 2303,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Markers2_2_116904.obj",
+    "bytes": 2299,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_196799.obj",
+    "bytes": 2297,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "R_yellow_light_196656.obj",
+    "bytes": 2248,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Cube_116849.obj",
+    "bytes": 2222,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "L_yellow_light_197035.obj",
+    "bytes": 2217,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Windshield_197458.obj",
+    "bytes": 2187,
+    "vertices": 17,
+    "usemtl": []
+  },
+  {
+    "file": "Markers0_8_116995.obj",
+    "bytes": 2152,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "back_white_light_196980.obj",
+    "bytes": 2112,
+    "vertices": 16,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_196911.obj",
+    "bytes": 2092,
+    "vertices": 16,
+    "usemtl": []
+  },
+  {
+    "file": "Road3_Inter1_TiledExt_117036.obj",
+    "bytes": 2066,
+    "vertices": 19,
+    "usemtl": []
+  },
+  {
+    "file": "Box0018_72652.obj",
+    "bytes": 2063,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Road15_Inter12_StretchExt_116977.obj",
+    "bytes": 2053,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "purple_light_197253.obj",
+    "bytes": 1984,
+    "vertices": 15,
+    "usemtl": []
+  },
+  {
+    "file": "Object310_197077.obj",
+    "bytes": 1978,
+    "vertices": 26,
+    "usemtl": []
+  },
+  {
+    "file": "7SB1_53946.obj",
+    "bytes": 1864,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Road14_Inter13_TiledExt_117031.obj",
+    "bytes": 1858,
+    "vertices": 17,
+    "usemtl": []
+  },
+  {
+    "file": "Object338_197106.obj",
+    "bytes": 1824,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Object331_197126.obj",
+    "bytes": 1824,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "disk4_197134.obj",
+    "bytes": 1817,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "disk3_197154.obj",
+    "bytes": 1815,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Object337_197153.obj",
+    "bytes": 1807,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "P6_Cox_G_Plane_81776.obj",
+    "bytes": 1804,
+    "vertices": 16,
+    "usemtl": []
+  },
+  {
+    "file": "Object336_197133.obj",
+    "bytes": 1803,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Object339_197113.obj",
+    "bytes": 1799,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "disk2_197158.obj",
+    "bytes": 1798,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "disc1_197168.obj",
+    "bytes": 1798,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Brakelight_197202.obj",
+    "bytes": 1783,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Brakelight_196738.obj",
+    "bytes": 1781,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Object335_197125.obj",
+    "bytes": 1780,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Brake_Light_196825.obj",
+    "bytes": 1777,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Indicator_197441.obj",
+    "bytes": 1775,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Taillight_197412.obj",
+    "bytes": 1771,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Brake_Light_196641.obj",
+    "bytes": 1768,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Indicator_196808.obj",
+    "bytes": 1766,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Taillight_196866.obj",
+    "bytes": 1765,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Box008_53962.obj",
+    "bytes": 1762,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-20342_81837.obj",
+    "bytes": 1752,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "pb_Mesh-17990_81882.obj",
+    "bytes": 1752,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "Box007_53964.obj",
+    "bytes": 1750,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Box001_53969.obj",
+    "bytes": 1750,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Box003_53959.obj",
+    "bytes": 1748,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Right_Indicator_196999.obj",
+    "bytes": 1748,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Box002_53954.obj",
+    "bytes": 1746,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Box006_53966.obj",
+    "bytes": 1746,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "High_Beam_light_196757.obj",
+    "bytes": 1745,
+    "vertices": 16,
+    "usemtl": []
+  },
+  {
+    "file": "Object336_197097.obj",
+    "bytes": 1741,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Box004_53949.obj",
+    "bytes": 1738,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Front_Left_Indicator_196983.obj",
+    "bytes": 1730,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Object337_197132.obj",
+    "bytes": 1717,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Object338_197145.obj",
+    "bytes": 1695,
+    "vertices": 18,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Headlight_196963.obj",
+    "bytes": 1646,
+    "vertices": 12,
+    "usemtl": []
+  },
+  {
+    "file": "Box1395_197127.obj",
+    "bytes": 1642,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Box1396_197115.obj",
+    "bytes": 1634,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Headlight_197322.obj",
+    "bytes": 1625,
+    "vertices": 12,
+    "usemtl": []
+  },
+  {
+    "file": "HeadLight_196901.obj",
+    "bytes": 1614,
+    "vertices": 16,
+    "usemtl": []
+  },
+  {
+    "file": "HighBeemLight_197414.obj",
+    "bytes": 1568,
+    "vertices": 12,
+    "usemtl": []
+  },
+  {
+    "file": "High_Beam_Light_196647.obj",
+    "bytes": 1554,
+    "vertices": 12,
+    "usemtl": []
+  },
+  {
+    "file": "Object333_197081.obj",
+    "bytes": 1546,
+    "vertices": 20,
+    "usemtl": []
+  },
+  {
+    "file": "Box1492_197090.obj",
+    "bytes": 1532,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Box1483_197086.obj",
+    "bytes": 1520,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Road12_Inter10_TiledExt_117016.obj",
+    "bytes": 1483,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "Road3_Inter2_TiledExt_116952.obj",
+    "bytes": 1480,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "Road11_Inter9_TiledExt_116826.obj",
+    "bytes": 1471,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "Road11_Inter9_TiledExt_116825.obj",
+    "bytes": 1464,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "Road2_Inter3_TiledExt_116795.obj",
+    "bytes": 1461,
+    "vertices": 14,
+    "usemtl": []
+  },
+  {
+    "file": "Box_196877.obj",
+    "bytes": 1404,
+    "vertices": 24,
+    "usemtl": []
+  },
+  {
+    "file": "Road16_Inter12_TiledExt_117046.obj",
+    "bytes": 1362,
+    "vertices": 13,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.007_117080.obj",
+    "bytes": 1174,
+    "vertices": 16,
+    "usemtl": []
+  },
+  {
+    "file": "Road4_Inter1_TiledExt_116926.obj",
+    "bytes": 1162,
+    "vertices": 11,
+    "usemtl": []
+  },
+  {
+    "file": "Road11_Inter9_StretchExt_117073.obj",
+    "bytes": 1129,
+    "vertices": 12,
+    "usemtl": []
+  },
+  {
+    "file": "HighbeamLight.001_196765.obj",
+    "bytes": 1042,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight.001_197252.obj",
+    "bytes": 1030,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "FogLight_196912.obj",
+    "bytes": 1020,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "back_extra_light_196742.obj",
+    "bytes": 1010,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "LaserBolt_197071.obj",
+    "bytes": 978,
+    "vertices": 22,
+    "usemtl": []
+  },
+  {
+    "file": "Object001_196873.obj",
+    "bytes": 973,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "P1_Cox__G_Plane_81794.obj",
+    "bytes": 939,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Sidemarkers_197103.obj",
+    "bytes": 775,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree007_117071.obj",
+    "bytes": 745,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree009_117129.obj",
+    "bytes": 735,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree003_53945.obj",
+    "bytes": 733,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree005_116938.obj",
+    "bytes": 733,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree001_116993.obj",
+    "bytes": 733,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree003_116776.obj",
+    "bytes": 727,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree004_53952.obj",
+    "bytes": 725,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree006_53958.obj",
+    "bytes": 725,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree007_60276.obj",
+    "bytes": 725,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree004_116885.obj",
+    "bytes": 725,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree006_116950.obj",
+    "bytes": 725,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Tree002_117011.obj",
+    "bytes": 725,
+    "vertices": 8,
+    "usemtl": []
+  },
+  {
+    "file": "Rear_Windshield_196644.obj",
+    "bytes": 722,
+    "vertices": 6,
+    "usemtl": []
+  },
+  {
+    "file": "P7_Cox_G_Plane_81816.obj",
+    "bytes": 671,
+    "vertices": 6,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_RPM_197481.obj",
+    "bytes": 540,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_KM_197327.obj",
+    "bytes": 535,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Right_Reverse_196649.obj",
+    "bytes": 533,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Left_Reverse_197272.obj",
+    "bytes": 527,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_Fuel_196668.obj",
+    "bytes": 519,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Needle_Heat_197315.obj",
+    "bytes": 518,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "RoadConnectionBase_116897.obj",
+    "bytes": 507,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "RoadConnectionBase_1_116877.obj",
+    "bytes": 501,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Mustard_crop_81793.obj",
+    "bytes": 350,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Plane.004_81822.obj",
+    "bytes": 346,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Plane_116945.obj",
+    "bytes": 342,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "CenterMarkers_1_116985.obj",
+    "bytes": 294,
+    "vertices": 4,
+    "usemtl": []
+  },
+  {
+    "file": "Plane001_53970.obj",
+    "bytes": 248,
+    "vertices": 4,
+    "usemtl": []
+  }
+]

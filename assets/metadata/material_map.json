@@ -1,0 +1,7880 @@
+[
+  {
+    "material": "Prompt-Regular SDF Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 3,
+        "tex_name": "Scan (202652118163605)"
+      }
+    }
+  },
+  {
+    "material": "Interior",
+    "textures": {}
+  },
+  {
+    "material": "Coconut Tree",
+    "textures": {
+      "_MainTex": {
+        "path_id": 51,
+        "tex_name": "Scan (202426192120502)"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_001",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 749,
+        "tex_name": "Orange Skin 1"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_003",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 642,
+        "tex_name": "Paint"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_003",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 889,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_006",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 783,
+        "tex_name": "Shamoli"
+      }
+    }
+  },
+  {
+    "material": "Base 2_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 293,
+        "tex_name": "Base 1"
+      }
+    }
+  },
+  {
+    "material": "Glass 4_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 755,
+        "tex_name": "glass"
+      }
+    }
+  },
+  {
+    "material": "Light 4",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 293,
+        "tex_name": "Base 1"
+      },
+      "_MainTex": {
+        "path_id": 293,
+        "tex_name": "Base 1"
+      }
+    }
+  },
+  {
+    "material": "Light 5",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 293,
+        "tex_name": "Base 1"
+      },
+      "_MainTex": {
+        "path_id": 293,
+        "tex_name": "Base 1"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 2_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 755,
+        "tex_name": "glass"
+      },
+      "_WipeTex": {
+        "path_id": 750,
+        "tex_name": "OrrangeRain"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 582,
+        "tex_name": "Skin2"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_004",
+    "textures": {
+      "_DirtTexture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 582,
+        "tex_name": "Skin2"
+      }
+    }
+  },
+  {
+    "material": "Skin Multi",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 906,
+        "tex_name": "Skin1"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_009",
+    "textures": {
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 930,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "01 1_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 75,
+        "tex_name": "Mixed"
+      },
+      "_OcclusionMap": {
+        "path_id": 75,
+        "tex_name": "Mixed"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_010",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 799,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "01_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 151,
+        "tex_name": "Mosque (1) 1"
+      }
+    }
+  },
+  {
+    "material": "01_MB_008",
+    "textures": {
+      "_MainTex": {
+        "path_id": 214,
+        "tex_name": "Classic"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_011",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 878,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_012",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 740,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "01_MB_015",
+    "textures": {
+      "_MainTex": {
+        "path_id": 343,
+        "tex_name": "Godown_DefaultMaterial_A"
+      }
+    }
+  },
+  {
+    "material": "Floor_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 153,
+        "tex_name": "Scan (202398163649227)"
+      }
+    }
+  },
+  {
+    "material": "Wall_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 59,
+        "tex_name": "Red"
+      }
+    }
+  },
+  {
+    "material": "garden_text",
+    "textures": {
+      "_MainTex": {
+        "path_id": 35,
+        "tex_name": "PicsArt_10-05-02.05.35"
+      }
+    }
+  },
+  {
+    "material": "M_Tree_Leaf",
+    "textures": {
+      "_MainTex": {
+        "path_id": 296,
+        "tex_name": "M_1_Leaf_filled"
+      },
+      "_OcclusionMap": {
+        "path_id": 296,
+        "tex_name": "M_1_Leaf_filled"
+      }
+    }
+  },
+  {
+    "material": "M_Tree_Trunk",
+    "textures": {
+      "_MainTex": {
+        "path_id": 342,
+        "tex_name": "M_1_Trunk"
+      }
+    }
+  },
+  {
+    "material": "Tree_Leaf",
+    "textures": {
+      "_MainTex": {
+        "path_id": 92,
+        "tex_name": "Grass_Soil_BaseColor"
+      },
+      "_OcclusionMap": {
+        "path_id": 92,
+        "tex_name": "Grass_Soil_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "Tree_Trunk",
+    "textures": {
+      "_MainTex": {
+        "path_id": 307,
+        "tex_name": "M_2_Trunk"
+      }
+    }
+  },
+  {
+    "material": "RCC_Sky",
+    "textures": {
+      "_BackTex": {
+        "path_id": 297,
+        "tex_name": "SkySunny03Back"
+      },
+      "_DownTex": {
+        "path_id": 93,
+        "tex_name": "2"
+      },
+      "_FrontTex": {
+        "path_id": 139,
+        "tex_name": "FloorsRegular"
+      },
+      "_LeftTex": {
+        "path_id": 43,
+        "tex_name": "Dark Road 2"
+      },
+      "_RightTex": {
+        "path_id": 68,
+        "tex_name": "bridge texture"
+      },
+      "_UpTex": {
+        "path_id": 243,
+        "tex_name": "SkySunny03Up"
+      }
+    }
+  },
+  {
+    "material": "Prompt-Bold SDF Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "HighPoly_dashboard",
+    "textures": {
+      "_MainTex": {
+        "path_id": 836,
+        "tex_name": "HighPoly_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Leaf 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 57,
+        "tex_name": "Scan (202449232055922)"
+      }
+    }
+  },
+  {
+    "material": "Leaf 7",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "Bus",
+    "textures": {
+      "_MainTex": {
+        "path_id": 69,
+        "tex_name": "M_10_Center"
+      }
+    }
+  },
+  {
+    "material": "glow1_ADD",
+    "textures": {
+      "_MainTex": {
+        "path_id": 66,
+        "tex_name": "TentTexture"
+      }
+    }
+  },
+  {
+    "material": "gradient_vertical_ADD",
+    "textures": {
+      "_MainTex": {
+        "path_id": 74,
+        "tex_name": "IMG_2553"
+      }
+    }
+  },
+  {
+    "material": "ring_nofade_ADD 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 48,
+        "tex_name": "Dokan 2 _Text"
+      }
+    }
+  },
+  {
+    "material": "01_MB_016",
+    "textures": {
+      "_MainTex": {
+        "path_id": 88,
+        "tex_name": "texture"
+      }
+    }
+  },
+  {
+    "material": "Latest Buildings_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 91,
+        "tex_name": "ground 5_NORM"
+      }
+    }
+  },
+  {
+    "material": "l building 3",
+    "textures": {
+      "_MainTex": {
+        "path_id": 53,
+        "tex_name": "SplatAlpha 0"
+      }
+    }
+  },
+  {
+    "material": "Latest Tree_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 85,
+        "tex_name": "Scan (202449232054488)"
+      }
+    }
+  },
+  {
+    "material": "Dokan 2_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 33,
+        "tex_name": "FloorsRegular"
+      }
+    }
+  },
+  {
+    "material": "Shop Banner",
+    "textures": {
+      "_MainTex": {
+        "path_id": 45,
+        "tex_name": "GroundAtlas01"
+      }
+    }
+  },
+  {
+    "material": "1 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 77,
+        "tex_name": "g1"
+      }
+    }
+  },
+  {
+    "material": "1 3",
+    "textures": {
+      "_MainTex": {
+        "path_id": 65,
+        "tex_name": "bord"
+      }
+    }
+  },
+  {
+    "material": "1 7",
+    "textures": {
+      "_MainTex": {
+        "path_id": 92,
+        "tex_name": "Grass_Soil_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "Dress 2_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 32,
+        "tex_name": "Scan (202371901419733)"
+      }
+    }
+  },
+  {
+    "material": "Skybox_Daytime_Mat",
+    "textures": {
+      "_Tex": {
+        "path_id": 2292,
+        "tex_name": ""
+      }
+    }
+  },
+  {
+    "material": "TrainRoad",
+    "textures": {
+      "_MainTex": {
+        "path_id": 76,
+        "tex_name": "08"
+      }
+    }
+  },
+  {
+    "material": "Tree_Mat 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 59,
+        "tex_name": "Red"
+      }
+    }
+  },
+  {
+    "material": "Latest Tree_Mat 1_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 61,
+        "tex_name": "Boundary wall"
+      }
+    }
+  },
+  {
+    "material": "RainMat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 47,
+        "tex_name": "Tower"
+      }
+    }
+  },
+  {
+    "material": "Broetown Signature SDF Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 95,
+        "tex_name": "OIP (7)"
+      }
+    }
+  },
+  {
+    "material": "01_MB_009",
+    "textures": {
+      "_MainTex": {
+        "path_id": 49,
+        "tex_name": "LZD_2_tex_rain"
+      }
+    }
+  },
+  {
+    "material": "01 1_MB_008",
+    "textures": {
+      "_MainTex": {
+        "path_id": 17,
+        "tex_name": "Scan (2026521181618985)"
+      }
+    }
+  },
+  {
+    "material": "01 2_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "01 3_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 10,
+        "tex_name": "Lightmap-0_comp_light"
+      }
+    }
+  },
+  {
+    "material": "01 4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 27,
+        "tex_name": "Scan (202652118163489)"
+      }
+    }
+  },
+  {
+    "material": "01_MB_021",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 65,
+        "tex_name": "bord"
+      },
+      "_MainTex": {
+        "path_id": 46,
+        "tex_name": "aerial_rocks_04_diff_4k"
+      }
+    }
+  },
+  {
+    "material": "01_MB_022",
+    "textures": {
+      "_MainTex": {
+        "path_id": 75,
+        "tex_name": "Mixed"
+      }
+    }
+  },
+  {
+    "material": "Flower",
+    "textures": {
+      "_MainTex": {
+        "path_id": 40,
+        "tex_name": "RoadBlock"
+      }
+    }
+  },
+  {
+    "material": "CraneMaterial",
+    "textures": {
+      "_MainTex": {
+        "path_id": 64,
+        "tex_name": "hill"
+      }
+    }
+  },
+  {
+    "material": "LampGlow",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 77,
+        "tex_name": "g1"
+      },
+      "_MainTex": {
+        "path_id": 45,
+        "tex_name": "GroundAtlas01"
+      }
+    }
+  },
+  {
+    "material": "Cloud_Mat_MB_001",
+    "textures": {
+      "_BackTex": {
+        "path_id": 80,
+        "tex_name": "Vanga road"
+      },
+      "_DownTex": {
+        "path_id": 54,
+        "tex_name": "SplatAlpha 4"
+      },
+      "_FrontTex": {
+        "path_id": 22,
+        "tex_name": "Scan (2026521181636285)"
+      },
+      "_LeftTex": {
+        "path_id": 70,
+        "tex_name": "M_10_Leaf_filled"
+      },
+      "_RightTex": {
+        "path_id": 71,
+        "tex_name": "stone_02_grey"
+      },
+      "_UpTex": {
+        "path_id": 47,
+        "tex_name": "Tower"
+      }
+    }
+  },
+  {
+    "material": "Night_Mat",
+    "textures": {
+      "_BackTex": {
+        "path_id": 80,
+        "tex_name": "Vanga road"
+      },
+      "_DownTex": {
+        "path_id": 54,
+        "tex_name": "SplatAlpha 4"
+      },
+      "_FrontTex": {
+        "path_id": 22,
+        "tex_name": "Scan (2026521181636285)"
+      },
+      "_LeftTex": {
+        "path_id": 70,
+        "tex_name": "M_10_Leaf_filled"
+      },
+      "_RightTex": {
+        "path_id": 71,
+        "tex_name": "stone_02_grey"
+      },
+      "_UpTex": {
+        "path_id": 47,
+        "tex_name": "Tower"
+      }
+    }
+  },
+  {
+    "material": "Dynamic_Mat",
+    "textures": {
+      "_BackTex": {
+        "path_id": 24,
+        "tex_name": "Scan (202652118161375)"
+      },
+      "_DownTex": {
+        "path_id": 56,
+        "tex_name": "water lily texsture"
+      },
+      "_FrontTex": {
+        "path_id": 74,
+        "tex_name": "IMG_2553"
+      },
+      "_LeftTex": {
+        "path_id": 72,
+        "tex_name": "ground 5"
+      },
+      "_RightTex": {
+        "path_id": 27,
+        "tex_name": "Scan (202652118163489)"
+      },
+      "_UpTex": {
+        "path_id": 65,
+        "tex_name": "bord"
+      }
+    }
+  },
+  {
+    "material": "Static_Mat",
+    "textures": {
+      "_BackTex": {
+        "path_id": 24,
+        "tex_name": "Scan (202652118161375)"
+      },
+      "_DownTex": {
+        "path_id": 56,
+        "tex_name": "water lily texsture"
+      },
+      "_FrontTex": {
+        "path_id": 74,
+        "tex_name": "IMG_2553"
+      },
+      "_LeftTex": {
+        "path_id": 72,
+        "tex_name": "ground 5"
+      },
+      "_RightTex": {
+        "path_id": 27,
+        "tex_name": "Scan (202652118163489)"
+      },
+      "_UpTex": {
+        "path_id": 65,
+        "tex_name": "bord"
+      }
+    }
+  },
+  {
+    "material": "bKash_billboard",
+    "textures": {
+      "_MainTex": {
+        "path_id": 63,
+        "tex_name": "Land_Grass"
+      }
+    }
+  },
+  {
+    "material": "Material.002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 40,
+        "tex_name": "RoadBlock"
+      }
+    }
+  },
+  {
+    "material": "Leaf 4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "Leaf 5",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "Leaf 6",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "Leaf 8",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "03_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 39,
+        "tex_name": "06"
+      }
+    }
+  },
+  {
+    "material": "05_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 31,
+        "tex_name": "09"
+      }
+    }
+  },
+  {
+    "material": "Radisson Grill",
+    "textures": {
+      "_MainTex": {
+        "path_id": 41,
+        "tex_name": "BG_B_A"
+      }
+    }
+  },
+  {
+    "material": "Floor 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 33,
+        "tex_name": "FloorsRegular"
+      }
+    }
+  },
+  {
+    "material": "All Ground_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 30,
+        "tex_name": "Scan (2026521181641536)"
+      }
+    }
+  },
+  {
+    "material": "Hill",
+    "textures": {
+      "_MainTex": {
+        "path_id": 45,
+        "tex_name": "GroundAtlas01"
+      }
+    }
+  },
+  {
+    "material": "latest tree 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "Mini Shop 1_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 48,
+        "tex_name": "Dokan 2 _Text"
+      }
+    }
+  },
+  {
+    "material": "dual",
+    "textures": {
+      "_MainTex": {
+        "path_id": 37,
+        "tex_name": "all2_Text"
+      }
+    }
+  },
+  {
+    "material": "Main Road 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 43,
+        "tex_name": "Dark Road 2"
+      }
+    }
+  },
+  {
+    "material": "Road Rain",
+    "textures": {
+      "_TextureSample0": {
+        "path_id": 49,
+        "tex_name": "LZD_2_tex_rain"
+      },
+      "_TextureSample1": {
+        "path_id": 38,
+        "tex_name": "dotbig_MOBILE"
+      },
+      "_TextureSample2": {
+        "path_id": 44,
+        "tex_name": "skidmarks"
+      }
+    }
+  },
+  {
+    "material": "Road Traffic Blocks_Mat 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 40,
+        "tex_name": "RoadBlock"
+      }
+    }
+  },
+  {
+    "material": "Fruit veg shop mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 36,
+        "tex_name": "Picsart_23-01-02_16-08-51-650"
+      }
+    }
+  },
+  {
+    "material": "tinset",
+    "textures": {
+      "_MainTex": {
+        "path_id": 35,
+        "tex_name": "PicsArt_10-05-02.05.35"
+      }
+    }
+  },
+  {
+    "material": "cement",
+    "textures": {
+      "_MainTex": {
+        "path_id": 936,
+        "tex_name": "skylineDetail2"
+      }
+    }
+  },
+  {
+    "material": "Tower",
+    "textures": {
+      "_MainTex": {
+        "path_id": 47,
+        "tex_name": "Tower"
+      }
+    }
+  },
+  {
+    "material": "Ucha Mati New mat 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 28,
+        "tex_name": "Scan (2026521181556274)"
+      }
+    }
+  },
+  {
+    "material": "BHill",
+    "textures": {
+      "_MainTex": {
+        "path_id": 46,
+        "tex_name": "aerial_rocks_04_diff_4k"
+      }
+    }
+  },
+  {
+    "material": "New Material_MB_014",
+    "textures": {}
+  },
+  {
+    "material": "Metal 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 29,
+        "tex_name": "Scan (2026521181616125)"
+      }
+    }
+  },
+  {
+    "material": "Metal 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 29,
+        "tex_name": "Scan (2026521181616125)"
+      }
+    }
+  },
+  {
+    "material": "Material.005",
+    "textures": {}
+  },
+  {
+    "material": "business_suit_man",
+    "textures": {}
+  },
+  {
+    "material": "Material.002",
+    "textures": {}
+  },
+  {
+    "material": "Main",
+    "textures": {
+      "_MainTex": {
+        "path_id": 111,
+        "tex_name": "jaflong road"
+      }
+    }
+  },
+  {
+    "material": "Car1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 110,
+        "tex_name": "asset 3_Material.001_A"
+      }
+    }
+  },
+  {
+    "material": "Car2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 165,
+        "tex_name": "Car2"
+      }
+    }
+  },
+  {
+    "material": "Car4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 182,
+        "tex_name": "Car4"
+      }
+    }
+  },
+  {
+    "material": "Wheel",
+    "textures": {
+      "_MainTex": {
+        "path_id": 110,
+        "tex_name": "asset 3_Material.001_A"
+      }
+    }
+  },
+  {
+    "material": "02",
+    "textures": {
+      "_MainTex": {
+        "path_id": 174,
+        "tex_name": "1"
+      }
+    }
+  },
+  {
+    "material": "03",
+    "textures": {
+      "_MainTex": {
+        "path_id": 99,
+        "tex_name": "ROad"
+      }
+    }
+  },
+  {
+    "material": "04",
+    "textures": {
+      "_MainTex": {
+        "path_id": 181,
+        "tex_name": "2"
+      }
+    }
+  },
+  {
+    "material": "05",
+    "textures": {
+      "_MainTex": {
+        "path_id": 163,
+        "tex_name": "3"
+      }
+    }
+  },
+  {
+    "material": "02_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 108,
+        "tex_name": "47_ground -seamless_Text"
+      }
+    }
+  },
+  {
+    "material": "04_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 135,
+        "tex_name": "07"
+      }
+    }
+  },
+  {
+    "material": "06",
+    "textures": {
+      "_MainTex": {
+        "path_id": 184,
+        "tex_name": "05"
+      }
+    }
+  },
+  {
+    "material": "Hyndai bus text 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 122,
+        "tex_name": "Shymoni_Univ_skin (1)"
+      }
+    }
+  },
+  {
+    "material": "Hyndai bus text",
+    "textures": {
+      "_MainTex": {
+        "path_id": 130,
+        "tex_name": "Univ_fix_traffic"
+      }
+    }
+  },
+  {
+    "material": "Fuel",
+    "textures": {
+      "_MainTex": {
+        "path_id": 161,
+        "tex_name": "Fuel"
+      }
+    }
+  },
+  {
+    "material": "B3_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 144,
+        "tex_name": "B3_B3_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "B4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 136,
+        "tex_name": "B4_B4_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "B6_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 113,
+        "tex_name": "BenchDiffuse"
+      }
+    }
+  },
+  {
+    "material": "B7",
+    "textures": {
+      "_MainTex": {
+        "path_id": 172,
+        "tex_name": "B7_B7_BaseColorB"
+      }
+    }
+  },
+  {
+    "material": "B7_B",
+    "textures": {
+      "_MainTex": {
+        "path_id": 162,
+        "tex_name": "B8_B7_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "Boat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 123,
+        "tex_name": "SylhetAtlas01"
+      }
+    }
+  },
+  {
+    "material": "MosQue",
+    "textures": {
+      "_MainTex": {
+        "path_id": 151,
+        "tex_name": "Mosque (1) 1"
+      }
+    }
+  },
+  {
+    "material": "VillageHouse01_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 138,
+        "tex_name": "VillageHouse01_VillageHouse01_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "VillageHouse02_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 101,
+        "tex_name": "OIP (6)"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_028",
+    "textures": {}
+  },
+  {
+    "material": "Dolphin",
+    "textures": {
+      "_MainTex": {
+        "path_id": 164,
+        "tex_name": "Dolfine_Chottor_DolfineMat_A"
+      }
+    }
+  },
+  {
+    "material": "beach atlas",
+    "textures": {
+      "_MainTex": {
+        "path_id": 121,
+        "tex_name": "plane_lambert1_A"
+      }
+    }
+  },
+  {
+    "material": "chawni",
+    "textures": {
+      "_MainTex": {
+        "path_id": 178,
+        "tex_name": "main2"
+      }
+    }
+  },
+  {
+    "material": "cox toll plaza",
+    "textures": {
+      "_MainTex": {
+        "path_id": 168,
+        "tex_name": "c_b_t_A"
+      }
+    }
+  },
+  {
+    "material": "Ground & Wall_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 100,
+        "tex_name": "clay_new1"
+      }
+    }
+  },
+  {
+    "material": "floor mat 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 124,
+        "tex_name": "bus_station_floor 1"
+      }
+    }
+  },
+  {
+    "material": "Floor 1_Mat 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 159,
+        "tex_name": "Patch grass 00 seamless"
+      }
+    }
+  },
+  {
+    "material": "Floor 1_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 120,
+        "tex_name": "SplatAlpha 2"
+      }
+    }
+  },
+  {
+    "material": "Floor 3_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 159,
+        "tex_name": "Patch grass 00 seamless"
+      }
+    }
+  },
+  {
+    "material": "Ground_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 175,
+        "tex_name": "R (13)"
+      }
+    }
+  },
+  {
+    "material": "Ground1_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 105,
+        "tex_name": "WhatsApp Image 2024-03-27 at 12.18.40 AM"
+      }
+    }
+  },
+  {
+    "material": "New Material_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 125,
+        "tex_name": "PoliceStation_Base_color"
+      }
+    }
+  },
+  {
+    "material": "01_MB_020",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 166,
+        "tex_name": "EM"
+      },
+      "_MainTex": {
+        "path_id": 149,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "fuel 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 154,
+        "tex_name": "PetrolStation2_A"
+      }
+    }
+  },
+  {
+    "material": "Human 1_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 133,
+        "tex_name": "business_man_albedo_Text"
+      }
+    }
+  },
+  {
+    "material": "Grass",
+    "textures": {
+      "_MainTex": {
+        "path_id": 156,
+        "tex_name": "Land_Grass"
+      }
+    }
+  },
+  {
+    "material": "Dokan 1_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 37,
+        "tex_name": "all2_Text"
+      }
+    }
+  },
+  {
+    "material": "1 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 119,
+        "tex_name": "SplatAlpha 1"
+      }
+    }
+  },
+  {
+    "material": "1 4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 171,
+        "tex_name": "7SB2_7SB2_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "1 5",
+    "textures": {
+      "_MainTex": {
+        "path_id": 137,
+        "tex_name": "7SB3_7SB3_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "1 6",
+    "textures": {
+      "_MainTex": {
+        "path_id": 169,
+        "tex_name": "7SB4_7SB4_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "Bamboo Set",
+    "textures": {
+      "_MainTex": {
+        "path_id": 147,
+        "tex_name": "B_D_A"
+      }
+    }
+  },
+  {
+    "material": "Brick Set",
+    "textures": {
+      "_MainTex": {
+        "path_id": 177,
+        "tex_name": "BP_B_A"
+      }
+    }
+  },
+  {
+    "material": "Dress 3_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 103,
+        "tex_name": "Rail_Bambo_Gate_A"
+      }
+    }
+  },
+  {
+    "material": "Main Road",
+    "textures": {
+      "_MainTex": {
+        "path_id": 141,
+        "tex_name": "r3"
+      }
+    }
+  },
+  {
+    "material": "ALL DIVIDER",
+    "textures": {
+      "_MainTex": {
+        "path_id": 176,
+        "tex_name": "Divider_and_Footpath (1)"
+      }
+    }
+  },
+  {
+    "material": "Cox",
+    "textures": {
+      "_MainTex": {
+        "path_id": 176,
+        "tex_name": "Divider_and_Footpath (1)"
+      }
+    }
+  },
+  {
+    "material": "jamuna toll plaza",
+    "textures": {
+      "_MainTex": {
+        "path_id": 170,
+        "tex_name": "Jamuna_Toll_Plaza_M_tollPlaza_A (1)"
+      }
+    }
+  },
+  {
+    "material": "Rickshaw 1_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 143,
+        "tex_name": "Rickshaw wheel_Text"
+      }
+    }
+  },
+  {
+    "material": "Rickshaw_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 132,
+        "tex_name": "Rickshaw Body_Text"
+      }
+    }
+  },
+  {
+    "material": "Road dividr mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 112,
+        "tex_name": "Albedo"
+      }
+    }
+  },
+  {
+    "material": "Road Traffic Blocks_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 40,
+        "tex_name": "RoadBlock"
+      }
+    }
+  },
+  {
+    "material": "Danda",
+    "textures": {
+      "_MainTex": {
+        "path_id": 118,
+        "tex_name": "Crane"
+      }
+    }
+  },
+  {
+    "material": "background tree",
+    "textures": {
+      "_MainTex": {
+        "path_id": 140,
+        "tex_name": "Picsart_22-12-22_02-08-11-000"
+      }
+    }
+  },
+  {
+    "material": "01_MB_031",
+    "textures": {
+      "_MainTex": {
+        "path_id": 116,
+        "tex_name": "Fire"
+      }
+    }
+  },
+  {
+    "material": "CNG Body_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 104,
+        "tex_name": "Ox_for_Eid_Event_Ox_A"
+      }
+    }
+  },
+  {
+    "material": "leguna_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 179,
+        "tex_name": "tempuu_Text"
+      }
+    }
+  },
+  {
+    "material": "Cover van truck",
+    "textures": {
+      "_MainTex": {
+        "path_id": 109,
+        "tex_name": "SAVE_20231206_241603"
+      }
+    }
+  },
+  {
+    "material": "Truck_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 145,
+        "tex_name": "body_Text"
+      }
+    }
+  },
+  {
+    "material": "Floor 1_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 139,
+        "tex_name": "FloorsRegular"
+      }
+    }
+  },
+  {
+    "material": "Grass 2_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 167,
+        "tex_name": "grass_Text"
+      }
+    }
+  },
+  {
+    "material": "Grass_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 167,
+        "tex_name": "grass_Text"
+      }
+    }
+  },
+  {
+    "material": "Tree_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 59,
+        "tex_name": "Red"
+      }
+    }
+  },
+  {
+    "material": "vanga road",
+    "textures": {
+      "_MainTex": {
+        "path_id": 134,
+        "tex_name": "Picsart_23-03-23_20-13-04-237"
+      }
+    }
+  },
+  {
+    "material": "Forground brick mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 126,
+        "tex_name": "Brick Final Update"
+      }
+    }
+  },
+  {
+    "material": "CombinedMat-mat 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 115,
+        "tex_name": "texture_main"
+      }
+    }
+  },
+  {
+    "material": "Double",
+    "textures": {
+      "_MainTex": {
+        "path_id": 115,
+        "tex_name": "texture_main"
+      }
+    }
+  },
+  {
+    "material": "Ground Uthan",
+    "textures": {
+      "_MainTex": {
+        "path_id": 152,
+        "tex_name": "Ground Uthan"
+      }
+    }
+  },
+  {
+    "material": "CombinedMat02-mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 158,
+        "tex_name": "CombinedMat02-mat-_MainTex-atlas-0"
+      }
+    }
+  },
+  {
+    "material": "Combine TINSET_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 131,
+        "tex_name": "combine tinset texture"
+      }
+    }
+  },
+  {
+    "material": "Vanga Rasta Texture",
+    "textures": {
+      "_MainTex": {
+        "path_id": 102,
+        "tex_name": "Bridge 1"
+      }
+    }
+  },
+  {
+    "material": "vanga rasta 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 129,
+        "tex_name": "Brick (1)"
+      }
+    }
+  },
+  {
+    "material": "vuldoser_text",
+    "textures": {
+      "_MainTex": {
+        "path_id": 157,
+        "tex_name": "Vuldoser texture"
+      }
+    }
+  },
+  {
+    "material": "building cox",
+    "textures": {
+      "_MainTex": {
+        "path_id": 148,
+        "tex_name": "plane_lambert1_A"
+      }
+    }
+  },
+  {
+    "material": "city gate",
+    "textures": {
+      "_MainTex": {
+        "path_id": 150,
+        "tex_name": "c_g_D_A"
+      }
+    }
+  },
+  {
+    "material": "holcime cement",
+    "textures": {
+      "_MainTex": {
+        "path_id": 160,
+        "tex_name": "Holcime_mat_A"
+      }
+    }
+  },
+  {
+    "material": "New Material_MB_013",
+    "textures": {
+      "_MainTex": {
+        "path_id": 180,
+        "tex_name": "PicsArt_10-27-07.30.38"
+      }
+    }
+  },
+  {
+    "material": "SmallSedanLights",
+    "textures": {
+      "_MainTex": {
+        "path_id": 142,
+        "tex_name": "SmallSedanEmission"
+      }
+    }
+  },
+  {
+    "material": "bubble cubemap skybox",
+    "textures": {
+      "_MainTex": {
+        "path_id": 114,
+        "tex_name": "Scan (202449232058297)"
+      }
+    }
+  },
+  {
+    "material": "Leaf_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 98,
+        "tex_name": "Road8"
+      },
+      "_OcclusionMap": {
+        "path_id": 98,
+        "tex_name": "Road8"
+      }
+    }
+  },
+  {
+    "material": "Trunk_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 107,
+        "tex_name": "u_uv_A"
+      }
+    }
+  },
+  {
+    "material": "M_carWasher",
+    "textures": {
+      "_MainTex": {
+        "path_id": 155,
+        "tex_name": "C_W__M_c_A"
+      }
+    }
+  },
+  {
+    "material": "See through",
+    "textures": {}
+  },
+  {
+    "material": "grass05",
+    "textures": {
+      "_MainTex": {
+        "path_id": 146,
+        "tex_name": "TexturesCom_Grass0112_1_seamless_S"
+      }
+    }
+  },
+  {
+    "material": "WaterSample 1",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 106,
+        "tex_name": "Soil_Rocks_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "WaterSample 4",
+    "textures": {
+      "_Foam": {
+        "path_id": 183,
+        "tex_name": "JUYemAOQ"
+      },
+      "_WaterNormal": {
+        "path_id": 106,
+        "tex_name": "Soil_Rocks_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "Material #25",
+    "textures": {
+      "_MainTex": {
+        "path_id": 49,
+        "tex_name": "LZD_2_tex_rain"
+      }
+    }
+  },
+  {
+    "material": "Toyota",
+    "textures": {
+      "_MainTex": {
+        "path_id": 110,
+        "tex_name": "asset 3_Material.001_A"
+      }
+    }
+  },
+  {
+    "material": "Material.001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 117,
+        "tex_name": "bangladeshi nouka skin"
+      }
+    }
+  },
+  {
+    "material": "GSDAtten",
+    "textures": {}
+  },
+  {
+    "material": "Rail_Bambo_Gate",
+    "textures": {}
+  },
+  {
+    "material": "Default-Terrain-Standard",
+    "textures": {}
+  },
+  {
+    "material": "Mango tree",
+    "textures": {
+      "_MainTex": {
+        "path_id": 34,
+        "tex_name": "TreeAtlas01_v2"
+      }
+    }
+  },
+  {
+    "material": "07",
+    "textures": {
+      "_MainTex": {
+        "path_id": 76,
+        "tex_name": "08"
+      }
+    }
+  },
+  {
+    "material": "blue",
+    "textures": {
+      "_MainTex": {
+        "path_id": 59,
+        "tex_name": "Red"
+      }
+    }
+  },
+  {
+    "material": "orange 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 105,
+        "tex_name": "WhatsApp Image 2024-03-27 at 12.18.40 AM"
+      }
+    }
+  },
+  {
+    "material": "Boundary wall",
+    "textures": {
+      "_MainTex": {
+        "path_id": 61,
+        "tex_name": "Boundary wall"
+      }
+    }
+  },
+  {
+    "material": "01_MB_017",
+    "textures": {
+      "_MainTex": {
+        "path_id": 87,
+        "tex_name": "VillageShop_DefaultMaterial_BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Fire_fx",
+    "textures": {
+      "_MainTex": {
+        "path_id": 116,
+        "tex_name": "Fire"
+      }
+    }
+  },
+  {
+    "material": "Rock",
+    "textures": {}
+  },
+  {
+    "material": "Wood",
+    "textures": {}
+  },
+  {
+    "material": "SHop 3",
+    "textures": {
+      "_MainTex": {
+        "path_id": 94,
+        "tex_name": "StreetShopAtlas01"
+      }
+    }
+  },
+  {
+    "material": "SHop 4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 97,
+        "tex_name": "StreetShopAtlas02"
+      }
+    }
+  },
+  {
+    "material": "bhaite para",
+    "textures": {
+      "_MainTex": {
+        "path_id": 107,
+        "tex_name": "u_uv_A"
+      }
+    }
+  },
+  {
+    "material": "VILLAGE MATARIAL",
+    "textures": {
+      "_MainTex": {
+        "path_id": 110,
+        "tex_name": "asset 3_Material.001_A"
+      }
+    }
+  },
+  {
+    "material": "Bridge 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 102,
+        "tex_name": "Bridge 1"
+      }
+    }
+  },
+  {
+    "material": "Bridge 3",
+    "textures": {
+      "_MainTex": {
+        "path_id": 68,
+        "tex_name": "bridge texture"
+      }
+    }
+  },
+  {
+    "material": "Bridge 4",
+    "textures": {
+      "_MainTex": {
+        "path_id": 83,
+        "tex_name": "Bridge 4"
+      }
+    }
+  },
+  {
+    "material": "wATER LILY",
+    "textures": {
+      "_MainTex": {
+        "path_id": 56,
+        "tex_name": "water lily texsture"
+      }
+    }
+  },
+  {
+    "material": "Off road khulna 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 80,
+        "tex_name": "Vanga road"
+      }
+    }
+  },
+  {
+    "material": "Off road khulna",
+    "textures": {
+      "_MainTex": {
+        "path_id": 99,
+        "tex_name": "ROad"
+      }
+    }
+  },
+  {
+    "material": "Grill_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 73,
+        "tex_name": "Strips_Silver_BaseColor_Text"
+      }
+    }
+  },
+  {
+    "material": "Latest Tree_Mat 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 89,
+        "tex_name": "new Tree"
+      }
+    }
+  },
+  {
+    "material": "Ox mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 104,
+        "tex_name": "Ox_for_Eid_Event_Ox_A"
+      }
+    }
+  },
+  {
+    "material": "New Material_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 98,
+        "tex_name": "Road8"
+      }
+    }
+  },
+  {
+    "material": "Road Rain 1",
+    "textures": {
+      "_MainTexture": {
+        "path_id": 62,
+        "tex_name": "Dark Road 4"
+      },
+      "_Puddles": {
+        "path_id": 60,
+        "tex_name": "Path-3"
+      }
+    }
+  },
+  {
+    "material": "jaflong road 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 141,
+        "tex_name": "r3"
+      }
+    }
+  },
+  {
+    "material": "jaflong road",
+    "textures": {
+      "_MainTex": {
+        "path_id": 111,
+        "tex_name": "jaflong road"
+      }
+    }
+  },
+  {
+    "material": "bamboo gate",
+    "textures": {
+      "_MainTex": {
+        "path_id": 103,
+        "tex_name": "Rail_Bambo_Gate_A"
+      }
+    }
+  },
+  {
+    "material": "background tree 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 65,
+        "tex_name": "bord"
+      }
+    }
+  },
+  {
+    "material": "ParkingLot",
+    "textures": {
+      "_MainTex": {
+        "path_id": 112,
+        "tex_name": "Albedo"
+      }
+    }
+  },
+  {
+    "material": "SylhetBusStation",
+    "textures": {
+      "_MainTex": {
+        "path_id": 58,
+        "tex_name": "ParkingLotTexture"
+      }
+    }
+  },
+  {
+    "material": "New Material 1_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 63,
+        "tex_name": "Land_Grass"
+      }
+    }
+  },
+  {
+    "material": "New Material 1_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 118,
+        "tex_name": "Crane"
+      }
+    }
+  },
+  {
+    "material": "IMG_2553",
+    "textures": {
+      "_MainTex": {
+        "path_id": 74,
+        "tex_name": "IMG_2553"
+      }
+    }
+  },
+  {
+    "material": "Bench",
+    "textures": {
+      "_MainTex": {
+        "path_id": 113,
+        "tex_name": "BenchDiffuse"
+      }
+    }
+  },
+  {
+    "material": "mat main",
+    "textures": {
+      "_MainTex": {
+        "path_id": 115,
+        "tex_name": "texture_main"
+      }
+    }
+  },
+  {
+    "material": "TentTexture",
+    "textures": {
+      "_MainTex": {
+        "path_id": 66,
+        "tex_name": "TentTexture"
+      }
+    }
+  },
+  {
+    "material": "jaflong bridge",
+    "textures": {
+      "_MainTex": {
+        "path_id": 88,
+        "tex_name": "texture"
+      }
+    }
+  },
+  {
+    "material": "TEA GARDER TEXTRE",
+    "textures": {
+      "_MainTex": {
+        "path_id": 96,
+        "tex_name": "Tea_Garden_texture"
+      }
+    }
+  },
+  {
+    "material": "Palm_Center",
+    "textures": {
+      "_MainTex": {
+        "path_id": 69,
+        "tex_name": "M_10_Center"
+      }
+    }
+  },
+  {
+    "material": "Palm_Leaf",
+    "textures": {
+      "_MainTex": {
+        "path_id": 70,
+        "tex_name": "M_10_Leaf_filled"
+      }
+    }
+  },
+  {
+    "material": "Palm_Trunk",
+    "textures": {
+      "_MainTex": {
+        "path_id": 69,
+        "tex_name": "M_10_Center"
+      }
+    }
+  },
+  {
+    "material": "WaterSample 3",
+    "textures": {
+      "_Foam": {
+        "path_id": 183,
+        "tex_name": "JUYemAOQ"
+      },
+      "_WaterNormal": {
+        "path_id": 106,
+        "tex_name": "Soil_Rocks_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "WaterSample 5",
+    "textures": {
+      "_Foam": {
+        "path_id": 183,
+        "tex_name": "JUYemAOQ"
+      },
+      "_WaterNormal": {
+        "path_id": 106,
+        "tex_name": "Soil_Rocks_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "WaterSample 6 short",
+    "textures": {
+      "_Foam": {
+        "path_id": 183,
+        "tex_name": "JUYemAOQ"
+      },
+      "_WaterNormal": {
+        "path_id": 106,
+        "tex_name": "Soil_Rocks_BaseColor"
+      }
+    }
+  },
+  {
+    "material": "GSDRoad1",
+    "textures": {}
+  },
+  {
+    "material": "GSDRoad1",
+    "textures": {}
+  },
+  {
+    "material": "asset mat",
+    "textures": {}
+  },
+  {
+    "material": "HighpolyDashboard",
+    "textures": {}
+  },
+  {
+    "material": "Oswald-Medium SDF Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 572,
+        "tex_name": "Oswald-Medium SDF Atlas"
+      }
+    }
+  },
+  {
+    "material": "Interior",
+    "textures": {
+      "_MainTex": {
+        "path_id": 957,
+        "tex_name": "Fututistic_Bus_Interior_Tex"
+      }
+    }
+  },
+  {
+    "material": "Interior",
+    "textures": {
+      "_MainTex": {
+        "path_id": 797,
+        "tex_name": "Aftab_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "Interior",
+    "textures": {
+      "_MainTex": {
+        "path_id": 826,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "interior",
+    "textures": {
+      "_MainTex": {
+        "path_id": 927,
+        "tex_name": "Base_1"
+      }
+    }
+  },
+  {
+    "material": "HP_Dashboard",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 702,
+        "tex_name": "Emission"
+      },
+      "_MainTex": {
+        "path_id": 860,
+        "tex_name": "Shamoli_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "URPUnlitTextureArray",
+    "textures": {}
+  },
+  {
+    "material": "Default-Particle",
+    "textures": {
+      "_MainTex": {
+        "path_id": 573,
+        "tex_name": "Default-Particle"
+      }
+    }
+  },
+  {
+    "material": "Default-Material",
+    "textures": {}
+  },
+  {
+    "material": "DarkGlass 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 851,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Dashboard 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 870,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Glass 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 851,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "HDLight 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 810,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 810,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Interior 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 810,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 810,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 851,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 3",
+    "textures": {
+      "_MainTex": {
+        "path_id": 690,
+        "tex_name": "3"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 1",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 690,
+        "tex_name": "3"
+      }
+    }
+  },
+  {
+    "material": "DarkGlass",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 868,
+        "tex_name": "BODY_NEW_Glass_A"
+      }
+    }
+  },
+  {
+    "material": "Dashboard",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 585,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 868,
+        "tex_name": "BODY_NEW_Glass_A"
+      }
+    }
+  },
+  {
+    "material": "HDLight",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 833,
+        "tex_name": "interior"
+      },
+      "_MainTex": {
+        "path_id": 833,
+        "tex_name": "interior"
+      }
+    }
+  },
+  {
+    "material": "Light",
+    "textures": {
+      "_MainTex": {
+        "path_id": 833,
+        "tex_name": "interior"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 868,
+        "tex_name": "BODY_NEW_Glass_A"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 912,
+        "tex_name": "B_N_B_A"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 912,
+        "tex_name": "B_N_B_A"
+      }
+    }
+  },
+  {
+    "material": "interior_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 833,
+        "tex_name": "interior"
+      }
+    }
+  },
+  {
+    "material": "Base 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 953,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Base 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 734,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 953,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 953,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "GL 2",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 953,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 953,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 2",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 830,
+        "tex_name": "GlassN"
+      }
+    }
+  },
+  {
+    "material": "Glass 3",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 830,
+        "tex_name": "GlassN"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 830,
+        "tex_name": "GlassN"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 944,
+        "tex_name": "Skin1"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_001",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 944,
+        "tex_name": "Skin1"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 815,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Dashboard_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 691,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 815,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 815,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "GL 2_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 815,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 815,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 807,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 807,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_002",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_002",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_001",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 586,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 698,
+        "tex_name": "asia_interior"
+      }
+    }
+  },
+  {
+    "material": "Deashboard 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 922,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 698,
+        "tex_name": "asia_interior"
+      },
+      "_MainTex": {
+        "path_id": 698,
+        "tex_name": "asia_interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 959,
+        "tex_name": "Side_Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 959,
+        "tex_name": "Side_Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 698,
+        "tex_name": "asia_interior"
+      },
+      "_MainTex": {
+        "path_id": 698,
+        "tex_name": "asia_interior"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 885,
+        "tex_name": "Body"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 901,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 760,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 601,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_004",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 601,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "L2",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 760,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 760,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "RainGlass_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 588,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 750,
+        "tex_name": "OrrangeRain"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_002",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 749,
+        "tex_name": "Orange Skin 1"
+      }
+    }
+  },
+  {
+    "material": "Base 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 861,
+        "tex_name": "Balish_Body"
+      }
+    }
+  },
+  {
+    "material": "Deashboard 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 768,
+        "tex_name": "Bilash_Interior"
+      }
+    }
+  },
+  {
+    "material": "Deashboard 2",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 816,
+        "tex_name": "Bilash_DashboardEM"
+      },
+      "_MainTex": {
+        "path_id": 627,
+        "tex_name": "Bilash_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 768,
+        "tex_name": "Bilash_Interior"
+      },
+      "_MainTex": {
+        "path_id": 768,
+        "tex_name": "Bilash_Interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 891,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 891,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 768,
+        "tex_name": "Bilash_Interior"
+      },
+      "_MainTex": {
+        "path_id": 768,
+        "tex_name": "Bilash_Interior"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 861,
+        "tex_name": "Balish_Body"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 897,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "GL",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 897,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 897,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_002",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 862,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_007",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 862,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "L",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 897,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 897,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 862,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin",
+    "textures": {
+      "_MainTex": {
+        "path_id": 642,
+        "tex_name": "Paint"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_003",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 642,
+        "tex_name": "Paint"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_005",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 644,
+        "tex_name": "Hino"
+      },
+      "_MainTex": {
+        "path_id": 644,
+        "tex_name": "Hino"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_006",
+    "textures": {
+      "_MainTex": {
+        "path_id": 644,
+        "tex_name": "Hino"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_004",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 654,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_009",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 654,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_003",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 644,
+        "tex_name": "Hino"
+      },
+      "_MainTex": {
+        "path_id": 644,
+        "tex_name": "Hino"
+      }
+    }
+  },
+  {
+    "material": "RainGlass_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 654,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 724,
+        "tex_name": "HinoAC Rain"
+      }
+    }
+  },
+  {
+    "material": "RainSkin_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 889,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_005",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 889,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 767,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_008",
+    "textures": {
+      "_MainTex": {
+        "path_id": 804,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_010",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 801,
+        "tex_name": "HinoGlass"
+      }
+    }
+  },
+  {
+    "material": "L 1_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 804,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 804,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_004",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 804,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 804,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass_MB_004",
+    "textures": {
+      "_MainTex": {
+        "path_id": 801,
+        "tex_name": "HinoGlass"
+      },
+      "_WipeTex": {
+        "path_id": 910,
+        "tex_name": "RainGlass"
+      }
+    }
+  },
+  {
+    "material": "RainSkin_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 783,
+        "tex_name": "Shamoli"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_006",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 783,
+        "tex_name": "Shamoli"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_012",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 719,
+        "tex_name": "glass"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_004",
+    "textures": {
+      "_MainTex": {
+        "path_id": 779,
+        "tex_name": "interrior_new"
+      }
+    }
+  },
+  {
+    "material": "GL 2_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 779,
+        "tex_name": "interrior_new"
+      },
+      "_MainTex": {
+        "path_id": 779,
+        "tex_name": "interrior_new"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_006",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_007",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_008",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 818,
+        "tex_name": "body"
+      }
+    }
+  },
+  {
+    "material": "interior_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 779,
+        "tex_name": "interrior_new"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_009",
+    "textures": {
+      "_MainTex": {
+        "path_id": 658,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_002",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 743,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 4",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 613,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Light 1_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 658,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 658,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_005",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 658,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 658,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 743,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 750,
+        "tex_name": "OrrangeRain"
+      }
+    }
+  },
+  {
+    "material": "RainSkin_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 597,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_007",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 597,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_006",
+    "textures": {
+      "_MainTex": {
+        "path_id": 774,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 3_MB_002",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 926,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 5",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 629,
+        "tex_name": "DashBoard"
+      }
+    }
+  },
+  {
+    "material": "Light 2",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 774,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 774,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light 3",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 774,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 774,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_004",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 750,
+        "tex_name": "OrrangeRain"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 1_MB_002",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_007",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 621,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 797,
+        "tex_name": "Aftab_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 797,
+        "tex_name": "Aftab_Bus_Interior"
+      },
+      "_MainTex": {
+        "path_id": 797,
+        "tex_name": "Aftab_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_003",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 590,
+        "tex_name": "Aftab_Bus_Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 797,
+        "tex_name": "Aftab_Bus_Interior"
+      },
+      "_MainTex": {
+        "path_id": 797,
+        "tex_name": "Aftab_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "Highpoly_Dashboard (1)",
+    "textures": {
+      "_MainTex": {
+        "path_id": 611,
+        "tex_name": "Highpoly_Dashboard (1)"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_005",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_004",
+    "textures": {
+      "_MainTex": {
+        "path_id": 858,
+        "tex_name": "Marsa_2"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_005",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 858,
+        "tex_name": "Marsa_2"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_010",
+    "textures": {
+      "_MainTex": {
+        "path_id": 715,
+        "tex_name": "Interior"
+      }
+    }
+  },
+  {
+    "material": "Deashboard_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 687,
+        "tex_name": "Deashboard"
+      }
+    }
+  },
+  {
+    "material": "GL_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 715,
+        "tex_name": "Interior"
+      },
+      "_MainTex": {
+        "path_id": 715,
+        "tex_name": "Interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_004",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 751,
+        "tex_name": "HinoAC Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3_MB_003",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 751,
+        "tex_name": "HinoAC Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1_MB_003",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 715,
+        "tex_name": "Interior"
+      },
+      "_MainTex": {
+        "path_id": 715,
+        "tex_name": "Interior"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 709,
+        "tex_name": "Picsart_25-05-27_17-21-11-206"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_006",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 709,
+        "tex_name": "Picsart_25-05-27_17-21-11-206"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_008",
+    "textures": {
+      "_MainTex": {
+        "path_id": 785,
+        "tex_name": "Kiwi DODE_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_003",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 785,
+        "tex_name": "Kiwi DODE_Bus_Interior"
+      },
+      "_MainTex": {
+        "path_id": 785,
+        "tex_name": "Kiwi DODE_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_005",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 679,
+        "tex_name": "BRTC_Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1_MB_004",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 785,
+        "tex_name": "Kiwi DODE_Bus_Interior"
+      },
+      "_MainTex": {
+        "path_id": 785,
+        "tex_name": "Kiwi DODE_Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "HighPoly_dashboard_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 836,
+        "tex_name": "HighPoly_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_006",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_007",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 811,
+        "tex_name": "Kiwi DODE"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_011",
+    "textures": {
+      "_MainTex": {
+        "path_id": 680,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_005",
+    "textures": {
+      "_Cube": {
+        "path_id": 2292,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 588,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_014",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 588,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Light 1_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 680,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 680,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_006",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 680,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 680,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_009",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 906,
+        "tex_name": "Skin1"
+      }
+    }
+  },
+  {
+    "material": "01 1_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 745,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 745,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "01 2_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 880,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "01 3",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 745,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 745,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "01_MB_004",
+    "textures": {
+      "_MainTex": {
+        "path_id": 745,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_006",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 650,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3_MB_004",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 650,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_008",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 645,
+        "tex_name": "Paint"
+      }
+    }
+  },
+  {
+    "material": "Base Light 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 626,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 626,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Base Light_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 626,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 626,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_012",
+    "textures": {
+      "_MainTex": {
+        "path_id": 626,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_006",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 894,
+        "tex_name": "glass"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_008",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 593,
+        "tex_name": "R"
+      }
+    }
+  },
+  {
+    "material": "RainSkin_MB_004",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 1_MB_008",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 789,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_009",
+    "textures": {
+      "_MainTex": {
+        "path_id": 666,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_007",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 874,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 6_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 603,
+        "tex_name": "HQ"
+      }
+    }
+  },
+  {
+    "material": "L 2",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 666,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 666,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light 1_MB_003",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 666,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 666,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_009",
+    "textures": {
+      "_MainTex": {
+        "path_id": 874,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 910,
+        "tex_name": "RainGlass"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 1_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 649,
+        "tex_name": "Main Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_009",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 649,
+        "tex_name": "Main Skin"
+      }
+    }
+  },
+  {
+    "material": "01 1_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 635,
+        "tex_name": "Deashboard"
+      }
+    }
+  },
+  {
+    "material": "01 2_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 619,
+        "tex_name": "BaseMap"
+      },
+      "_MainTex": {
+        "path_id": 619,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "01 3_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 619,
+        "tex_name": "BaseMap"
+      },
+      "_MainTex": {
+        "path_id": 619,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "01_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 619,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_007",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 914,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_010",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 916,
+        "tex_name": "Paint"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_013",
+    "textures": {
+      "_MainTex": {
+        "path_id": 957,
+        "tex_name": "Fututistic_Bus_Interior_Tex"
+      }
+    }
+  },
+  {
+    "material": "Dashboard_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 722,
+        "tex_name": "HP_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 957,
+        "tex_name": "Fututistic_Bus_Interior_Tex"
+      },
+      "_MainTex": {
+        "path_id": 957,
+        "tex_name": "Fututistic_Bus_Interior_Tex"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_015",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 600,
+        "tex_name": "Futuristic_Bus_Glass"
+      }
+    }
+  },
+  {
+    "material": "L_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 957,
+        "tex_name": "Fututistic_Bus_Interior_Tex"
+      },
+      "_MainTex": {
+        "path_id": 957,
+        "tex_name": "Fututistic_Bus_Interior_Tex"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 1_MB_004",
+    "textures": {
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_011",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 736,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_017",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 718,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "HDLight_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 806,
+        "tex_name": "Interior_Base_color"
+      },
+      "_MainTex": {
+        "path_id": 806,
+        "tex_name": "Interior_Base_color"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 806,
+        "tex_name": "Interior_Base_color"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_010",
+    "textures": {
+      "_MainTex": {
+        "path_id": 718,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_009",
+    "textures": {
+      "_MainTex": {
+        "path_id": 886,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_012",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 886,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "interior_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 806,
+        "tex_name": "Interior_Base_color"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_005",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 927,
+        "tex_name": "Base_1"
+      },
+      "_MainTex": {
+        "path_id": 927,
+        "tex_name": "Base_1"
+      }
+    }
+  },
+  {
+    "material": "GL 2_MB_003",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 927,
+        "tex_name": "Base_1"
+      },
+      "_MainTex": {
+        "path_id": 927,
+        "tex_name": "Base_1"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_020",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 755,
+        "tex_name": "glass"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_011",
+    "textures": {
+      "_MainTex": {
+        "path_id": 755,
+        "tex_name": "glass"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_010",
+    "textures": {
+      "_MainTex": {
+        "path_id": 582,
+        "tex_name": "Skin2"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_013",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 923,
+        "tex_name": "Skin2"
+      }
+    }
+  },
+  {
+    "material": "interior_MB_009",
+    "textures": {
+      "_MainTex": {
+        "path_id": 927,
+        "tex_name": "Base_1"
+      }
+    }
+  },
+  {
+    "material": "Dashboard_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 929,
+        "tex_name": "dashboard_v2"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_006",
+    "textures": {
+      "_MainTex": {
+        "path_id": 949,
+        "tex_name": "interior_new"
+      }
+    }
+  },
+  {
+    "material": "GL 2_MB_004",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 949,
+        "tex_name": "interior_new"
+      },
+      "_MainTex": {
+        "path_id": 949,
+        "tex_name": "interior_new"
+      }
+    }
+  },
+  {
+    "material": "Glass 2 - Copy",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 595,
+        "tex_name": "glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_021",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 595,
+        "tex_name": "glass"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_012",
+    "textures": {
+      "_MainTex": {
+        "path_id": 751,
+        "tex_name": "HinoAC Glass"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_011",
+    "textures": {
+      "_MainTex": {
+        "path_id": 854,
+        "tex_name": "body_1"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_015",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 854,
+        "tex_name": "body_1"
+      }
+    }
+  },
+  {
+    "material": "interior_MB_010",
+    "textures": {
+      "_MainTex": {
+        "path_id": 949,
+        "tex_name": "interior_new"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 824,
+        "tex_name": "1jlx Texture"
+      }
+    }
+  },
+  {
+    "material": "GL 2_MB_005",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 824,
+        "tex_name": "1jlx Texture"
+      },
+      "_MainTex": {
+        "path_id": 824,
+        "tex_name": "1jlx Texture"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_023",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 614,
+        "tex_name": "glass kiwi sr2"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_013",
+    "textures": {
+      "_MainTex": {
+        "path_id": 614,
+        "tex_name": "glass kiwi sr2"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_012",
+    "textures": {
+      "_MainTex": {
+        "path_id": 805,
+        "tex_name": "body (1)"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_016",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 805,
+        "tex_name": "body (1)"
+      }
+    }
+  },
+  {
+    "material": "interior_MB_012",
+    "textures": {
+      "_MainTex": {
+        "path_id": 824,
+        "tex_name": "1jlx Texture"
+      }
+    }
+  },
+  {
+    "material": "Base 2_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 697,
+        "tex_name": "Base2"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_014",
+    "textures": {
+      "_MainTex": {
+        "path_id": 584,
+        "tex_name": "Base_color"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_008",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 584,
+        "tex_name": "Base_color"
+      },
+      "_MainTex": {
+        "path_id": 584,
+        "tex_name": "Base_color"
+      }
+    }
+  },
+  {
+    "material": "GL 2_MB_006",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 584,
+        "tex_name": "Base_color"
+      },
+      "_MainTex": {
+        "path_id": 584,
+        "tex_name": "Base_color"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_008",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 631,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3_MB_005",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 631,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_014",
+    "textures": {
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_017",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 765,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_010",
+    "textures": {
+      "_MainTex": {
+        "path_id": 917,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Base 3",
+    "textures": {
+      "_MainTex": {
+        "path_id": 958,
+        "tex_name": "Dashboard 1"
+      }
+    }
+  },
+  {
+    "material": "Glass 2 - Copy_MB_001",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 941,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_009",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 941,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Light 1_MB_004",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 917,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 917,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_008",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 917,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 917,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Paint",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 579,
+        "tex_name": "Paint"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 2_MB_002",
+    "textures": {
+      "_MainTex": {
+        "path_id": 941,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 593,
+        "tex_name": "R"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_015",
+    "textures": {
+      "_MainTex": {
+        "path_id": 669,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "ForLight",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 669,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 669,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_008",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 955,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_024",
+    "textures": {
+      "_Cube": {
+        "path_id": 2292,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 955,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_009",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 669,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 669,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Purple",
+    "textures": {}
+  },
+  {
+    "material": "RainGlass_MB_006",
+    "textures": {
+      "_MainTex": {
+        "path_id": 955,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 694,
+        "tex_name": "RainSr2"
+      }
+    }
+  },
+  {
+    "material": "RainSkin_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 930,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_018",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 930,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "01_MB_006",
+    "textures": {
+      "_MainTex": {
+        "path_id": 655,
+        "tex_name": "Background"
+      }
+    }
+  },
+  {
+    "material": "Base 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 900,
+        "tex_name": "Shamoli_Interior"
+      }
+    }
+  },
+  {
+    "material": "Deashboard 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 860,
+        "tex_name": "Shamoli_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 900,
+        "tex_name": "Shamoli_Interior"
+      },
+      "_MainTex": {
+        "path_id": 900,
+        "tex_name": "Shamoli_Interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 612,
+        "tex_name": "Black_Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 612,
+        "tex_name": "Black_Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 900,
+        "tex_name": "Shamoli_Interior"
+      },
+      "_MainTex": {
+        "path_id": 900,
+        "tex_name": "Shamoli_Interior"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 612,
+        "tex_name": "Black_Glass"
+      },
+      "_WipeTex": {
+        "path_id": 677,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 608,
+        "tex_name": "Body"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 608,
+        "tex_name": "Body"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_016",
+    "textures": {
+      "_MainTex": {
+        "path_id": 707,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_009",
+    "textures": {
+      "_Cube": {
+        "path_id": 2292,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 913,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_025",
+    "textures": {
+      "_Cube": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 913,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Light 1_MB_006",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 707,
+        "tex_name": "BaseMap"
+      },
+      "_MainTex": {
+        "path_id": 707,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_012",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 707,
+        "tex_name": "BaseMap"
+      },
+      "_MainTex": {
+        "path_id": 707,
+        "tex_name": "BaseMap"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 2_MB_003",
+    "textures": {
+      "_MainTex": {
+        "path_id": 913,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 787,
+        "tex_name": "R"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2_MB_013",
+    "textures": {
+      "_MainTex": {
+        "path_id": 799,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_019",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 799,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 710,
+        "tex_name": "Taj_Interior"
+      }
+    }
+  },
+  {
+    "material": "Deashboard 1",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 651,
+        "tex_name": "Taj_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "GL 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 710,
+        "tex_name": "Taj_Interior"
+      },
+      "_MainTex": {
+        "path_id": 710,
+        "tex_name": "Taj_Interior"
+      }
+    }
+  },
+  {
+    "material": "Glass 2",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 843,
+        "tex_name": "Taj_Black_Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass 3",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 843,
+        "tex_name": "Taj_Black_Glass"
+      }
+    }
+  },
+  {
+    "material": "L 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 710,
+        "tex_name": "Taj_Interior"
+      },
+      "_MainTex": {
+        "path_id": 710,
+        "tex_name": "Taj_Interior"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1",
+    "textures": {
+      "_MainTex": {
+        "path_id": 843,
+        "tex_name": "Taj_Black_Glass"
+      },
+      "_WipeTex": {
+        "path_id": 822,
+        "tex_name": "Taj_Glass"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 652,
+        "tex_name": "Taja changed name paint"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin 2",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 652,
+        "tex_name": "Taja changed name paint"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_017",
+    "textures": {
+      "_MainTex": {
+        "path_id": 659,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_010",
+    "textures": {
+      "_Cube": {
+        "path_id": 2292,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 803,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_026",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 803,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "L2_MB_001",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 659,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 659,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light_MB_013",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 659,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 659,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 803,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 748,
+        "tex_name": "appleRain"
+      }
+    }
+  },
+  {
+    "material": "RainSkin_MB_006",
+    "textures": {
+      "_MainTex": {
+        "path_id": 878,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_020",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 878,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base_MB_018",
+    "textures": {
+      "_MainTex": {
+        "path_id": 716,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Glass 1_MB_011",
+    "textures": {
+      "_Cube": {
+        "path_id": 2292,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 876,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "Glass_MB_027",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 838,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "L2 1",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 716,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 716,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "Light 1_MB_008",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 716,
+        "tex_name": "Base"
+      },
+      "_MainTex": {
+        "path_id": 716,
+        "tex_name": "Base"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_015",
+    "textures": {
+      "_MainTex": {
+        "path_id": 838,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 935,
+        "tex_name": "R"
+      }
+    }
+  },
+  {
+    "material": "RainSkin 1_MB_005",
+    "textures": {
+      "_MainTex": {
+        "path_id": 740,
+        "tex_name": "Skin"
+      },
+      "_RainTexture": {
+        "path_id": 925,
+        "tex_name": "RainMask"
+      }
+    }
+  },
+  {
+    "material": "Skin_MB_021",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2293,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 740,
+        "tex_name": "Skin"
+      }
+    }
+  },
+  {
+    "material": "Base 1_MB_011",
+    "textures": {
+      "_MainTex": {
+        "path_id": 720,
+        "tex_name": "interior-2"
+      }
+    }
+  },
+  {
+    "material": "GL 1_MB_009",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 720,
+        "tex_name": "interior-2"
+      },
+      "_MainTex": {
+        "path_id": 720,
+        "tex_name": "interior-2"
+      }
+    }
+  },
+  {
+    "material": "Glass 2_MB_011",
+    "textures": {
+      "_Cube": {
+        "path_id": 2295,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 877,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "RainGlass 1_MB_016",
+    "textures": {
+      "_MainTex": {
+        "path_id": 877,
+        "tex_name": "Glass"
+      },
+      "_WipeTex": {
+        "path_id": 918,
+        "tex_name": "Wiper"
+      }
+    }
+  },
+  {
+    "material": "Skin 2_MB_011",
+    "textures": {
+      "_Cubemap": {
+        "path_id": 2294,
+        "tex_name": ""
+      },
+      "_Dirt_Texture": {
+        "path_id": 672,
+        "tex_name": "Dirt"
+      },
+      "_MainTex": {
+        "path_id": 591,
+        "tex_name": "exterrior"
+      }
+    }
+  },
+  {
+    "material": "Water_Spray_2_mtl",
+    "textures": {
+      "_MainTex": {
+        "path_id": 790,
+        "tex_name": "Water_Big_Splashes_TextureSheet"
+      }
+    }
+  },
+  {
+    "material": "01_MB_012",
+    "textures": {
+      "_MainTex": {
+        "path_id": 705,
+        "tex_name": "Ch01_1001_Diffuse"
+      }
+    }
+  },
+  {
+    "material": "Human 2_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 703,
+        "tex_name": "casual_man_color_Text"
+      }
+    }
+  },
+  {
+    "material": "01_MB_023",
+    "textures": {
+      "_MainTex": {
+        "path_id": 946,
+        "tex_name": "Idle_Material _25_A 5"
+      }
+    }
+  },
+  {
+    "material": "01_MB_027",
+    "textures": {
+      "_MainTex": {
+        "path_id": 942,
+        "tex_name": "Ono_Text"
+      }
+    }
+  },
+  {
+    "material": "Dress_Mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 951,
+        "tex_name": "Marzia_Text"
+      }
+    }
+  },
+  {
+    "material": "01_MB_030",
+    "textures": {
+      "_MainTex": {
+        "path_id": 637,
+        "tex_name": "GPS_Material _26_BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Orange",
+    "textures": {}
+  },
+  {
+    "material": "Red_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "White_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "BeemProjector",
+    "textures": {
+      "_FalloffTex": {
+        "path_id": 630,
+        "tex_name": "Falloff"
+      },
+      "_ShadowTex": {
+        "path_id": 852,
+        "tex_name": "Light"
+      }
+    }
+  },
+  {
+    "material": "LightProjector",
+    "textures": {
+      "_FalloffTex": {
+        "path_id": 630,
+        "tex_name": "Falloff"
+      },
+      "_ShadowTex": {
+        "path_id": 852,
+        "tex_name": "Light"
+      }
+    }
+  },
+  {
+    "material": "Shadow_MB_001",
+    "textures": {
+      "_FalloffTex": {
+        "path_id": 630,
+        "tex_name": "Falloff"
+      },
+      "_ShadowTex": {
+        "path_id": 624,
+        "tex_name": "Shadow"
+      }
+    }
+  },
+  {
+    "material": "Foam",
+    "textures": {
+      "_MainTex": {
+        "path_id": 640,
+        "tex_name": "Water-Drops-PNG-File"
+      }
+    }
+  },
+  {
+    "material": "01_MB_034",
+    "textures": {
+      "_MainTex": {
+        "path_id": 794,
+        "tex_name": "Toys"
+      }
+    }
+  },
+  {
+    "material": "charm_mat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 671,
+        "tex_name": "Bus_Charms_Base_color"
+      }
+    }
+  },
+  {
+    "material": "bumperMat",
+    "textures": {
+      "_MainTex": {
+        "path_id": 663,
+        "tex_name": "BumperTexture"
+      }
+    }
+  },
+  {
+    "material": "Flower_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 628,
+        "tex_name": "flower fix_standardSurface2_A"
+      }
+    }
+  },
+  {
+    "material": "Guiter",
+    "textures": {
+      "_MainTex": {
+        "path_id": 643,
+        "tex_name": "Guiter_Mat_guiter_A"
+      }
+    }
+  },
+  {
+    "material": "astro",
+    "textures": {
+      "_MainTex": {
+        "path_id": 945,
+        "tex_name": "astronaut fix _standardSurface2_BaseMap"
+      }
+    }
+  },
+  {
+    "material": "compass",
+    "textures": {
+      "_MainTex": {
+        "path_id": 704,
+        "tex_name": "compass_standardSurface1_BaseMap"
+      }
+    }
+  },
+  {
+    "material": "s5",
+    "textures": {
+      "_MainTex": {
+        "path_id": 954,
+        "tex_name": "c_t_C_m_A"
+      }
+    }
+  },
+  {
+    "material": "FlyerAsteroid",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 873,
+        "tex_name": "FlyerAsteroidEmissive"
+      }
+    }
+  },
+  {
+    "material": "WhiteSmooth",
+    "textures": {}
+  },
+  {
+    "material": "WhiteUnlit",
+    "textures": {}
+  },
+  {
+    "material": "11 - Default",
+    "textures": {}
+  },
+  {
+    "material": "13 - Default",
+    "textures": {}
+  },
+  {
+    "material": "20 - Default",
+    "textures": {}
+  },
+  {
+    "material": "24 - Default",
+    "textures": {}
+  },
+  {
+    "material": "No Name_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Roof_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "car_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "ground_green",
+    "textures": {}
+  },
+  {
+    "material": "insides_2",
+    "textures": {}
+  },
+  {
+    "material": "leaves_palm_243",
+    "textures": {}
+  },
+  {
+    "material": "tank",
+    "textures": {}
+  },
+  {
+    "material": "windows_2",
+    "textures": {}
+  },
+  {
+    "material": "Red Beam",
+    "textures": {}
+  },
+  {
+    "material": "Robot_Color",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 823,
+        "tex_name": "Robot_Normal"
+      },
+      "_MainTex": {
+        "path_id": 622,
+        "tex_name": "Robot_Color"
+      }
+    }
+  },
+  {
+    "material": "Dashboard_MB_006",
+    "textures": {}
+  },
+  {
+    "material": "Gauges",
+    "textures": {
+      "_MainTex": {
+        "path_id": 831,
+        "tex_name": "Tachometer"
+      }
+    }
+  },
+  {
+    "material": "Needle",
+    "textures": {}
+  },
+  {
+    "material": "Needle_Red",
+    "textures": {}
+  },
+  {
+    "material": "Siren_Base",
+    "textures": {}
+  },
+  {
+    "material": "Siren_Blue",
+    "textures": {}
+  },
+  {
+    "material": "Siren_Glass",
+    "textures": {}
+  },
+  {
+    "material": "Siren_Red",
+    "textures": {}
+  },
+  {
+    "material": "Skyline_Color",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 725,
+        "tex_name": "skylineNormal"
+      },
+      "_DetailAlbedoMap": {
+        "path_id": 936,
+        "tex_name": "skylineDetail2"
+      },
+      "_DetailNormalMap": {
+        "path_id": 882,
+        "tex_name": "skylineDetail1Normal"
+      },
+      "_EmissionMap": {
+        "path_id": 754,
+        "tex_name": "skylineEmmisive"
+      },
+      "_MainTex": {
+        "path_id": 685,
+        "tex_name": "skylineColor"
+      },
+      "_SpecGlossMap": {
+        "path_id": 762,
+        "tex_name": "skylineSpecular"
+      }
+    }
+  },
+  {
+    "material": "caterhamDiffuse",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 777,
+        "tex_name": "caterhamNormal"
+      },
+      "_MainTex": {
+        "path_id": 879,
+        "tex_name": "caterhamDiffuse"
+      },
+      "_SpecGlossMap": {
+        "path_id": 802,
+        "tex_name": "caterhamSpecular"
+      }
+    }
+  },
+  {
+    "material": "sofieD",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 706,
+        "tex_name": "sofieN"
+      },
+      "_MainTex": {
+        "path_id": 863,
+        "tex_name": "sofieD"
+      },
+      "_SpecGlossMap": {
+        "path_id": 596,
+        "tex_name": "sofieS"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Body",
+    "textures": {
+      "_MainTex": {
+        "path_id": 865,
+        "tex_name": "Buggy_Body"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Brakelight",
+    "textures": {
+      "_MainTex": {
+        "path_id": 594,
+        "tex_name": "Buggy_Brakelight"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Damper",
+    "textures": {
+      "_MainTex": {
+        "path_id": 832,
+        "tex_name": "Buggy_DamperF"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Dash",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 788,
+        "tex_name": "Buggy_Dash_N"
+      },
+      "_MainTex": {
+        "path_id": 670,
+        "tex_name": "Buggy_Dash"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Engine",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 867,
+        "tex_name": "Buggy_Engine_N"
+      },
+      "_MainTex": {
+        "path_id": 939,
+        "tex_name": "Buggy_Engine"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Frame",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 730,
+        "tex_name": "Buggy_Frame_N"
+      },
+      "_MainTex": {
+        "path_id": 778,
+        "tex_name": "Buggy_Frame"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Headlights",
+    "textures": {
+      "_MainTex": {
+        "path_id": 883,
+        "tex_name": "Buggy_Headlights"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Interior",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 653,
+        "tex_name": "Buggy_Interior_N"
+      },
+      "_MainTex": {
+        "path_id": 678,
+        "tex_name": "Buggy_Interior"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Seats",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 782,
+        "tex_name": "Buggy_Seats_N"
+      },
+      "_MainTex": {
+        "path_id": 871,
+        "tex_name": "Buggy_Seats"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Snorkel",
+    "textures": {
+      "_MainTex": {
+        "path_id": 610,
+        "tex_name": "Buggy_Snorkel"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Spring",
+    "textures": {
+      "_MainTex": {
+        "path_id": 625,
+        "tex_name": "Buggy_Springs"
+      }
+    }
+  },
+  {
+    "material": "Buggy_SteeringWheel",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 741,
+        "tex_name": "Buggy_SteeringWheel_N"
+      },
+      "_MainTex": {
+        "path_id": 931,
+        "tex_name": "Buggy_SteeringWheel"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Tyre",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 875,
+        "tex_name": "Buggy_Wheel_N"
+      },
+      "_MainTex": {
+        "path_id": 887,
+        "tex_name": "Buggy_Wheel"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Winch",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 747,
+        "tex_name": "Buggy_Winch_N"
+      },
+      "_MainTex": {
+        "path_id": 739,
+        "tex_name": "Buggy_Winch"
+      }
+    }
+  },
+  {
+    "material": "Buggy_Windows",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Body",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Brakelights",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Buttom",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Chrome",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Interior",
+    "textures": {
+      "_MainTex": {
+        "path_id": 855,
+        "tex_name": "Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "Bus_InteriorLights",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Rubber",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Stairs",
+    "textures": {
+      "_MainTex": {
+        "path_id": 737,
+        "tex_name": "Bus_Stairs"
+      }
+    }
+  },
+  {
+    "material": "Bus_Taillights",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Windows",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Body_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Buttom_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Chrome_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Dash",
+    "textures": {
+      "_MainTex": {
+        "path_id": 821,
+        "tex_name": "Bus_Dash"
+      }
+    }
+  },
+  {
+    "material": "Bus_Exhaust",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Headlights",
+    "textures": {
+      "_MainTex": {
+        "path_id": 676,
+        "tex_name": "Bus_Headlights"
+      }
+    }
+  },
+  {
+    "material": "Bus_InteriorLights_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Interior_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 638,
+        "tex_name": "Bus_Interior"
+      }
+    }
+  },
+  {
+    "material": "Bus_Rubber_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Stairs_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 829,
+        "tex_name": "Bus_Stairs"
+      }
+    }
+  },
+  {
+    "material": "Bus_SteeringWheel",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Taillights_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Bus_Tyre",
+    "textures": {
+      "_MainTex": {
+        "path_id": 693,
+        "tex_name": "Bus_Tyre"
+      }
+    }
+  },
+  {
+    "material": "Bus_Windows_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Air Filter",
+    "textures": {}
+  },
+  {
+    "material": "Body_MB_017",
+    "textures": {}
+  },
+  {
+    "material": "Brake Disc",
+    "textures": {}
+  },
+  {
+    "material": "Brake Lights",
+    "textures": {}
+  },
+  {
+    "material": "Cap",
+    "textures": {}
+  },
+  {
+    "material": "Chrome",
+    "textures": {}
+  },
+  {
+    "material": "Engine Parts",
+    "textures": {}
+  },
+  {
+    "material": "Exhaust",
+    "textures": {}
+  },
+  {
+    "material": "Grill",
+    "textures": {}
+  },
+  {
+    "material": "Head Lights",
+    "textures": {}
+  },
+  {
+    "material": "Indicator Lights",
+    "textures": {}
+  },
+  {
+    "material": "Mechanic",
+    "textures": {}
+  },
+  {
+    "material": "Plate 1",
+    "textures": {}
+  },
+  {
+    "material": "Plate 2",
+    "textures": {}
+  },
+  {
+    "material": "Rims",
+    "textures": {}
+  },
+  {
+    "material": "Tire_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "White Line",
+    "textures": {}
+  },
+  {
+    "material": "Windows",
+    "textures": {}
+  },
+  {
+    "material": "interior_MB_014",
+    "textures": {}
+  },
+  {
+    "material": "Brakelight_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Buttom",
+    "textures": {}
+  },
+  {
+    "material": "Cabin",
+    "textures": {}
+  },
+  {
+    "material": "Carbonfiber",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 712,
+        "tex_name": "Carbonfiber_N"
+      },
+      "_MainTex": {
+        "path_id": 746,
+        "tex_name": "Carbonfiber"
+      }
+    }
+  },
+  {
+    "material": "Chassis",
+    "textures": {}
+  },
+  {
+    "material": "Color_1",
+    "textures": {}
+  },
+  {
+    "material": "Color_2",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 712,
+        "tex_name": "Carbonfiber_N"
+      },
+      "_MainTex": {
+        "path_id": 746,
+        "tex_name": "Carbonfiber"
+      }
+    }
+  },
+  {
+    "material": "Color_3",
+    "textures": {}
+  },
+  {
+    "material": "Color_4",
+    "textures": {}
+  },
+  {
+    "material": "Mirrors",
+    "textures": {}
+  },
+  {
+    "material": "Rim",
+    "textures": {}
+  },
+  {
+    "material": "Spoiler",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 712,
+        "tex_name": "Carbonfiber_N"
+      },
+      "_MainTex": {
+        "path_id": 746,
+        "tex_name": "Carbonfiber"
+      }
+    }
+  },
+  {
+    "material": "Tire_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Windshield",
+    "textures": {}
+  },
+  {
+    "material": "Body2",
+    "textures": {}
+  },
+  {
+    "material": "Body_MB_018",
+    "textures": {}
+  },
+  {
+    "material": "Brake Lights_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Chrome_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Head Lights_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Indicator Lights_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Mechanic_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Plate",
+    "textures": {}
+  },
+  {
+    "material": "Rims_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Tire_MB_003",
+    "textures": {}
+  },
+  {
+    "material": "Window_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "interior_MB_015",
+    "textures": {}
+  },
+  {
+    "material": "M3_E36 Black",
+    "textures": {}
+  },
+  {
+    "material": "M3_E36 Body",
+    "textures": {}
+  },
+  {
+    "material": "M3_E36 Exhaust",
+    "textures": {}
+  },
+  {
+    "material": "M3_E36 HeadLights_HighBeam",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 592,
+        "tex_name": "M3_E36 Light_normal"
+      },
+      "_EmissionMap": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      },
+      "_MainTex": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 HeadLights_LowBeam",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 592,
+        "tex_name": "M3_E36 Light_normal"
+      },
+      "_EmissionMap": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      },
+      "_MainTex": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 HeadLights_Park",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 592,
+        "tex_name": "M3_E36 Light_normal"
+      },
+      "_MainTex": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 Headlight Glass",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 592,
+        "tex_name": "M3_E36 Light_normal"
+      },
+      "_EmissionMap": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      },
+      "_MainTex": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 Misc",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 775,
+        "tex_name": "M3_E36 Misc_normal"
+      },
+      "_MainTex": {
+        "path_id": 714,
+        "tex_name": "M3_E36 Misc"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 Parklight",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 592,
+        "tex_name": "M3_E36 Light_normal"
+      },
+      "_EmissionMap": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      },
+      "_MainTex": {
+        "path_id": 692,
+        "tex_name": "M3_E36 Light"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 Rims",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 869,
+        "tex_name": "M3_E36 Rim_normal"
+      },
+      "_MainTex": {
+        "path_id": 847,
+        "tex_name": "M3_E36 Rim"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 Wheels",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 793,
+        "tex_name": "M3_E36 Tire_normal"
+      },
+      "_MainTex": {
+        "path_id": 656,
+        "tex_name": "M3_E36 Tire"
+      }
+    }
+  },
+  {
+    "material": "M3_E36 Windows",
+    "textures": {}
+  },
+  {
+    "material": "Angels",
+    "textures": {}
+  },
+  {
+    "material": "Body_MB_019",
+    "textures": {}
+  },
+  {
+    "material": "Brake Lights_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 757,
+        "tex_name": "Brakelights_Illumination"
+      },
+      "_MainTex": {
+        "path_id": 735,
+        "tex_name": "Brakelights"
+      }
+    }
+  },
+  {
+    "material": "Buttom_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Chrome_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Dashboard Glass",
+    "textures": {}
+  },
+  {
+    "material": "Dashboard_MB_007",
+    "textures": {
+      "_MainTex": {
+        "path_id": 688,
+        "tex_name": "Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Engine Block",
+    "textures": {}
+  },
+  {
+    "material": "Indicator Lights_MB_002",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 908,
+        "tex_name": "Headlights"
+      },
+      "_MainTex": {
+        "path_id": 908,
+        "tex_name": "Headlights"
+      }
+    }
+  },
+  {
+    "material": "Interior Buttons",
+    "textures": {}
+  },
+  {
+    "material": "Interior Carpet",
+    "textures": {
+      "_MainTex": {
+        "path_id": 759,
+        "tex_name": "Carpet"
+      }
+    }
+  },
+  {
+    "material": "Interior Dash 2",
+    "textures": {}
+  },
+  {
+    "material": "Interior Dash",
+    "textures": {
+      "_MainTex": {
+        "path_id": 686,
+        "tex_name": "Leather"
+      }
+    }
+  },
+  {
+    "material": "Interior LCD",
+    "textures": {}
+  },
+  {
+    "material": "Interior Leather",
+    "textures": {
+      "_MainTex": {
+        "path_id": 686,
+        "tex_name": "Leather"
+      }
+    }
+  },
+  {
+    "material": "Interior Safebelt Button",
+    "textures": {}
+  },
+  {
+    "material": "Interior Safebelt",
+    "textures": {}
+  },
+  {
+    "material": "Light Bulbs",
+    "textures": {}
+  },
+  {
+    "material": "Light Glass",
+    "textures": {}
+  },
+  {
+    "material": "Mirrors_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Needle_MB_001",
+    "textures": {
+      "_MainTex": {
+        "path_id": 786,
+        "tex_name": "Needle"
+      }
+    }
+  },
+  {
+    "material": "Nuts",
+    "textures": {}
+  },
+  {
+    "material": "Oil Level",
+    "textures": {}
+  },
+  {
+    "material": "Plastic",
+    "textures": {}
+  },
+  {
+    "material": "Rims_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Tires",
+    "textures": {}
+  },
+  {
+    "material": "Windows_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Wipers",
+    "textures": {}
+  },
+  {
+    "material": "Xenon Projector",
+    "textures": {
+      "_MainTex": {
+        "path_id": 908,
+        "tex_name": "Headlights"
+      }
+    }
+  },
+  {
+    "material": "Badge",
+    "textures": {}
+  },
+  {
+    "material": "Body_MB_020",
+    "textures": {}
+  },
+  {
+    "material": "Brake Lights_MB_003",
+    "textures": {}
+  },
+  {
+    "material": "Chrome_MB_003",
+    "textures": {}
+  },
+  {
+    "material": "Exhaust_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Fender Inside",
+    "textures": {}
+  },
+  {
+    "material": "Fod Lights",
+    "textures": {}
+  },
+  {
+    "material": "Glass_MB_033",
+    "textures": {}
+  },
+  {
+    "material": "Grill_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Head Lights_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Lights Inside",
+    "textures": {}
+  },
+  {
+    "material": "Mirrors_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Plate1",
+    "textures": {}
+  },
+  {
+    "material": "Plate2",
+    "textures": {}
+  },
+  {
+    "material": "Rims_MB_003",
+    "textures": {}
+  },
+  {
+    "material": "Tire_MB_004",
+    "textures": {}
+  },
+  {
+    "material": "interior_MB_016",
+    "textures": {}
+  },
+  {
+    "material": "Sedan_Black",
+    "textures": {
+      "_MainTex": {
+        "path_id": 589,
+        "tex_name": "Sedan_Black"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Body",
+    "textures": {}
+  },
+  {
+    "material": "Sedan_Brakelights",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 634,
+        "tex_name": "Sedan_BrakeLight_N"
+      },
+      "_EmissionMap": {
+        "path_id": 846,
+        "tex_name": "Sedan_BrakeLight"
+      },
+      "_MainTex": {
+        "path_id": 846,
+        "tex_name": "Sedan_BrakeLight"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Buttom",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 665,
+        "tex_name": "Sedan_Buttom_N"
+      },
+      "_MainTex": {
+        "path_id": 904,
+        "tex_name": "Sedan_Buttom"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Carpet",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 814,
+        "tex_name": "Sedan_Carpet_N"
+      },
+      "_MainTex": {
+        "path_id": 744,
+        "tex_name": "Sedan_Carpet"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Chrome",
+    "textures": {
+      "_MainTex": {
+        "path_id": 770,
+        "tex_name": "Sedan_Chrome"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Console",
+    "textures": {
+      "_MainTex": {
+        "path_id": 772,
+        "tex_name": "Sedan_Console"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Dash",
+    "textures": {
+      "_MainTex": {
+        "path_id": 864,
+        "tex_name": "Sedan_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Sedan_DoorButtons",
+    "textures": {
+      "_MainTex": {
+        "path_id": 842,
+        "tex_name": "Sedan_Door"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Engine",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 895,
+        "tex_name": "Sedan_Engine_N"
+      },
+      "_MainTex": {
+        "path_id": 828,
+        "tex_name": "Sedan_Engine"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Headlights",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 919,
+        "tex_name": "Sedan_Headlight_N"
+      },
+      "_EmissionMap": {
+        "path_id": 784,
+        "tex_name": "Sedan_Headlight"
+      },
+      "_MainTex": {
+        "path_id": 784,
+        "tex_name": "Sedan_Headlight"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Leather",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 837,
+        "tex_name": "Sedan_Leather_N"
+      },
+      "_MainTex": {
+        "path_id": 700,
+        "tex_name": "Sedan_Leather"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Lights",
+    "textures": {
+      "_MainTex": {
+        "path_id": 911,
+        "tex_name": "Sedan_Lights"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Radiator",
+    "textures": {
+      "_MainTex": {
+        "path_id": 907,
+        "tex_name": "Sedan_Radiator"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Rims",
+    "textures": {}
+  },
+  {
+    "material": "Sedan_SteeringWheel",
+    "textures": {}
+  },
+  {
+    "material": "Sedan_Tyre",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 813,
+        "tex_name": "Sedan_Tyre_N"
+      },
+      "_MainTex": {
+        "path_id": 937,
+        "tex_name": "Sedan_Tyre"
+      }
+    }
+  },
+  {
+    "material": "Sedan_Windows",
+    "textures": {}
+  },
+  {
+    "material": "Sedan_Wood",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 947,
+        "tex_name": "Sedan_Wood_N"
+      },
+      "_MainTex": {
+        "path_id": 729,
+        "tex_name": "Sedan_Wood"
+      }
+    }
+  },
+  {
+    "material": "Skala",
+    "textures": {
+      "_MainTex": {
+        "path_id": 890,
+        "tex_name": "Skala_"
+      }
+    }
+  },
+  {
+    "material": "Skala_2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 769,
+        "tex_name": "Skala_2"
+      }
+    }
+  },
+  {
+    "material": "Skala_Body",
+    "textures": {}
+  },
+  {
+    "material": "Skala_Bump",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 617,
+        "tex_name": "Skala_bump_N"
+      },
+      "_MainTex": {
+        "path_id": 733,
+        "tex_name": "Skala_bump"
+      }
+    }
+  },
+  {
+    "material": "Skala_Carpet",
+    "textures": {
+      "_MainTex": {
+        "path_id": 711,
+        "tex_name": "Skala_Carpet"
+      }
+    }
+  },
+  {
+    "material": "Skala_Chrome",
+    "textures": {}
+  },
+  {
+    "material": "Skala_Exhaust",
+    "textures": {
+      "_MainTex": {
+        "path_id": 633,
+        "tex_name": "Skala_Exhaust"
+      }
+    }
+  },
+  {
+    "material": "Skala_Exhaust2",
+    "textures": {
+      "_MainTex": {
+        "path_id": 615,
+        "tex_name": "Skala_Exhaust2"
+      }
+    }
+  },
+  {
+    "material": "Skala_Generic",
+    "textures": {
+      "_MainTex": {
+        "path_id": 850,
+        "tex_name": "Skala_Generic"
+      }
+    }
+  },
+  {
+    "material": "Skala_Lights",
+    "textures": {
+      "_MainTex": {
+        "path_id": 839,
+        "tex_name": "Skala_Lights"
+      }
+    }
+  },
+  {
+    "material": "Skala_Mirrors",
+    "textures": {}
+  },
+  {
+    "material": "Skala_Rubber",
+    "textures": {}
+  },
+  {
+    "material": "Skala_Tyre",
+    "textures": {
+      "_MainTex": {
+        "path_id": 708,
+        "tex_name": "Skala_Tyre"
+      }
+    }
+  },
+  {
+    "material": "Skala_Windows",
+    "textures": {}
+  },
+  {
+    "material": "T-100_Body",
+    "textures": {}
+  },
+  {
+    "material": "T-100_Buttom",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 683,
+        "tex_name": "T-100_Buttom_N"
+      },
+      "_MainTex": {
+        "path_id": 820,
+        "tex_name": "T-100_Buttom"
+      }
+    }
+  },
+  {
+    "material": "T-100_Interior",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 809,
+        "tex_name": "T-100_Interior_N"
+      },
+      "_MainTex": {
+        "path_id": 938,
+        "tex_name": "T-100_Interior"
+      }
+    }
+  },
+  {
+    "material": "T-100_Lights",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 738,
+        "tex_name": "T-100_Lights_N"
+      },
+      "_EmissionMap": {
+        "path_id": 952,
+        "tex_name": "T-100_Lights"
+      },
+      "_MainTex": {
+        "path_id": 952,
+        "tex_name": "T-100_Lights"
+      }
+    }
+  },
+  {
+    "material": "T-100_Rim",
+    "textures": {
+      "_MainTex": {
+        "path_id": 620,
+        "tex_name": "T-100_Rim"
+      }
+    }
+  },
+  {
+    "material": "T-100_Tyre",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 909,
+        "tex_name": "T-100_Wheel_N"
+      },
+      "_MainTex": {
+        "path_id": 856,
+        "tex_name": "T-100_Wheel"
+      }
+    }
+  },
+  {
+    "material": "T-100_Windows",
+    "textures": {}
+  },
+  {
+    "material": "Rim_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "WheelSide",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 812,
+        "tex_name": "WheelSide_N"
+      },
+      "_MainTex": {
+        "path_id": 817,
+        "tex_name": "WheelSide"
+      }
+    }
+  },
+  {
+    "material": "Wheel_MB_003",
+    "textures": {
+      "_BumpMap": {
+        "path_id": 728,
+        "tex_name": "Wheel_N"
+      },
+      "_MainTex": {
+        "path_id": 903,
+        "tex_name": "Wheel"
+      }
+    }
+  },
+  {
+    "material": "Body_MB_021",
+    "textures": {}
+  },
+  {
+    "material": "Brake Lights_MB_004",
+    "textures": {}
+  },
+  {
+    "material": "Chrome_MB_004",
+    "textures": {}
+  },
+  {
+    "material": "Engine",
+    "textures": {}
+  },
+  {
+    "material": "Grill_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "Headlights",
+    "textures": {}
+  },
+  {
+    "material": "Park Lights",
+    "textures": {}
+  },
+  {
+    "material": "Reverse lights",
+    "textures": {}
+  },
+  {
+    "material": "Stripes_MB_001",
+    "textures": {}
+  },
+  {
+    "material": "Windows_MB_002",
+    "textures": {}
+  },
+  {
+    "material": "ParticleDebris",
+    "textures": {
+      "_MainTex": {
+        "path_id": 657,
+        "tex_name": "DebrisSheet"
+      }
+    }
+  },
+  {
+    "material": "ParticleFirework",
+    "textures": {
+      "_MainTex": {
+        "path_id": 587,
+        "tex_name": "ParticleFlare"
+      }
+    }
+  },
+  {
+    "material": "ParticleSmokeWhite",
+    "textures": {
+      "_MainTex": {
+        "path_id": 662,
+        "tex_name": "SmokeSprite"
+      }
+    }
+  },
+  {
+    "material": "ParticleSpark",
+    "textures": {
+      "_MainTex": {
+        "path_id": 602,
+        "tex_name": "Spark"
+      }
+    }
+  },
+  {
+    "material": "RCCExhaust",
+    "textures": {
+      "_MainTex": {
+        "path_id": 662,
+        "tex_name": "SmokeSprite"
+      }
+    }
+  },
+  {
+    "material": "RCCExhaustFlame",
+    "textures": {
+      "_MainTex": {
+        "path_id": 662,
+        "tex_name": "SmokeSprite"
+      }
+    }
+  },
+  {
+    "material": "RCCSkidmarks_ Grass",
+    "textures": {
+      "_MainTex": {
+        "path_id": 780,
+        "tex_name": "Skidmarks"
+      }
+    }
+  },
+  {
+    "material": "RCCSkidmarks_ Sand",
+    "textures": {
+      "_MainTex": {
+        "path_id": 780,
+        "tex_name": "Skidmarks"
+      }
+    }
+  },
+  {
+    "material": "RCCSkidmarks_Asphalt",
+    "textures": {
+      "_MainTex": {
+        "path_id": 780,
+        "tex_name": "Skidmarks"
+      }
+    }
+  },
+  {
+    "material": "RCCWheelBurnout",
+    "textures": {
+      "_MainTex": {
+        "path_id": 732,
+        "tex_name": "SmokeIcon"
+      }
+    }
+  },
+  {
+    "material": "RCCWheelSlip",
+    "textures": {
+      "_MainTex": {
+        "path_id": 662,
+        "tex_name": "SmokeSprite"
+      }
+    }
+  },
+  {
+    "material": "LightProjector_MB_001",
+    "textures": {
+      "_FalloffTex": {
+        "path_id": 684,
+        "tex_name": "Falloff"
+      },
+      "_ShadowTex": {
+        "path_id": 892,
+        "tex_name": "FlashlightCookie"
+      }
+    }
+  },
+  {
+    "material": "LightTrail",
+    "textures": {}
+  },
+  {
+    "material": "VehicleShadowProjector",
+    "textures": {
+      "_FalloffTex": {
+        "path_id": 684,
+        "tex_name": "Falloff"
+      },
+      "_ShadowTex": {
+        "path_id": 940,
+        "tex_name": "VehicleShadow"
+      }
+    }
+  },
+  {
+    "material": "FpsGlass",
+    "textures": {
+      "_MainTex": {
+        "path_id": 803,
+        "tex_name": "Glass"
+      }
+    }
+  },
+  {
+    "material": "LiberationSans SDF - Drop Shadow",
+    "textures": {
+      "_MainTex": {
+        "path_id": 16,
+        "tex_name": "Scan (2026521181613808)"
+      }
+    }
+  },
+  {
+    "material": "LiberationSans SDF - Outline",
+    "textures": {
+      "_MainTex": {
+        "path_id": 16,
+        "tex_name": "Scan (2026521181613808)"
+      }
+    }
+  },
+  {
+    "material": "s7 Charm",
+    "textures": {
+      "_Cube": {
+        "path_id": 2292,
+        "tex_name": ""
+      },
+      "_MainTex": {
+        "path_id": 932,
+        "tex_name": "5_Charms_5Charms_BaseMap"
+      }
+    }
+  },
+  {
+    "material": "Collider",
+    "textures": {
+      "_MainTex": {
+        "path_id": 773,
+        "tex_name": "GridBox_Collider"
+      }
+    }
+  },
+  {
+    "material": "EdgePicker",
+    "textures": {}
+  },
+  {
+    "material": "EdgePickerHDRP",
+    "textures": {}
+  },
+  {
+    "material": "FacePicker",
+    "textures": {}
+  },
+  {
+    "material": "FacePickerHDRP",
+    "textures": {}
+  },
+  {
+    "material": "InvisibleFace",
+    "textures": {}
+  },
+  {
+    "material": "NoDraw",
+    "textures": {
+      "_MainTex": {
+        "path_id": 689,
+        "tex_name": "GridBox_NoDraw"
+      }
+    }
+  },
+  {
+    "material": "ProBuilderDefault",
+    "textures": {
+      "_MainTex": {
+        "path_id": 727,
+        "tex_name": "GridBox_Default"
+      }
+    }
+  },
+  {
+    "material": "StandardVertexColorHDRP",
+    "textures": {}
+  },
+  {
+    "material": "StandardVertexColorLWRP",
+    "textures": {}
+  },
+  {
+    "material": "Trigger",
+    "textures": {
+      "_MainTex": {
+        "path_id": 857,
+        "tex_name": "GridBox_Trigger"
+      }
+    }
+  },
+  {
+    "material": "UnlitVertexColor",
+    "textures": {}
+  },
+  {
+    "material": "VertexPicker",
+    "textures": {}
+  },
+  {
+    "material": "VertexPickerHDRP",
+    "textures": {}
+  },
+  {
+    "material": "Font Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 752,
+        "tex_name": "Font Texture"
+      }
+    }
+  },
+  {
+    "material": "Font Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 761,
+        "tex_name": "Font Texture"
+      }
+    }
+  },
+  {
+    "material": "TextMeshPro/Sprite",
+    "textures": {
+      "_MainTex": {
+        "path_id": 920,
+        "tex_name": "EmojiOne"
+      }
+    }
+  },
+  {
+    "material": "HighPoly_Dashboard",
+    "textures": {
+      "_MainTex": {
+        "path_id": 836,
+        "tex_name": "HighPoly_Dashboard"
+      }
+    }
+  },
+  {
+    "material": "Material #52",
+    "textures": {
+      "_MainTex": {
+        "path_id": 661,
+        "tex_name": "BaseMap_2"
+      }
+    }
+  },
+  {
+    "material": "DOTCIRFUL Regular SDF Material",
+    "textures": {
+      "_MainTex": {
+        "path_id": 960,
+        "tex_name": "DOTCIRFUL Regular SDF Atlas"
+      }
+    }
+  },
+  {
+    "material": "Highpoly_Dashboard",
+    "textures": {
+      "_EmissionMap": {
+        "path_id": 924,
+        "tex_name": "Taj_Dashboard_Em"
+      },
+      "_MainTex": {
+        "path_id": 651,
+        "tex_name": "Taj_Dashboard"
+      }
+    }
+  }
+]

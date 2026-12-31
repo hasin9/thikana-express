@@ -1,0 +1,4822 @@
+{
+  "counts": {
+    "models": 1396,
+    "textures": 1206,
+    "mesh_index": 1396,
+    "texture_index": 1200,
+    "scene_links": 21573,
+    "material_map": 814
+  },
+  "unresolved_scene_mesh_path_ids": [
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 681,
+      "materials": [
+        {
+          "path_id": 78,
+          "name": "L"
+        }
+      ],
+      "mesh_path_id": 1
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13966,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1812
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 940,
+      "materials": [
+        {
+          "path_id": 192,
+          "name": "GL 1_MB_005"
+        }
+      ],
+      "mesh_path_id": 95
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14421,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 56
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19115,
+      "materials": [
+        {
+          "path_id": 116,
+          "name": "Light 2"
+        }
+      ],
+      "mesh_path_id": 1276
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6184,
+      "materials": [
+        {
+          "path_id": 217,
+          "name": "GL 1_MB_008"
+        }
+      ],
+      "mesh_path_id": 980
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13899,
+      "materials": [
+        {
+          "path_id": 129,
+          "name": "Base_MB_010"
+        }
+      ],
+      "mesh_path_id": 16
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6981,
+      "materials": [
+        {
+          "path_id": 207,
+          "name": "interior_MB_010"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7815,
+      "materials": [
+        {
+          "path_id": 40,
+          "name": "GL 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 86
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6468,
+      "materials": [
+        {
+          "path_id": 166,
+          "name": "Glass 6_MB_001"
+        }
+      ],
+      "mesh_path_id": 17
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9335,
+      "materials": [
+        {
+          "path_id": 217,
+          "name": "GL 1_MB_008"
+        }
+      ],
+      "mesh_path_id": 61
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19167,
+      "materials": [
+        {
+          "path_id": 49,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 1224
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10378,
+      "materials": [
+        {
+          "path_id": 200,
+          "name": "GL 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 32
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14081,
+      "materials": [
+        {
+          "path_id": 47,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 1532
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5245,
+      "materials": [
+        {
+          "path_id": 91,
+          "name": "Base_MB_008"
+        }
+      ],
+      "mesh_path_id": 1659
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14077,
+      "materials": [
+        {
+          "path_id": 173,
+          "name": "01 2_MB_002"
+        }
+      ],
+      "mesh_path_id": 1836
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13512,
+      "materials": [
+        {
+          "path_id": 250,
+          "name": "Base_MB_016"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12707,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6823,
+      "materials": [
+        {
+          "path_id": 254,
+          "name": "Light_MB_012"
+        }
+      ],
+      "mesh_path_id": 22
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17129,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1339
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 874,
+      "materials": [
+        {
+          "path_id": 28,
+          "name": "interior_MB_002"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6548,
+      "materials": [
+        {
+          "path_id": 173,
+          "name": "01 2_MB_002"
+        }
+      ],
+      "mesh_path_id": 55
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4405,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4406,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7835,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10628,
+      "materials": [
+        {
+          "path_id": 250,
+          "name": "Base_MB_016"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3001,
+      "materials": [
+        {
+          "path_id": 11,
+          "name": "DarkGlass 1"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5031,
+      "materials": [
+        {
+          "path_id": 312,
+          "name": "WhiteUnlit"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2975,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 17
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6236,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 93
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1956,
+      "materials": [
+        {
+          "path_id": 21,
+          "name": "Dashboard"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1955,
+      "materials": [
+        {
+          "path_id": 21,
+          "name": "Dashboard"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9240,
+      "materials": [
+        {
+          "path_id": 241,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 55
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18577,
+      "materials": [
+        {
+          "path_id": 137,
+          "name": "Base 1_MB_008"
+        }
+      ],
+      "mesh_path_id": 1756
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13597,
+      "materials": [
+        {
+          "path_id": 12,
+          "name": "Dashboard 1"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8978,
+      "materials": [
+        {
+          "path_id": 49,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6570,
+      "materials": [
+        {
+          "path_id": 3,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 290
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4514,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 416
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3028,
+      "materials": [
+        {
+          "path_id": 279,
+          "name": "Light 1_MB_008"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16839,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 1854
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7413,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 5
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9570,
+      "materials": [
+        {
+          "path_id": 115,
+          "name": "Glass 5"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10522,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5154,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 114
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13205,
+      "materials": [
+        {
+          "path_id": 153,
+          "name": "01_MB_004"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15063,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 24
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7438,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5033,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        }
+      ],
+      "mesh_path_id": 104
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3733,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 1827
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13338,
+      "materials": [
+        {
+          "path_id": 91,
+          "name": "Base_MB_008"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5046,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 7
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7011,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7830,
+      "materials": [
+        {
+          "path_id": 180,
+          "name": "GL_MB_002"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5171,
+      "materials": [
+        {
+          "path_id": 38,
+          "name": "Base 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 975
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2525,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        }
+      ],
+      "mesh_path_id": 17
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17994,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1132
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12556,
+      "materials": [
+        {
+          "path_id": 250,
+          "name": "Base_MB_016"
+        }
+      ],
+      "mesh_path_id": 24
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7129,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1188
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1977,
+      "materials": [
+        {
+          "path_id": 24,
+          "name": "Light"
+        }
+      ],
+      "mesh_path_id": 35
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2885,
+      "materials": [
+        {
+          "path_id": 267,
+          "name": "Base_MB_017"
+        }
+      ],
+      "mesh_path_id": 1267
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14181,
+      "materials": [
+        {
+          "path_id": 312,
+          "name": "WhiteUnlit"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3391,
+      "materials": [
+        {
+          "path_id": 65,
+          "name": "Deashboard 1"
+        }
+      ],
+      "mesh_path_id": 1410
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3626,
+      "materials": [
+        {
+          "path_id": 116,
+          "name": "Light 2"
+        }
+      ],
+      "mesh_path_id": 92
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15163,
+      "materials": [
+        {
+          "path_id": 571,
+          "name": "Highpoly_Dashboard"
+        }
+      ],
+      "mesh_path_id": 22
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19013,
+      "materials": [
+        {
+          "path_id": 153,
+          "name": "01_MB_004"
+        }
+      ],
+      "mesh_path_id": 1842
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1659,
+      "materials": [
+        {
+          "path_id": 236,
+          "name": "Purple"
+        }
+      ],
+      "mesh_path_id": 48
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17695,
+      "materials": [
+        {
+          "path_id": 216,
+          "name": "Base_MB_014"
+        }
+      ],
+      "mesh_path_id": 1516
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3825,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 24
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15411,
+      "materials": [
+        {
+          "path_id": 228,
+          "name": "Light_MB_008"
+        }
+      ],
+      "mesh_path_id": 17
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14231,
+      "materials": [
+        {
+          "path_id": 131,
+          "name": "GL_MB_001"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14892,
+      "materials": [
+        {
+          "path_id": 242,
+          "name": "Deashboard 1"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17028,
+      "materials": [
+        {
+          "path_id": 144,
+          "name": "Base_MB_011"
+        }
+      ],
+      "mesh_path_id": 1162
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2319,
+      "materials": [
+        {
+          "path_id": 218,
+          "name": "GL 2_MB_006"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2330,
+      "materials": [
+        {
+          "path_id": 296,
+          "name": "Red_MB_001"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10816,
+      "materials": [
+        {
+          "path_id": 60,
+          "name": "L2"
+        }
+      ],
+      "mesh_path_id": 46
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9023,
+      "materials": [
+        {
+          "path_id": 99,
+          "name": "GL 1_MB_004"
+        }
+      ],
+      "mesh_path_id": 17
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15561,
+      "materials": [
+        {
+          "path_id": 216,
+          "name": "Base_MB_014"
+        }
+      ],
+      "mesh_path_id": 121
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2464,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 93
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16030,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1283
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18175,
+      "materials": [
+        {
+          "path_id": 200,
+          "name": "GL 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 1356
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1857,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 3
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15921,
+      "materials": [
+        {
+          "path_id": 49,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 1200
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6841,
+      "materials": [
+        {
+          "path_id": 31,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19696,
+      "materials": [
+        {
+          "path_id": 151,
+          "name": "01 2_MB_001"
+        },
+        {
+          "path_id": 153,
+          "name": "01_MB_004"
+        }
+      ],
+      "mesh_path_id": 1032
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6344,
+      "materials": [
+        {
+          "path_id": 91,
+          "name": "Base_MB_008"
+        }
+      ],
+      "mesh_path_id": 60
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6864,
+      "materials": [
+        {
+          "path_id": 283,
+          "name": "Base 1_MB_011"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15212,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14233,
+      "materials": [
+        {
+          "path_id": 191,
+          "name": "interior_MB_007"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4217,
+      "materials": [
+        {
+          "path_id": 216,
+          "name": "Base_MB_014"
+        }
+      ],
+      "mesh_path_id": 61
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10729,
+      "materials": [
+        {
+          "path_id": 49,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18798,
+      "materials": [
+        {
+          "path_id": 116,
+          "name": "Light 2"
+        }
+      ],
+      "mesh_path_id": 1276
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13921,
+      "materials": [
+        {
+          "path_id": 15,
+          "name": "Interior 1"
+        }
+      ],
+      "mesh_path_id": 113
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16132,
+      "materials": [
+        {
+          "path_id": 275,
+          "name": "Base_MB_018"
+        }
+      ],
+      "mesh_path_id": 1653
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4578,
+      "materials": [
+        {
+          "path_id": 104,
+          "name": "interior_MB_005"
+        }
+      ],
+      "mesh_path_id": 416
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2742,
+      "materials": [
+        {
+          "path_id": 192,
+          "name": "GL 1_MB_005"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4322,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 6
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4342,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 247
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7758,
+      "materials": [
+        {
+          "path_id": 10,
+          "name": "Default-Material"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14400,
+      "materials": [
+        {
+          "path_id": 207,
+          "name": "interior_MB_010"
+        }
+      ],
+      "mesh_path_id": 56
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17694,
+      "materials": [
+        {
+          "path_id": 186,
+          "name": "HDLight_MB_001"
+        }
+      ],
+      "mesh_path_id": 1008
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15232,
+      "materials": [
+        {
+          "path_id": 47,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 97
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6899,
+      "materials": [
+        {
+          "path_id": 99,
+          "name": "GL 1_MB_004"
+        }
+      ],
+      "mesh_path_id": 93
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15899,
+      "materials": [
+        {
+          "path_id": 187,
+          "name": "Light_MB_007"
+        }
+      ],
+      "mesh_path_id": 1804
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3218,
+      "materials": [
+        {
+          "path_id": 148,
+          "name": "Light_MB_006"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19355,
+      "materials": [
+        {
+          "path_id": 30,
+          "name": "Base 2"
+        }
+      ],
+      "mesh_path_id": 1553
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5802,
+      "materials": [
+        {
+          "path_id": 159,
+          "name": "Base_MB_012"
+        }
+      ],
+      "mesh_path_id": 61
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6131,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        }
+      ],
+      "mesh_path_id": 32
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15511,
+      "materials": [
+        {
+          "path_id": 99,
+          "name": "GL 1_MB_004"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7025,
+      "materials": [
+        {
+          "path_id": 254,
+          "name": "Light_MB_012"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13651,
+      "materials": [
+        {
+          "path_id": 159,
+          "name": "Base_MB_012"
+        }
+      ],
+      "mesh_path_id": 1692
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12332,
+      "materials": [
+        {
+          "path_id": 278,
+          "name": "L2 1"
+        }
+      ],
+      "mesh_path_id": 6
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4378,
+      "materials": [
+        {
+          "path_id": 86,
+          "name": "Light_MB_003"
+        }
+      ],
+      "mesh_path_id": 95
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4181,
+      "materials": [
+        {
+          "path_id": 187,
+          "name": "Light_MB_007"
+        }
+      ],
+      "mesh_path_id": 63
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2984,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4814,
+      "materials": [
+        {
+          "path_id": 254,
+          "name": "Light_MB_012"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4079,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12149,
+      "materials": [
+        {
+          "path_id": 275,
+          "name": "Base_MB_018"
+        }
+      ],
+      "mesh_path_id": 94
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8111,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1775
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12086,
+      "materials": [
+        {
+          "path_id": 241,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 83
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8141,
+      "materials": [
+        {
+          "path_id": 175,
+          "name": "01_MB_005"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10393,
+      "materials": [
+        {
+          "path_id": 41,
+          "name": "GL 2_MB_001"
+        }
+      ],
+      "mesh_path_id": 83
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2830,
+      "materials": [
+        {
+          "path_id": 138,
+          "name": "GL 1_MB_003"
+        }
+      ],
+      "mesh_path_id": 1788
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13225,
+      "materials": [
+        {
+          "path_id": 260,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9654,
+      "materials": [
+        {
+          "path_id": 129,
+          "name": "Base_MB_010"
+        }
+      ],
+      "mesh_path_id": 42
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1449,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 34
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3862,
+      "materials": [
+        {
+          "path_id": 65,
+          "name": "Deashboard 1"
+        }
+      ],
+      "mesh_path_id": 86
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3877,
+      "materials": [
+        {
+          "path_id": 232,
+          "name": "ForLight"
+        }
+      ],
+      "mesh_path_id": 20
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5932,
+      "materials": [
+        {
+          "path_id": 113,
+          "name": "Base 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 86
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8520,
+      "materials": [
+        {
+          "path_id": 153,
+          "name": "01_MB_004"
+        }
+      ],
+      "mesh_path_id": 75
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1155,
+      "materials": [
+        {
+          "path_id": 144,
+          "name": "Base_MB_011"
+        }
+      ],
+      "mesh_path_id": 10
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1855,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15276,
+      "materials": [
+        {
+          "path_id": 39,
+          "name": "Dashboard_MB_001"
+        },
+        {
+          "path_id": 569,
+          "name": "Material #52"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3356,
+      "materials": [
+        {
+          "path_id": 227,
+          "name": "Light 1_MB_004"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1288,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 100
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19769,
+      "materials": [
+        {
+          "path_id": 207,
+          "name": "interior_MB_010"
+        }
+      ],
+      "mesh_path_id": 1185
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4580,
+      "materials": [
+        {
+          "path_id": 228,
+          "name": "Light_MB_008"
+        }
+      ],
+      "mesh_path_id": 416
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11719,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 1749
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3562,
+      "materials": [
+        {
+          "path_id": 100,
+          "name": "GL 2_MB_002"
+        }
+      ],
+      "mesh_path_id": 1485
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10147,
+      "materials": [
+        {
+          "path_id": 113,
+          "name": "Base 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 1662
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2479,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8215,
+      "materials": [
+        {
+          "path_id": 115,
+          "name": "Glass 5"
+        }
+      ],
+      "mesh_path_id": 20
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16919,
+      "materials": [
+        {
+          "path_id": 200,
+          "name": "GL 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 1649
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6910,
+      "materials": [
+        {
+          "path_id": 267,
+          "name": "Base_MB_017"
+        }
+      ],
+      "mesh_path_id": 17
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19603,
+      "materials": [
+        {
+          "path_id": 8,
+          "name": "URPUnlitTextureArray"
+        }
+      ],
+      "mesh_path_id": 367
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18514,
+      "materials": [
+        {
+          "path_id": 231,
+          "name": "Base_MB_015"
+        }
+      ],
+      "mesh_path_id": 1355
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12104,
+      "materials": [
+        {
+          "path_id": 3,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 24
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1591,
+      "materials": [
+        {
+          "path_id": 105,
+          "name": "Base_MB_009"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1594,
+      "materials": [
+        {
+          "path_id": 105,
+          "name": "Base_MB_009"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8476,
+      "materials": [
+        {
+          "path_id": 228,
+          "name": "Light_MB_008"
+        }
+      ],
+      "mesh_path_id": 96
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11196,
+      "materials": [
+        {
+          "path_id": 116,
+          "name": "Light 2"
+        }
+      ],
+      "mesh_path_id": 1008
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8851,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1568,
+      "materials": [
+        {
+          "path_id": 91,
+          "name": "Base_MB_008"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3903,
+      "materials": [
+        {
+          "path_id": 93,
+          "name": "L 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 53
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3907,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11496,
+      "materials": [
+        {
+          "path_id": 250,
+          "name": "Base_MB_016"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15390,
+      "materials": [
+        {
+          "path_id": 40,
+          "name": "GL 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12544,
+      "materials": [
+        {
+          "path_id": 258,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 5
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18825,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1654
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 933,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 100
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9713,
+      "materials": [
+        {
+          "path_id": 131,
+          "name": "GL_MB_001"
+        }
+      ],
+      "mesh_path_id": 85
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4036,
+      "materials": [
+        {
+          "path_id": 271,
+          "name": "Light_MB_013"
+        }
+      ],
+      "mesh_path_id": 108
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9419,
+      "materials": [
+        {
+          "path_id": 284,
+          "name": "GL 1_MB_009"
+        }
+      ],
+      "mesh_path_id": 75
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3015,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10944,
+      "materials": [
+        {
+          "path_id": 164,
+          "name": "Base 1_MB_009"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5160,
+      "materials": [
+        {
+          "path_id": 28,
+          "name": "interior_MB_002"
+        }
+      ],
+      "mesh_path_id": 86
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8826,
+      "materials": [
+        {
+          "path_id": 243,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5143,
+      "materials": [
+        {
+          "path_id": 164,
+          "name": "Base 1_MB_009"
+        }
+      ],
+      "mesh_path_id": 3
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11120,
+      "materials": [
+        {
+          "path_id": 250,
+          "name": "Base_MB_016"
+        }
+      ],
+      "mesh_path_id": 5
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17579,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        }
+      ],
+      "mesh_path_id": 1357
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8992,
+      "materials": [
+        {
+          "path_id": 228,
+          "name": "Light_MB_008"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2913,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 92
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4254,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 92
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4255,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17252,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1178
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10150,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 1722
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2745,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19338,
+      "materials": [
+        {
+          "path_id": 191,
+          "name": "interior_MB_007"
+        }
+      ],
+      "mesh_path_id": 1755
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 13312,
+      "materials": [
+        {
+          "path_id": 178,
+          "name": "Base_MB_013"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15904,
+      "materials": [
+        {
+          "path_id": 175,
+          "name": "01_MB_005"
+        }
+      ],
+      "mesh_path_id": 1841
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10618,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17987,
+      "materials": [
+        {
+          "path_id": 67,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 1292
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12653,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 6
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8863,
+      "materials": [
+        {
+          "path_id": 235,
+          "name": "Light_MB_009"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1178,
+      "materials": [
+        {
+          "path_id": 283,
+          "name": "Base 1_MB_011"
+        }
+      ],
+      "mesh_path_id": 61
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3551,
+      "materials": [
+        {
+          "path_id": 47,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 53
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17922,
+      "materials": [
+        {
+          "path_id": 173,
+          "name": "01 2_MB_002"
+        }
+      ],
+      "mesh_path_id": 1791
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15334,
+      "materials": [
+        {
+          "path_id": 250,
+          "name": "Base_MB_016"
+        }
+      ],
+      "mesh_path_id": 1321
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12726,
+      "materials": [
+        {
+          "path_id": 116,
+          "name": "Light 2"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19628,
+      "materials": [
+        {
+          "path_id": 138,
+          "name": "GL 1_MB_003"
+        }
+      ],
+      "mesh_path_id": 1080
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16951,
+      "materials": [
+        {
+          "path_id": 178,
+          "name": "Base_MB_013"
+        }
+      ],
+      "mesh_path_id": 1530
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12132,
+      "materials": [
+        {
+          "path_id": 150,
+          "name": "01 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2855,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 1479
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3043,
+      "materials": [
+        {
+          "path_id": 11,
+          "name": "DarkGlass 1"
+        }
+      ],
+      "mesh_path_id": 63
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14529,
+      "materials": [
+        {
+          "path_id": 47,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 56
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1648,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10415,
+      "materials": [
+        {
+          "path_id": 48,
+          "name": "Deashboard 1"
+        }
+      ],
+      "mesh_path_id": 1554
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14498,
+      "materials": [],
+      "mesh_path_id": 56
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18484,
+      "materials": [
+        {
+          "path_id": 28,
+          "name": "interior_MB_002"
+        }
+      ],
+      "mesh_path_id": 1565
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18823,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1082
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2527,
+      "materials": [
+        {
+          "path_id": 175,
+          "name": "01_MB_005"
+        }
+      ],
+      "mesh_path_id": 6
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17928,
+      "materials": [
+        {
+          "path_id": 40,
+          "name": "GL 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 1098
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9041,
+      "materials": [
+        {
+          "path_id": 200,
+          "name": "GL 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11369,
+      "materials": [
+        {
+          "path_id": 571,
+          "name": "Highpoly_Dashboard"
+        }
+      ],
+      "mesh_path_id": 1829
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6395,
+      "materials": [
+        {
+          "path_id": 12,
+          "name": "Dashboard 1"
+        }
+      ],
+      "mesh_path_id": 1250
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10397,
+      "materials": [
+        {
+          "path_id": 270,
+          "name": "L2_MB_001"
+        }
+      ],
+      "mesh_path_id": 70
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 834,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4777,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 85
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16705,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1274
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2502,
+      "materials": [
+        {
+          "path_id": 241,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 192
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16954,
+      "materials": [
+        {
+          "path_id": 30,
+          "name": "Base 2"
+        }
+      ],
+      "mesh_path_id": 1553
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8887,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1755
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 886,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4819,
+      "materials": [
+        {
+          "path_id": 23,
+          "name": "HDLight"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3042,
+      "materials": [
+        {
+          "path_id": 207,
+          "name": "interior_MB_010"
+        }
+      ],
+      "mesh_path_id": 8
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 998,
+      "materials": [
+        {
+          "path_id": 74,
+          "name": "Base_MB_003"
+        }
+      ],
+      "mesh_path_id": 105
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4188,
+      "materials": [
+        {
+          "path_id": 187,
+          "name": "Light_MB_007"
+        }
+      ],
+      "mesh_path_id": 1711
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2315,
+      "materials": [
+        {
+          "path_id": 199,
+          "name": "Dashboard_MB_005"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10516,
+      "materials": [
+        {
+          "path_id": 11,
+          "name": "DarkGlass 1"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16811,
+      "materials": [
+        {
+          "path_id": 275,
+          "name": "Base_MB_018"
+        }
+      ],
+      "mesh_path_id": 1819
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9224,
+      "materials": [
+        {
+          "path_id": 16,
+          "name": "Light 1"
+        }
+      ],
+      "mesh_path_id": 993
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19242,
+      "materials": [
+        {
+          "path_id": 283,
+          "name": "Base 1_MB_011"
+        }
+      ],
+      "mesh_path_id": 1519
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8479,
+      "materials": [
+        {
+          "path_id": 31,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18524,
+      "materials": [
+        {
+          "path_id": 208,
+          "name": "GL 1_MB_007"
+        },
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 1083
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10367,
+      "materials": [
+        {
+          "path_id": 231,
+          "name": "Base_MB_015"
+        }
+      ],
+      "mesh_path_id": 1559
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18047,
+      "materials": [
+        {
+          "path_id": 7,
+          "name": "HP_Dashboard"
+        }
+      ],
+      "mesh_path_id": 1830
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15400,
+      "materials": [
+        {
+          "path_id": 56,
+          "name": "Base 1_MB_003"
+        }
+      ],
+      "mesh_path_id": 45
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3878,
+      "materials": [
+        {
+          "path_id": 8,
+          "name": "URPUnlitTextureArray"
+        }
+      ],
+      "mesh_path_id": 56
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1963,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 7818,
+      "materials": [
+        {
+          "path_id": 28,
+          "name": "interior_MB_002"
+        }
+      ],
+      "mesh_path_id": 87
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10725,
+      "materials": [
+        {
+          "path_id": 207,
+          "name": "interior_MB_010"
+        }
+      ],
+      "mesh_path_id": 95
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11955,
+      "materials": [
+        {
+          "path_id": 228,
+          "name": "Light_MB_008"
+        }
+      ],
+      "mesh_path_id": 105
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5349,
+      "materials": [
+        {
+          "path_id": 153,
+          "name": "01_MB_004"
+        }
+      ],
+      "mesh_path_id": 35
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8461,
+      "materials": [
+        {
+          "path_id": 158,
+          "name": "Base Light_MB_001"
+        }
+      ],
+      "mesh_path_id": 27
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9056,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 62
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4673,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 48
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11529,
+      "materials": [
+        {
+          "path_id": 159,
+          "name": "Base_MB_012"
+        }
+      ],
+      "mesh_path_id": 1692
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18704,
+      "materials": [
+        {
+          "path_id": 99,
+          "name": "GL 1_MB_004"
+        }
+      ],
+      "mesh_path_id": 1130
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19156,
+      "materials": [
+        {
+          "path_id": 38,
+          "name": "Base 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 1702
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5122,
+      "materials": [
+        {
+          "path_id": 187,
+          "name": "Light_MB_007"
+        }
+      ],
+      "mesh_path_id": 1796
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11026,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 47
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1699,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1698,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 50
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19407,
+      "materials": [
+        {
+          "path_id": 67,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 1699
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17755,
+      "materials": [
+        {
+          "path_id": 4,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1013
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18012,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 1186
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8424,
+      "materials": [
+        {
+          "path_id": 28,
+          "name": "interior_MB_002"
+        }
+      ],
+      "mesh_path_id": 56
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5228,
+      "materials": [
+        {
+          "path_id": 108,
+          "name": "Light 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5286,
+      "materials": [
+        {
+          "path_id": 57,
+          "name": "Base_MB_002"
+        }
+      ],
+      "mesh_path_id": 163
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17614,
+      "materials": [
+        {
+          "path_id": 129,
+          "name": "Base_MB_010"
+        }
+      ],
+      "mesh_path_id": 1003
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19487,
+      "materials": [
+        {
+          "path_id": 5,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 1794
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17007,
+      "materials": [
+        {
+          "path_id": 172,
+          "name": "01 1_MB_002"
+        }
+      ],
+      "mesh_path_id": 1030
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10598,
+      "materials": [
+        {
+          "path_id": 164,
+          "name": "Base 1_MB_009"
+        }
+      ],
+      "mesh_path_id": 33
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15682,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 35
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1640,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 15
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5509,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 1202
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5575,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 92
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4896,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 16
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3046,
+      "materials": [
+        {
+          "path_id": 31,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 70
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 6469,
+      "materials": [
+        {
+          "path_id": 175,
+          "name": "01_MB_005"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 837,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 30
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 873,
+      "materials": [
+        {
+          "path_id": 243,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 4
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 10084,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 1593
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3573,
+      "materials": [
+        {
+          "path_id": 41,
+          "name": "GL 2_MB_001"
+        }
+      ],
+      "mesh_path_id": 96
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9863,
+      "materials": [
+        {
+          "path_id": 116,
+          "name": "Light 2"
+        }
+      ],
+      "mesh_path_id": 59
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8045,
+      "materials": [
+        {
+          "path_id": 11,
+          "name": "DarkGlass 1"
+        }
+      ],
+      "mesh_path_id": 12
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 18063,
+      "materials": [
+        {
+          "path_id": 263,
+          "name": "L 1"
+        }
+      ],
+      "mesh_path_id": 972
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9811,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 1593
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 14142,
+      "materials": [
+        {
+          "path_id": 200,
+          "name": "GL 1_MB_006"
+        }
+      ],
+      "mesh_path_id": 38
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 15833,
+      "materials": [
+        {
+          "path_id": 104,
+          "name": "interior_MB_005"
+        }
+      ],
+      "mesh_path_id": 1173
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17814,
+      "materials": [
+        {
+          "path_id": 12,
+          "name": "Dashboard 1"
+        }
+      ],
+      "mesh_path_id": 1012
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 8712,
+      "materials": [
+        {
+          "path_id": 75,
+          "name": "GL"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17532,
+      "materials": [
+        {
+          "path_id": 138,
+          "name": "GL 1_MB_003"
+        }
+      ],
+      "mesh_path_id": 1545
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9785,
+      "materials": [
+        {
+          "path_id": 187,
+          "name": "Light_MB_007"
+        }
+      ],
+      "mesh_path_id": 100
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4330,
+      "materials": [
+        {
+          "path_id": 83,
+          "name": "Base_MB_006"
+        }
+      ],
+      "mesh_path_id": 37
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12462,
+      "materials": [
+        {
+          "path_id": 47,
+          "name": "Base 1"
+        }
+      ],
+      "mesh_path_id": 67
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12327,
+      "materials": [
+        {
+          "path_id": 158,
+          "name": "Base Light_MB_001"
+        }
+      ],
+      "mesh_path_id": 1811
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 2280,
+      "materials": [
+        {
+          "path_id": 150,
+          "name": "01 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 1776
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12858,
+      "materials": [
+        {
+          "path_id": 49,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 5
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1554,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 39
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 16119,
+      "materials": [
+        {
+          "path_id": 284,
+          "name": "GL 1_MB_009"
+        }
+      ],
+      "mesh_path_id": 1360
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19453,
+      "materials": [
+        {
+          "path_id": 214,
+          "name": "interior_MB_012"
+        }
+      ],
+      "mesh_path_id": 1303
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3581,
+      "materials": [
+        {
+          "path_id": 235,
+          "name": "Light_MB_009"
+        }
+      ],
+      "mesh_path_id": 51
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5928,
+      "materials": [
+        {
+          "path_id": 117,
+          "name": "Light 3"
+        }
+      ],
+      "mesh_path_id": 81
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1971,
+      "materials": [
+        {
+          "path_id": 49,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 77
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 17813,
+      "materials": [
+        {
+          "path_id": 129,
+          "name": "Base_MB_010"
+        }
+      ],
+      "mesh_path_id": 1239
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11350,
+      "materials": [
+        {
+          "path_id": 3,
+          "name": "Interior"
+        }
+      ],
+      "mesh_path_id": 27
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12366,
+      "materials": [
+        {
+          "path_id": 31,
+          "name": "GL 1"
+        }
+      ],
+      "mesh_path_id": 94
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11024,
+      "materials": [
+        {
+          "path_id": 144,
+          "name": "Base_MB_011"
+        }
+      ],
+      "mesh_path_id": 1720
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 19732,
+      "materials": [
+        {
+          "path_id": 144,
+          "name": "Base_MB_011"
+        }
+      ],
+      "mesh_path_id": 1097
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9770,
+      "materials": [
+        {
+          "path_id": 294,
+          "name": "01_MB_030"
+        }
+      ],
+      "mesh_path_id": 6
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9591,
+      "materials": [
+        {
+          "path_id": 240,
+          "name": "01_MB_006"
+        }
+      ],
+      "mesh_path_id": 112
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 5411,
+      "materials": [
+        {
+          "path_id": 150,
+          "name": "01 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12242,
+      "materials": [
+        {
+          "path_id": 168,
+          "name": "Light 1_MB_003"
+        }
+      ],
+      "mesh_path_id": 70
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 11260,
+      "materials": [
+        {
+          "path_id": 52,
+          "name": "L 1"
+        }
+      ],
+      "mesh_path_id": 1081
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 4915,
+      "materials": [
+        {
+          "path_id": 38,
+          "name": "Base 1_MB_001"
+        }
+      ],
+      "mesh_path_id": 27
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 3207,
+      "materials": [
+        {
+          "path_id": 138,
+          "name": "GL 1_MB_003"
+        }
+      ],
+      "mesh_path_id": 34
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 12527,
+      "materials": [
+        {
+          "path_id": 207,
+          "name": "interior_MB_010"
+        }
+      ],
+      "mesh_path_id": 1123
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 1042,
+      "materials": [
+        {
+          "path_id": 568,
+          "name": "HighPoly_Dashboard"
+        }
+      ],
+      "mesh_path_id": 82
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9643,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 57
+    },
+    {
+      "renderer_type": "MeshRenderer",
+      "game_object_id": 9644,
+      "materials": [
+        {
+          "path_id": 297,
+          "name": "White_MB_001"
+        }
+      ],
+      "mesh_path_id": 3
+    }
+  ],
+  "unresolved_texture_files": [],
+  "scene_material_path_ids_without_texture_index": [
+    {
+      "game_object_id": 15163,
+      "material": "Highpoly_Dashboard",
+      "missing_path_id": 571
+    },
+    {
+      "game_object_id": 15276,
+      "material": "Material #52",
+      "missing_path_id": 569
+    },
+    {
+      "game_object_id": 11369,
+      "material": "Highpoly_Dashboard",
+      "missing_path_id": 571
+    },
+    {
+      "game_object_id": 1042,
+      "material": "HighPoly_Dashboard",
+      "missing_path_id": 568
+    },
+    {
+      "game_object_id": 4009,
+      "material": "Highpoly_Dashboard",
+      "missing_path_id": 571
+    },
+    {
+      "game_object_id": 8951,
+      "material": "HighPoly_Dashboard",
+      "missing_path_id": 568
+    },
+    {
+      "game_object_id": 12426,
+      "material": "HighpolyDashboard",
+      "missing_path_id": 1
+    },
+    {
+      "game_object_id": 9304,
+      "material": "HighPoly_Dashboard",
+      "missing_path_id": 568
+    },
+    {
+      "game_object_id": 13264,
+      "material": "HighpolyDashboard",
+      "missing_path_id": 1
+    },
+    {
+      "game_object_id": 9797,
+      "material": "Highpoly_Dashboard",
+      "missing_path_id": 571
+    },
+    {
+      "game_object_id": 7782,
+      "material": "HighpolyDashboard",
+      "missing_path_id": 1
+    },
+    {
+      "game_object_id": 2431,
+      "material": "RCCSkidmarks_ Grass",
+      "missing_path_id": 539
+    },
+    {
+      "game_object_id": 2432,
+      "material": "RCCSkidmarks_Asphalt",
+      "missing_path_id": 541
+    },
+    {
+      "game_object_id": 2433,
+      "material": "RCCSkidmarks_ Sand",
+      "missing_path_id": 540
+    },
+    {
+      "game_object_id": 2434,
+      "material": "RCCSkidmarks_Asphalt",
+      "missing_path_id": 541
+    },
+    {
+      "game_object_id": 2887,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2888,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2771,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2771,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2772,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2772,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2959,
+      "material": "M3_E36 Exhaust",
+      "missing_path_id": 424
+    },
+    {
+      "game_object_id": 2960,
+      "material": "M3_E36 Exhaust",
+      "missing_path_id": 424
+    },
+    {
+      "game_object_id": 2780,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2781,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2970,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2970,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2971,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2971,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2765,
+      "material": "M3_E36 HeadLights_LowBeam",
+      "missing_path_id": 426
+    },
+    {
+      "game_object_id": 2765,
+      "material": "M3_E36 HeadLights_HighBeam",
+      "missing_path_id": 425
+    },
+    {
+      "game_object_id": 2765,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2766,
+      "material": "M3_E36 HeadLights_LowBeam",
+      "missing_path_id": 426
+    },
+    {
+      "game_object_id": 2766,
+      "material": "M3_E36 HeadLights_HighBeam",
+      "missing_path_id": 425
+    },
+    {
+      "game_object_id": 2766,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2865,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2866,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2512,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2514,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2591,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2591,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2592,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2592,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2815,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2815,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2815,
+      "material": "M3_E36 Windows",
+      "missing_path_id": 433
+    },
+    {
+      "game_object_id": 2815,
+      "material": "M3_E36 Misc",
+      "missing_path_id": 429
+    },
+    {
+      "game_object_id": 2816,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2816,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2816,
+      "material": "M3_E36 Windows",
+      "missing_path_id": 433
+    },
+    {
+      "game_object_id": 2816,
+      "material": "M3_E36 Misc",
+      "missing_path_id": 429
+    },
+    {
+      "game_object_id": 2747,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2748,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2589,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2589,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2589,
+      "material": "M3_E36 Misc",
+      "missing_path_id": 429
+    },
+    {
+      "game_object_id": 2589,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2589,
+      "material": "M3_E36 Windows",
+      "missing_path_id": 433
+    },
+    {
+      "game_object_id": 2590,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2590,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2590,
+      "material": "M3_E36 Misc",
+      "missing_path_id": 429
+    },
+    {
+      "game_object_id": 2590,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2590,
+      "material": "M3_E36 Windows",
+      "missing_path_id": 433
+    },
+    {
+      "game_object_id": 2705,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2706,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2521,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2521,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2521,
+      "material": "M3_E36 Misc",
+      "missing_path_id": 429
+    },
+    {
+      "game_object_id": 2521,
+      "material": "M3_E36 Exhaust",
+      "missing_path_id": 424
+    },
+    {
+      "game_object_id": 2521,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2521,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2522,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2522,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2522,
+      "material": "M3_E36 Misc",
+      "missing_path_id": 429
+    },
+    {
+      "game_object_id": 2522,
+      "material": "M3_E36 Exhaust",
+      "missing_path_id": 424
+    },
+    {
+      "game_object_id": 2522,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2522,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2867,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2867,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2868,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2868,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2490,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2491,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2655,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2655,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2656,
+      "material": "M3_E36 Rims",
+      "missing_path_id": 431
+    },
+    {
+      "game_object_id": 2656,
+      "material": "M3_E36 Wheels",
+      "missing_path_id": 432
+    },
+    {
+      "game_object_id": 2493,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2494,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 2676,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2677,
+      "material": "M3_E36 Black",
+      "missing_path_id": 422
+    },
+    {
+      "game_object_id": 2738,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2738,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 2739,
+      "material": "M3_E36 Body",
+      "missing_path_id": 423
+    },
+    {
+      "game_object_id": 2739,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 3091,
+      "material": "Body_MB_019",
+      "missing_path_id": 435
+    },
+    {
+      "game_object_id": 3091,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 3091,
+      "material": "Brake Lights_MB_002",
+      "missing_path_id": 436
+    },
+    {
+      "game_object_id": 3092,
+      "material": "Body_MB_019",
+      "missing_path_id": 435
+    },
+    {
+      "game_object_id": 3092,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 3092,
+      "material": "Brake Lights_MB_002",
+      "missing_path_id": 436
+    },
+    {
+      "game_object_id": 3194,
+      "material": "M3_E36 Parklight",
+      "missing_path_id": 430
+    },
+    {
+      "game_object_id": 3195,
+      "material": "M3_E36 Parklight",
+      "missing_path_id": 430
+    },
+    {
+      "game_object_id": 3284,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 3284,
+      "material": "M3_E36 Parklight",
+      "missing_path_id": 430
+    },
+    {
+      "game_object_id": 3285,
+      "material": "M3_E36 Headlight Glass",
+      "missing_path_id": 428
+    },
+    {
+      "game_object_id": 3285,
+      "material": "M3_E36 Parklight",
+      "missing_path_id": 430
+    },
+    {
+      "game_object_id": 3343,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 3344,
+      "material": "M3_E36 HeadLights_Park",
+      "missing_path_id": 427
+    },
+    {
+      "game_object_id": 16509,
+      "material": "s7 Charm",
+      "missing_path_id": 550
+    },
+    {
+      "game_object_id": 4485,
+      "material": "T-100_Tyre",
+      "missing_path_id": 518
+    },
+    {
+      "game_object_id": 4486,
+      "material": "T-100_Tyre",
+      "missing_path_id": 518
+    },
+    {
+      "game_object_id": 9199,
+      "material": "Wheel_MB_003",
+      "missing_path_id": 522
+    },
+    {
+      "game_object_id": 9199,
+      "material": "WheelSide",
+      "missing_path_id": 521
+    },
+    {
+      "game_object_id": 9199,
+      "material": "Rim_MB_002",
+      "missing_path_id": 520
+    },
+    {
+      "game_object_id": 9200,
+      "material": "Wheel_MB_003",
+      "missing_path_id": 522
+    },
+    {
+      "game_object_id": 9200,
+      "material": "WheelSide",
+      "missing_path_id": 521
+    },
+    {
+      "game_object_id": 9200,
+      "material": "Rim_MB_002",
+      "missing_path_id": 520
+    },
+    {
+      "game_object_id": 4451,
+      "material": "T-100_Tyre",
+      "missing_path_id": 518
+    },
+    {
+      "game_object_id": 4452,
+      "material": "T-100_Tyre",
+      "missing_path_id": 518
+    },
+    {
+      "game_object_id": 22249,
+      "material": "Wipers",
+      "missing_path_id": 461
+    },
+    {
+      "game_object_id": 22250,
+      "material": "Wipers",
+      "missing_path_id": 461
+    },
+    {
+      "game_object_id": 22651,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 22651,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 22651,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 22652,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 22652,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 22652,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 22653,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 22653,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 22653,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 22654,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 22654,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 22654,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 15434,
+      "material": "Body_MB_019",
+      "missing_path_id": 435
+    },
+    {
+      "game_object_id": 15434,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 15434,
+      "material": "Interior Buttons",
+      "missing_path_id": 443
+    },
+    {
+      "game_object_id": 15435,
+      "material": "Body_MB_019",
+      "missing_path_id": 435
+    },
+    {
+      "game_object_id": 15435,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 15435,
+      "material": "Interior Buttons",
+      "missing_path_id": 443
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_Black",
+      "missing_path_id": 480
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_Body",
+      "missing_path_id": 481
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_Chrome",
+      "missing_path_id": 485
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_Wood",
+      "missing_path_id": 498
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_Windows",
+      "missing_path_id": 497
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_Lights",
+      "missing_path_id": 492
+    },
+    {
+      "game_object_id": 18494,
+      "material": "Sedan_DoorButtons",
+      "missing_path_id": 488
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_Black",
+      "missing_path_id": 480
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_Body",
+      "missing_path_id": 481
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_Chrome",
+      "missing_path_id": 485
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_Wood",
+      "missing_path_id": 498
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_Windows",
+      "missing_path_id": 497
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_Lights",
+      "missing_path_id": 492
+    },
+    {
+      "game_object_id": 18495,
+      "material": "Sedan_DoorButtons",
+      "missing_path_id": 488
+    },
+    {
+      "game_object_id": 6358,
+      "material": "Bus_Taillights_MB_001",
+      "missing_path_id": 374
+    },
+    {
+      "game_object_id": 6359,
+      "material": "Bus_Taillights_MB_001",
+      "missing_path_id": 374
+    },
+    {
+      "game_object_id": 18681,
+      "material": "Bus_Headlights",
+      "missing_path_id": 368
+    },
+    {
+      "game_object_id": 18682,
+      "material": "Bus_Headlights",
+      "missing_path_id": 368
+    },
+    {
+      "game_object_id": 19259,
+      "material": "Skala_Body",
+      "missing_path_id": 501
+    },
+    {
+      "game_object_id": 19259,
+      "material": "Skala_Bump",
+      "missing_path_id": 502
+    },
+    {
+      "game_object_id": 19259,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 19259,
+      "material": "Skala_Mirrors",
+      "missing_path_id": 509
+    },
+    {
+      "game_object_id": 19259,
+      "material": "Skala_Chrome",
+      "missing_path_id": 504
+    },
+    {
+      "game_object_id": 19259,
+      "material": "Skala_Windows",
+      "missing_path_id": 512
+    },
+    {
+      "game_object_id": 19260,
+      "material": "Skala_Body",
+      "missing_path_id": 501
+    },
+    {
+      "game_object_id": 19260,
+      "material": "Skala_Bump",
+      "missing_path_id": 502
+    },
+    {
+      "game_object_id": 19260,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 19260,
+      "material": "Skala_Mirrors",
+      "missing_path_id": 509
+    },
+    {
+      "game_object_id": 19260,
+      "material": "Skala_Chrome",
+      "missing_path_id": 504
+    },
+    {
+      "game_object_id": 19260,
+      "material": "Skala_Windows",
+      "missing_path_id": 512
+    },
+    {
+      "game_object_id": 8617,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 8617,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 8617,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 8618,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 8618,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 8618,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 8619,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 8619,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 8619,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 8620,
+      "material": "Skala",
+      "missing_path_id": 499
+    },
+    {
+      "game_object_id": 8620,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 8620,
+      "material": "Skala_Tyre",
+      "missing_path_id": 511
+    },
+    {
+      "game_object_id": 3055,
+      "material": "Bus_SteeringWheel",
+      "missing_path_id": 373
+    },
+    {
+      "game_object_id": 3056,
+      "material": "Bus_SteeringWheel",
+      "missing_path_id": 373
+    },
+    {
+      "game_object_id": 4469,
+      "material": "T-100_Tyre",
+      "missing_path_id": 518
+    },
+    {
+      "game_object_id": 4470,
+      "material": "T-100_Tyre",
+      "missing_path_id": 518
+    },
+    {
+      "game_object_id": 10580,
+      "material": "Sedan_Headlights",
+      "missing_path_id": 490
+    },
+    {
+      "game_object_id": 10581,
+      "material": "Sedan_Headlights",
+      "missing_path_id": 490
+    },
+    {
+      "game_object_id": 16453,
+      "material": "Sedan_Buttom",
+      "missing_path_id": 483
+    },
+    {
+      "game_object_id": 16454,
+      "material": "Sedan_Buttom",
+      "missing_path_id": 483
+    },
+    {
+      "game_object_id": 19361,
+      "material": "Sedan_Body",
+      "missing_path_id": 481
+    },
+    {
+      "game_object_id": 19362,
+      "material": "Sedan_Body",
+      "missing_path_id": 481
+    },
+    {
+      "game_object_id": 17132,
+      "material": "Skala_Body",
+      "missing_path_id": 501
+    },
+    {
+      "game_object_id": 17132,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 17133,
+      "material": "Skala_Body",
+      "missing_path_id": 501
+    },
+    {
+      "game_object_id": 17133,
+      "material": "Skala_2",
+      "missing_path_id": 500
+    },
+    {
+      "game_object_id": 18449,
+      "material": "Material #52",
+      "missing_path_id": 569
+    },
+    {
+      "game_object_id": 4138,
+      "material": "Brake Lights_MB_002",
+      "missing_path_id": 436
+    },
+    {
+      "game_object_id": 4139,
+      "material": "Brake Lights_MB_002",
+      "missing_path_id": 436
+    },
+    {
+      "game_object_id": 8764,
+      "material": "Bus_InteriorLights_MB_001",
+      "missing_path_id": 369
+    },
+    {
+      "game_object_id": 8765,
+      "material": "Bus_InteriorLights_MB_001",
+      "missing_path_id": 369
+    },
+    {
+      "game_object_id": 4943,
+      "material": "Bus_Rubber_MB_001",
+      "missing_path_id": 371
+    },
+    {
+      "game_object_id": 4943,
+      "material": "Bus_Windows_MB_001",
+      "missing_path_id": 376
+    },
+    {
+      "game_object_id": 4944,
+      "material": "Bus_Rubber_MB_001",
+      "missing_path_id": 371
+    },
+    {
+      "game_object_id": 4944,
+      "material": "Bus_Windows_MB_001",
+      "missing_path_id": 376
+    },
+    {
+      "game_object_id": 6591,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6592,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6593,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6594,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6599,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6600,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6603,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6604,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6605,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6606,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6607,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 6608,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 7006,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7006,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7007,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7007,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7012,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7012,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7013,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7013,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7016,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7016,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7017,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7017,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7020,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7020,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7021,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 7021,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 7501,
+      "material": "T-100_Lights",
+      "missing_path_id": 516
+    },
+    {
+      "game_object_id": 7502,
+      "material": "T-100_Lights",
+      "missing_path_id": 516
+    },
+    {
+      "game_object_id": 10964,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 10964,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 10965,
+      "material": "Sedan_Rims",
+      "missing_path_id": 494
+    },
+    {
+      "game_object_id": 10965,
+      "material": "Sedan_Tyre",
+      "missing_path_id": 496
+    },
+    {
+      "game_object_id": 10475,
+      "material": "Sedan_Black",
+      "missing_path_id": 480
+    },
+    {
+      "game_object_id": 10475,
+      "material": "Sedan_Body",
+      "missing_path_id": 481
+    },
+    {
+      "game_object_id": 10475,
+      "material": "Sedan_Chrome",
+      "missing_path_id": 485
+    },
+    {
+      "game_object_id": 10476,
+      "material": "Sedan_Black",
+      "missing_path_id": 480
+    },
+    {
+      "game_object_id": 10476,
+      "material": "Sedan_Body",
+      "missing_path_id": 481
+    },
+    {
+      "game_object_id": 10476,
+      "material": "Sedan_Chrome",
+      "missing_path_id": 485
+    },
+    {
+      "game_object_id": 7245,
+      "material": "Bus_Tyre",
+      "missing_path_id": 375
+    },
+    {
+      "game_object_id": 9294,
+      "material": "Wheel_MB_003",
+      "missing_path_id": 522
+    },
+    {
+      "game_object_id": 9294,
+      "material": "WheelSide",
+      "missing_path_id": 521
+    },
+    {
+      "game_object_id": 9294,
+      "material": "Rim_MB_002",
+      "missing_path_id": 520
+    },
+    {
+      "game_object_id": 9295,
+      "material": "Wheel_MB_003",
+      "missing_path_id": 522
+    },
+    {
+      "game_object_id": 9295,
+      "material": "WheelSide",
+      "missing_path_id": 521
+    },
+    {
+      "game_object_id": 9295,
+      "material": "Rim_MB_002",
+      "missing_path_id": 520
+    },
+    {
+      "game_object_id": 16132,
+      "material": "s7 Charm",
+      "missing_path_id": 550
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior Carpet",
+      "missing_path_id": 444
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Plastic",
+      "missing_path_id": 457
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior LCD",
+      "missing_path_id": 447
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Mirrors_MB_001",
+      "missing_path_id": 453
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior Buttons",
+      "missing_path_id": 443
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior Dash",
+      "missing_path_id": 446
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Chrome_MB_002",
+      "missing_path_id": 438
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior Safebelt Button",
+      "missing_path_id": 449
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior Leather",
+      "missing_path_id": 448
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Interior Safebelt",
+      "missing_path_id": 450
+    },
+    {
+      "game_object_id": 10690,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior Carpet",
+      "missing_path_id": 444
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Plastic",
+      "missing_path_id": 457
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior LCD",
+      "missing_path_id": 447
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Mirrors_MB_001",
+      "missing_path_id": 453
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior Buttons",
+      "missing_path_id": 443
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior Dash",
+      "missing_path_id": 446
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Chrome_MB_002",
+      "missing_path_id": 438
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior Safebelt Button",
+      "missing_path_id": 449
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior Leather",
+      "missing_path_id": 448
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Interior Safebelt",
+      "missing_path_id": 450
+    },
+    {
+      "game_object_id": 10691,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 7492,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 7493,
+      "material": "Buttom_MB_001",
+      "missing_path_id": 437
+    },
+    {
+      "game_object_id": 13855,
+      "material": "Bus_Interior_MB_001",
+      "missing_path_id": 370
+    },
+    {
+      "game_object_id": 13855,
+      "material": "Bus_Dash",
+      "missing_path_id": 366
+    },
+    {
+      "game_object_id": 13856,
+      "material": "Bus_Interior_MB_001",
+      "missing_path_id": 370
+    },
+    {
+      "game_object_id": 13856,
+      "material": "Bus_Dash",
+      "missing_path_id": 366
+    },
+    {
+      "game_object_id": 12590,
+      "material": "Sedan_SteeringWheel",
+      "missing_path_id": 495
+    },
+    {
+      "game_object_id": 12591,
+      "material": "Sedan_SteeringWheel",
+      "missing_path_id": 495
+    },
+    {
+      "game_object_id": 16829,
+      "material": "Bus_Rubber_MB_001",
+      "missing_path_id": 371
+    },
+    {
+      "game_object_id": 16829,
+      "material": "Bus_Windows_MB_001",
+      "missing_path_id": 376
+    },
+    {
+      "game_object_id": 16830,
+      "material": "Bus_Rubber_MB_001",
+      "missing_path_id": 371
+    },
+    {
+      "game_object_id": 16830,
+      "material": "Bus_Windows_MB_001",
+      "missing_path_id": 376
+    },
+    {
+      "game_object_id": 21779,
+      "material": "Bus_Windows_MB_001",
+      "missing_path_id": 376
+    },
+    {
+      "game_object_id": 21780,
+      "material": "Bus_Windows_MB_001",
+      "missing_path_id": 376
+    },
+    {
+      "game_object_id": 14243,
+      "material": "s7 Charm",
+      "missing_path_id": 550
+    },
+    {
+      "game_object_id": 18502,
+      "material": "Skala_Body",
+      "missing_path_id": 501
+    },
+    {
+      "game_object_id": 18502,
+      "material": "Skala_Rubber",
+      "missing_path_id": 510
+    },
+    {
+      "game_object_id": 18502,
+      "material": "Skala_Chrome",
+      "missing_path_id": 504
+    },
+    {
+      "game_object_id": 18502,
+      "material": "Skala_Windows",
+      "missing_path_id": 512
+    },
+    {
+      "game_object_id": 18503,
+      "material": "Skala_Body",
+      "missing_path_id": 501
+    },
+    {
+      "game_object_id": 18503,
+      "material": "Skala_Rubber",
+      "missing_path_id": 510
+    },
+    {
+      "game_object_id": 18503,
+      "material": "Skala_Chrome",
+      "missing_path_id": 504
+    },
+    {
+      "game_object_id": 18503,
+      "material": "Skala_Windows",
+      "missing_path_id": 512
+    },
+    {
+      "game_object_id": 21240,
+      "material": "Highpoly_Dashboard",
+      "missing_path_id": 571
+    },
+    {
+      "game_object_id": 12108,
+      "material": "T-100_Lights",
+      "missing_path_id": 516
+    }
+  ]
+}
