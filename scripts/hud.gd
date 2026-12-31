@@ -490,22 +490,23 @@ func _on_metrics_updated(m: Dictionary) -> void:
 		_fin_badge.text = "BREAKDOWN" if crashed else "MIRPUR 10 REACHED"
 		_fin_title.text = "Trip Ended" if crashed else "Trip Complete!"
 		var secs: int = int(m.get("trip_time", 0))
-		_fin_stats.text = "Earnings: Tk %d\nPassengers: %d\nSafety: %d%%\nTime: %d:%02d\nViolations: %d | Bumps: %d" % [
-			int(m.get("cash", 0)), int(m.get("pax_total", 0)), int(m.get("safety", 100)),
+		_fin_stats.text = "Earnings: Tk %d  |  XP: %d (%s)\nPassengers: %d  |  Safety: %d%%\nTime: %d:%02d\nViolations: %d | Bumps: %d" % [
+			int(m.get("cash", 0)), int(m.get("xp", 0)), String(m.get("rank", "Rookie")),
+			int(m.get("pax_total", 0)), int(m.get("safety", 100)),
 			secs / 60, secs % 60, int(m.get("violations", 0)), int(m.get("bumps", 0))]
 		return
 
 	if _lbl_cash: _lbl_cash.text = "Tk %d" % int(m.get("cash", 0))
 	if _lbl_pax: _lbl_pax.text = "PAX %02d" % int(m.get("pax", 0))
 	if _clock_lbl:
-		var env_l := String(m.get("env_label", "09:07"))
+		var env_l: String = String(m.get("env_label", "09:07"))
 		_clock_lbl.text = env_l.replace("AUTO ", "")
 
 	var sig: Dictionary = m.get("signal_banner", {"show": false})
 	if _sig_panel:
 		_sig_panel.visible = bool(sig.get("show", false))
 		if _sig_panel.visible:
-			var st := String(sig.get("state", "green"))
+			var st: String = String(sig.get("state", "green"))
 			_sig_dot.color = Color(0.96, 0.22, 0.22) if st == "red" else (Color(0.98, 0.80, 0.16) if st == "yellow" else Color(0.16, 0.94, 0.48))
 			_sig_lbl.text = String(sig.get("text", ""))
 

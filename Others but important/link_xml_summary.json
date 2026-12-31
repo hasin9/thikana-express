@@ -1,0 +1,525 @@
+{
+  "total_assemblies": 27,
+  "libil2cpp_so_bytes": 59020280,
+  "libil2cpp_so_omitted_reason": "59 MB ARM64 compiled Unity binary omitted from repo & APK to prevent repo bloat and CI breakage.",
+  "assemblies": [
+    {
+      "fullname": "Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 147,
+      "types": [
+        "AboutNameAnim",
+        "AllBusesScriptable",
+        "AudioManager",
+        "BadgeSO",
+        "BlockerView",
+        "BumperData",
+        "BusController",
+        "BusData",
+        "BusInitializer",
+        "BusStop",
+        "BusSystem",
+        "BusUiController",
+        "ButtonPositionController",
+        "ButtonsLUFI",
+        "CarWashTriggerPayment",
+        "CraneController",
+        "CraneHead",
+        "CraneRapairingSystem",
+        "CrossingController",
+        "Crush",
+        "CustomAds",
+        "CustomizeBtnContainer",
+        "DeactivateTraffic",
+        "DragAndRotate",
+        "FastTravelController",
+        "FastTravelTrigger",
+        "FerryGhat",
+        "FerryManager",
+        "FixedJoystick",
+        "FreeModifier",
+        "GameController",
+        "GameTimer",
+        "GameUIController",
+        "GarageSOBumper",
+        "GarageSOCharm",
+        "GarageSOFuel",
+        "GarageSOHorn",
+        "GarageSOLight",
+        "GarageSOSteering",
+        "GarageSOWheel",
+        "HelperIdentity",
+        "HelperVoice",
+        "HiddenScene",
+        "HighlightItem",
+        "InfoView",
+        "InGameMenuController",
+        "LightingManager",
+        "LightingPreset",
+        "LoadHelper",
+        "MapScanerHelperLUFI",
+        "MinimapManager",
+        "MTAssets.EasyMinimapSystem.MinimapCamera",
+        "MTAssets.EasyMinimapSystem.MinimapItem",
+        "MTAssets.EasyMinimapSystem.MinimapRenderer",
+        "MTAssets.EasyMinimapSystem.MinimapRoutes",
+        "MTAssets.EasyMinimapSystem.MinimapScanner",
+        "MultiplayerTrigger",
+        "OtherEventTrigger",
+        "PassengerHandler",
+        "Passengers",
+        "PhotonInitializer",
+        "PlayerHint",
+        "PlayerSpawner",
+        "PlayerXPHandler",
+        "PostProcessingLoader",
+        "PostProcessingSelectionButton",
+        "PostProcessingSelectorView",
+        "PremiumBusData",
+        "RCC_Camera",
+        "RCC_CarControllerV3",
+        "RCC_CinematicCamera",
+        "RCC_DashboardInputs",
+        "RCC_DashboardObjects",
+        "RCC_FixedCamera",
+        "RCC_FOVForCinematicCamera",
+        "RCC_HoodCamera",
+        "RCC_Light",
+        "RCC_Mirror",
+        "RCC_MobileButtons",
+        "RCC_MobileUIDrag",
+        "RCC_PhotonNetwork",
+        "RCC_SceneManager",
+        "RCC_UIController",
+        "RCC_UIDashboardButton",
+        "RCC_UIDashboardDisplay",
+        "RCC_UIJoystick",
+        "RCC_UISteeringWheelController",
+        "RCC_WheelCollider",
+        "RenderMesh",
+        "RepairService",
+        "RestrictBus",
+        "SceneLoader",
+        "ScenePartLoader",
+        "ScreenShotTaker",
+        "SeasonalEventTravelTrigger",
+        "SettingsLUFI",
+        "SpeedChecker",
+        "SpeedIncrease",
+        "TabUI",
+        "TerminalDownloadBundels",
+        "TerminalObject",
+        "TollPlazaPole",
+        "TrafficClearUtility",
+        "TrafficControlCenter",
+        "TraficRanmonize",
+        "TriggerHelper",
+        "TriggerPass",
+        "UiController",
+        "UnityEngine.UI.ProceduralImage.ProceduralImage",
+        "WashingMachine",
+        "WatchAdsGetCoin",
+        "WeatherActivator",
+        "WeatherController",
+        "MyRoad",
+        "MTAssets.EasyMinimapSystem.MinimapRenderer/OnInputClick",
+        "MTAssets.EasyMinimapSystem.MinimapRenderer/OnInputDrag",
+        "MTAssets.EasyMinimapSystem.MinimapRenderer/OnInputOver",
+        "MTAssets.EasyMinimapSystem.MinimapRoutes/WaypointItem",
+        "RCC_Camera/CameraTarget",
+        "RCC_Inputs",
+        "BadgeSO/Badge",
+        "BumperData/Bumper",
+        "Bus",
+        "ExternalRoute",
+        "ExternalTerminal",
+        "GarageSOBumper/GarageItemBumper",
+        "GarageSOCharm/GarageItemCharm",
+        "GarageSOFuel/GarageItemFuel",
+        "GarageSOHorn/GarageItemHorn",
+        "GarageSOLight/GarageItemLight",
+        "GarageSOSteering/GarageItemSteering",
+        "GarageSOWheel/GarageItemWheel",
+        "PremiumBusData/PremiumBusPack",
+        "RCC_CarControllerV3/ConfigureVehicleSubsteps",
+        "RCC_CarControllerV3/Gear",
+        "RCC_Damage",
+        "RCC_DamageData",
+        "RCC_DashboardObjects/FuelDial",
+        "RCC_DashboardObjects/HeatDial",
+        "RCC_DashboardObjects/InteriorLight",
+        "RCC_DashboardObjects/RPMDial",
+        "RCC_DashboardObjects/SpeedoMeterDial",
+        "RCC_Emission",
+        "Route",
+        "Skin",
+        "Terminal",
+        "TerminalBundels"
+      ]
+    },
+    {
+      "fullname": "Gley.TrafficSystem, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 13,
+      "types": [
+        "Gley.TrafficSystem.IntersectionsData",
+        "Gley.TrafficSystem.TrafficComponent",
+        "Gley.TrafficSystem.TrafficModules",
+        "Gley.TrafficSystem.TrafficWaypointsData",
+        "Gley.TrafficSystem.VehicleComponent",
+        "Gley.TrafficSystem.VehiclePool",
+        "Gley.TrafficSystem.Area",
+        "Gley.TrafficSystem.CarType",
+        "Gley.TrafficSystem.IntersectionDataType",
+        "Gley.TrafficSystem.PriorityIntersectionData",
+        "Gley.TrafficSystem.PriorityStopWaypoints",
+        "Gley.TrafficSystem.TrafficWaypoint",
+        "Gley.TrafficSystem.Wheel"
+      ]
+    },
+    {
+      "fullname": "Gley.UrbanSystem, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 7,
+      "types": [
+        "Gley.UrbanSystem.GridData",
+        "Gley.UrbanSystem.VisibilityScript",
+        "Gley.UrbanSystem.CellData",
+        "Gley.UrbanSystem.CellProperties",
+        "Gley.UrbanSystem.CellWaypointsData",
+        "Gley.UrbanSystem.RowData",
+        "Gley.UrbanSystem.SpawnWaypoint"
+      ]
+    },
+    {
+      "fullname": "MeshBakerCore, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 10,
+      "types": [
+        "MB2_TextureBakeResults",
+        "MB3_BatchPrefabBaker",
+        "MB3_MeshBaker",
+        "MB3_TextureBaker",
+        "DigitalOpus.MB.Core.MB3_MeshCombinerSingle",
+        "DigitalOpus.MB.Core.MB3_MeshCombinerSingle/BufferDataFromPreviousBake",
+        "MB_MaterialAndUVRect",
+        "MB_MultiMaterial",
+        "MB3_BatchPrefabBaker/MB3_PrefabBakerRow",
+        "MB_AtlasesAndRects"
+      ]
+    },
+    {
+      "fullname": "PerfectCullingRuntime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 5,
+      "types": [
+        "Koenigz.PerfectCulling.PerfectCullingCamera",
+        "Koenigz.PerfectCulling.PerfectCullingVolume",
+        "Koenigz.PerfectCulling.SamplingProviders.ExcludeBelowColliderArraySamplingProvider",
+        "Koenigz.PerfectCulling.SamplingProviders.ExcludeFloatingSamplingProvider",
+        "Koenigz.PerfectCulling.PerfectCullingBakeGroup"
+      ]
+    },
+    {
+      "fullname": "PhotonUnityNetworking, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 5,
+      "types": [
+        "Photon.Pun.PhotonTransformViewClassic",
+        "Photon.Pun.PhotonView",
+        "Photon.Pun.PhotonTransformViewPositionModel",
+        "Photon.Pun.PhotonTransformViewRotationModel",
+        "Photon.Pun.PhotonTransformViewScaleModel"
+      ]
+    },
+    {
+      "fullname": "Unity.Addressables, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 1,
+      "types": [
+        "UnityEngine.AddressableAssets.Addressables"
+      ]
+    },
+    {
+      "fullname": "Unity.AI.Navigation, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 1,
+      "types": [
+        "Unity.AI.Navigation.NavMeshSurface"
+      ]
+    },
+    {
+      "fullname": "Unity.Animation.Rigging, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 5,
+      "types": [
+        "UnityEngine.Animations.Rigging.Rig",
+        "UnityEngine.Animations.Rigging.RigBuilder",
+        "UnityEngine.Animations.Rigging.TwoBoneIKConstraint",
+        "UnityEngine.Animations.Rigging.RigLayer",
+        "UnityEngine.Animations.Rigging.TwoBoneIKConstraintData"
+      ]
+    },
+    {
+      "fullname": "Unity.Postprocessing.Runtime, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 36,
+      "types": [
+        "UnityEngine.Rendering.PostProcessing.AmbientOcclusion",
+        "UnityEngine.Rendering.PostProcessing.Bloom",
+        "UnityEngine.Rendering.PostProcessing.ColorGrading",
+        "UnityEngine.Rendering.PostProcessing.LensDistortion",
+        "UnityEngine.Rendering.PostProcessing.PostProcessLayer",
+        "UnityEngine.Rendering.PostProcessing.PostProcessProfile",
+        "UnityEngine.Rendering.PostProcessing.PostProcessResources",
+        "UnityEngine.Rendering.PostProcessing.PostProcessVolume",
+        "UnityEngine.Rendering.PostProcessing.Vignette",
+        "UnityEngine.Rendering.PostProcessing.FastApproximateAntialiasing",
+        "UnityEngine.Rendering.PostProcessing.Fog",
+        "UnityEngine.Rendering.PostProcessing.HistogramMonitor",
+        "UnityEngine.Rendering.PostProcessing.LightMeterMonitor",
+        "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer",
+        "UnityEngine.Rendering.PostProcessing.PostProcessDebugLayer/OverlaySettings",
+        "UnityEngine.Rendering.PostProcessing.PostProcessLayer/SerializedBundleRef",
+        "UnityEngine.Rendering.PostProcessing.SubpixelMorphologicalAntialiasing",
+        "UnityEngine.Rendering.PostProcessing.TemporalAntialiasing",
+        "UnityEngine.Rendering.PostProcessing.VectorscopeMonitor",
+        "UnityEngine.Rendering.PostProcessing.WaveformMonitor",
+        "UnityEngine.Rendering.PostProcessing.AmbientOcclusionModeParameter",
+        "UnityEngine.Rendering.PostProcessing.AmbientOcclusionQualityParameter",
+        "UnityEngine.Rendering.PostProcessing.BoolParameter",
+        "UnityEngine.Rendering.PostProcessing.ColorParameter",
+        "UnityEngine.Rendering.PostProcessing.FloatParameter",
+        "UnityEngine.Rendering.PostProcessing.GradingModeParameter",
+        "UnityEngine.Rendering.PostProcessing.PostProcessResources/ComputeShaders",
+        "UnityEngine.Rendering.PostProcessing.PostProcessResources/SMAALuts",
+        "UnityEngine.Rendering.PostProcessing.PostProcessResources/Shaders",
+        "UnityEngine.Rendering.PostProcessing.Spline",
+        "UnityEngine.Rendering.PostProcessing.SplineParameter",
+        "UnityEngine.Rendering.PostProcessing.TextureParameter",
+        "UnityEngine.Rendering.PostProcessing.TonemapperParameter",
+        "UnityEngine.Rendering.PostProcessing.Vector2Parameter",
+        "UnityEngine.Rendering.PostProcessing.Vector4Parameter",
+        "UnityEngine.Rendering.PostProcessing.VignetteModeParameter"
+      ]
+    },
+    {
+      "fullname": "Unity.ProBuilder, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 5,
+      "types": [
+        "UnityEngine.ProBuilder.ProBuilderMesh",
+        "UnityEngine.ProBuilder.AutoUnwrapSettings",
+        "UnityEngine.ProBuilder.Face",
+        "UnityEngine.ProBuilder.SharedVertex",
+        "UnityEngine.ProBuilder.UnwrapParameters"
+      ]
+    },
+    {
+      "fullname": "Unity.ResourceManager, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 5,
+      "types": [
+        "UnityEngine.ResourceManagement.ResourceProviders.AssetBundleProvider",
+        "UnityEngine.ResourceManagement.ResourceProviders.BundledAssetProvider",
+        "UnityEngine.ResourceManagement.ResourceProviders.InstanceProvider",
+        "UnityEngine.ResourceManagement.ResourceProviders.LegacyResourcesProvider",
+        "UnityEngine.ResourceManagement.ResourceProviders.SceneProvider"
+      ]
+    },
+    {
+      "fullname": "Unity.TextMeshPro, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 18,
+      "types": [
+        "TMPro.TextMeshProUGUI",
+        "TMPro.TMP_FontAsset",
+        "TMPro.TMP_InputField",
+        "TMPro.FaceInfo_Legacy",
+        "TMPro.FontAssetCreationSettings",
+        "TMPro.KerningTable",
+        "TMPro.TMP_Character",
+        "TMPro.TMP_FontFeatureTable",
+        "TMPro.TMP_FontWeightPair",
+        "TMPro.TMP_GlyphAdjustmentRecord",
+        "TMPro.TMP_GlyphPairAdjustmentRecord",
+        "TMPro.TMP_GlyphValueRecord",
+        "TMPro.TMP_InputField/OnChangeEvent",
+        "TMPro.TMP_InputField/SelectionEvent",
+        "TMPro.TMP_InputField/SubmitEvent",
+        "TMPro.TMP_InputField/TextSelectionEvent",
+        "TMPro.TMP_InputField/TouchScreenKeyboardEvent",
+        "TMPro.VertexGradient"
+      ]
+    },
+    {
+      "fullname": "UnityEditor.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 1,
+      "types": [
+        "UnityEditor.Audio.AudioMixerSnapshotController"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.AIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 3,
+      "types": [
+        "UnityEngine.AI.NavMeshAgent",
+        "UnityEngine.AI.NavMeshData",
+        "UnityEngine.AI.NavMeshObstacle"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.AnimationModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 4,
+      "types": [
+        "UnityEngine.AnimationClip",
+        "UnityEngine.Animator",
+        "UnityEngine.Avatar",
+        "UnityEngine.RuntimeAnimatorController"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.AudioModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 5,
+      "types": [
+        "UnityEngine.Audio.AudioMixer",
+        "UnityEngine.Audio.AudioMixerGroup",
+        "UnityEngine.AudioClip",
+        "UnityEngine.AudioListener",
+        "UnityEngine.AudioSource"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 35,
+      "types": [
+        "UnityEngine.Camera",
+        "UnityEngine.ComputeShader",
+        "UnityEngine.Cubemap",
+        "UnityEngine.Flare",
+        "UnityEngine.FlareLayer",
+        "UnityEngine.GameObject",
+        "UnityEngine.LensFlare",
+        "UnityEngine.Light",
+        "UnityEngine.LightingSettings",
+        "UnityEngine.LightmapSettings",
+        "UnityEngine.LightProbes",
+        "UnityEngine.LODGroup",
+        "UnityEngine.Material",
+        "UnityEngine.Mesh",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "UnityEngine.MonoBehaviour",
+        "UnityEngine.Object",
+        "UnityEngine.Projector",
+        "UnityEngine.RectTransform",
+        "UnityEngine.RenderSettings",
+        "UnityEngine.RenderTexture",
+        "UnityEngine.Shader",
+        "UnityEngine.SkinnedMeshRenderer",
+        "UnityEngine.Sprite",
+        "UnityEngine.SpriteRenderer",
+        "UnityEngine.Texture2D",
+        "UnityEngine.Texture3D",
+        "UnityEngine.Transform",
+        "UnityEngine.Events.ArgumentCache",
+        "UnityEngine.Events.PersistentCallGroup",
+        "UnityEngine.Events.PersistentListenerMode",
+        "UnityEngine.Events.UnityEvent`1[System.Boolean]",
+        "UnityEngine.Events.UnityEvent",
+        "UnityEngine.RectOffset"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.ParticleSystemModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 2,
+      "types": [
+        "UnityEngine.ParticleSystem",
+        "UnityEngine.ParticleSystemRenderer"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.PhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 4,
+      "types": [
+        "UnityEngine.BoxCollider",
+        "UnityEngine.CapsuleCollider",
+        "UnityEngine.MeshCollider",
+        "UnityEngine.Rigidbody"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.TerrainModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 3,
+      "types": [
+        "UnityEngine.Terrain",
+        "UnityEngine.TerrainData",
+        "UnityEngine.TerrainLayer"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.TerrainPhysicsModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 1,
+      "types": [
+        "UnityEngine.TerrainCollider"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.TextRenderingModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 1,
+      "types": [
+        "UnityEngine.Font"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.UI, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 31,
+      "types": [
+        "UnityEngine.EventSystems.EventTrigger",
+        "UnityEngine.UI.Button",
+        "UnityEngine.UI.CanvasScaler",
+        "UnityEngine.UI.ContentSizeFitter",
+        "UnityEngine.UI.GraphicRaycaster",
+        "UnityEngine.UI.HorizontalLayoutGroup",
+        "UnityEngine.UI.Image",
+        "UnityEngine.UI.LayoutElement",
+        "UnityEngine.UI.Mask",
+        "UnityEngine.UI.RawImage",
+        "UnityEngine.UI.RectMask2D",
+        "UnityEngine.UI.Scrollbar",
+        "UnityEngine.UI.ScrollRect",
+        "UnityEngine.UI.Shadow",
+        "UnityEngine.UI.Slider",
+        "UnityEngine.UI.Text",
+        "UnityEngine.UI.Toggle",
+        "UnityEngine.UI.VerticalLayoutGroup",
+        "UnityEngine.EventSystems.EventTrigger/Entry",
+        "UnityEngine.EventSystems.EventTrigger/TriggerEvent",
+        "UnityEngine.UI.AnimationTriggers",
+        "UnityEngine.UI.Button/ButtonClickedEvent",
+        "UnityEngine.UI.ColorBlock",
+        "UnityEngine.UI.FontData",
+        "UnityEngine.UI.MaskableGraphic/CullStateChangedEvent",
+        "UnityEngine.UI.Navigation",
+        "UnityEngine.UI.ScrollRect/ScrollRectEvent",
+        "UnityEngine.UI.Scrollbar/ScrollEvent",
+        "UnityEngine.UI.Slider/SliderEvent",
+        "UnityEngine.UI.SpriteState",
+        "UnityEngine.UI.Toggle/ToggleEvent"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.UIModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 3,
+      "types": [
+        "UnityEngine.Canvas",
+        "UnityEngine.CanvasGroup",
+        "UnityEngine.CanvasRenderer"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.VehiclesModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null",
+      "type_count": 1,
+      "types": [
+        "UnityEngine.WheelCollider"
+      ]
+    },
+    {
+      "fullname": "UnityEngine.TextCoreFontEngineModule",
+      "type_count": 4,
+      "types": [
+        "UnityEngine.TextCore.FaceInfo",
+        "UnityEngine.TextCore.Glyph",
+        "UnityEngine.TextCore.GlyphMetrics",
+        "UnityEngine.TextCore.GlyphRect"
+      ]
+    }
+  ]
+}

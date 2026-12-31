@@ -41,6 +41,7 @@ var _highway: HighwayBuilder
 var _cam_rig: BusCameraRig
 var _sfx_ding: AudioStreamPlayer
 var _sfx_fine: AudioStreamPlayer
+var _route_events: RouteEventsSystem
 
 func _ready() -> void:
 	_bus = get_node_or_null(bus_path) as BusController
@@ -49,6 +50,11 @@ func _ready() -> void:
 
 	_sfx_ding = _make_tone_player([587.3, 880.0], 0.14, 0.25)
 	_sfx_fine = _make_tone_player([220.0, 175.0], 0.14, 0.22)
+
+	_route_events = RouteEventsSystem.new()
+	_route_events.name = "RouteEventsSystem"
+	_route_events.event_triggered.connect(_on_route_event)
+	add_child(_route_events)
 
 	if _bus:
 		_bus.impact_occurred.connect(_on_bus_impact)
@@ -105,6 +111,8 @@ func start_trip() -> void:
 	board_timer = 0.0
 	active_stop_idx = -1
 	_reset_route_flags()
+	if _route_events:
+		_route_events.reset_events()
 	if _highway:
 		_highway.reset_stops()
 		if _highway.npc_node and _highway.npc_node.has_method("reset_all"):
@@ -223,6 +231,23 @@ func _find_next_stop_idx() -> int:
 			return i
 	return DhakaRoute.STOPS.size() - 1
 
+func _on_route_event(msg: String, kind: String, cash_delta: int, xp_delta: int, repair_bus: bool, refuel_bus: bool) -> void:
+	cash = maxi(0, cash + cash_delta)
+	if _route_events:
+		_route_events.add_xp(xp_delta)
+	if _bus:
+		if repair_bus:
+			_bus.damage = 0.0
+			if _bus.has_method("_apply_damage_visuals"):
+				_bus.call("_apply_damage_visuals")
+		if refuel_bus:
+			_bus.fuel = 100.0
+	if kind == "warn" and _sfx_fine:
+		_sfx_fine.play()
+	elif kind == "stop" and _sfx_ding:
+		_sfx_ding.play()
+	toast_requested.emit(msg, kind, 2.6)
+
 func _finish_trip(crashed: bool) -> void:
 	if mode == "finished":
 		return
@@ -230,6 +255,8 @@ func _finish_trip(crashed: bool) -> void:
 	boarding = false
 	trip_state_changed.emit(mode)
 	var safety := maxi(0, 100 - bumps * 7 - violations * 12)
+	if not crashed and _route_events:
+		_route_events.add_xp(120 + safety)
 	hud_metrics_updated.emit({
 		"mode": mode,
 		"crashed": crashed,
@@ -237,6 +264,8 @@ func _finish_trip(crashed: bool) -> void:
 		"pax": pax,
 		"pax_total": pax_total,
 		"safety": safety,
+		"xp": _route_events.xp if _route_events else 0,
+		"rank": _route_events.get_rank_title() if _route_events else "Rookie",
 		"trip_time": trip_time,
 		"violations": violations,
 		"bumps": bumps,
@@ -273,6 +302,8 @@ func _process(delta: float) -> void:
 			pax = clampi(pax - 3 + boarded_count, 4, 40)
 			pax_total += boarded_count
 			cash += fare
+			if _route_events:
+				_route_events.add_xp(boarded_count * 10)
 			boarding = false
 			if _highway:
 				_highway.mark_stop_boarded(active_stop_idx, true)
@@ -321,6 +352,9 @@ func _process(delta: float) -> void:
 	if bs >= DhakaRoute.ROUTE_END_S - 18.0 and not _stop_boarded[DhakaRoute.STOPS.size() - 1]:
 		_finish_trip(false)
 
+	if _route_events:
+		_route_events.update_route_events(bs, speed_kmh, _bus.damage, _bus.fuel)
+
 	# Throttle HUD & Minimap broadcasts to 10 Hz for silky 60 FPS on Android!
 	_hud_tick += delta
 	if _hud_tick < 0.10:
@@ -360,6 +394,8 @@ func _process(delta: float) -> void:
 		"sim_time": sim_time,
 		"stop_boarded": _stop_boarded.duplicate(),
 		"safety": maxi(0, 100 - bumps * 7 - violations * 12),
+		"xp": _route_events.xp if _route_events else 0,
+		"rank": _route_events.get_rank_title() if _route_events else "Rookie",
 		"trip_time": trip_time,
 		"violations": violations,
 		"bumps": bumps,
