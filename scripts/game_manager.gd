@@ -126,7 +126,7 @@ func start_trip() -> void:
 		_cam_rig.call("set_title_mode", false)
 	mode = "playing"
 	trip_state_changed.emit(mode)
-	toast_requested.emit("Trip started! Cox's Bazar P1 -> P7", "stop", 2.8)
+	toast_requested.emit("Trip started! Azimpur -> Mirpur 10", "stop", 2.8)
 
 func return_to_menu() -> void:
 	mode = "title"

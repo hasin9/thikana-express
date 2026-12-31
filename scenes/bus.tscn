@@ -1,7 +1,8 @@
-[gd_scene load_steps=25 format=3 uid="uid://bus_scene_thikana"]
+[gd_scene load_steps=26 format=3 uid="uid://bus_scene_thikana"]
 
 [ext_resource type="Script" path="res://scripts/bus_controller.gd" id="1_bus_ctrl"]
 [ext_resource type="PackedScene" path="res://assets/models/game_pack/shamoli_body.glb" id="2_bus_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/game_pack/shamoli_interior.glb" id="15_int_glb"]
 [ext_resource type="PackedScene" path="res://assets/models/game_pack/shamoli_dashboard.glb" id="12_dash_glb"]
 [ext_resource type="PackedScene" path="res://assets/models/game_pack/game_steering_wheel.glb" id="13_steer_glb"]
 [ext_resource type="PackedScene" path="res://assets/models/game_pack/game_wheel.glb" id="14_wheel_glb"]
@@ -46,6 +47,8 @@ shape = SubResource("BoxShape3D_bus_body")
 [node name="BusVisual" type="Node3D" parent="."]
 
 [node name="Model" parent="BusVisual" instance=ExtResource("2_bus_glb")]
+
+[node name="Interior" parent="BusVisual" instance=ExtResource("15_int_glb")]
 
 [node name="Dashboard" parent="BusVisual" instance=ExtResource("12_dash_glb")]
 

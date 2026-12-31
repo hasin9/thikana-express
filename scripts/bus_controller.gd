@@ -130,10 +130,7 @@ var _brake_mat_on: StandardMaterial3D
 var _brake_mat_off: StandardMaterial3D
 
 func _ready() -> void:
-	var sp_fr: Dictionary = DhakaRoute.sample(28.0)
-	var sp_pos: Vector3 = (sp_fr["pos"] as Vector3) + (sp_fr["right"] as Vector3) * -7.2 + Vector3(0.0, 0.45, 0.0)
-	var sp_basis := Basis(Vector3.UP, float(sp_fr["yaw"]))
-	_spawn_transform = Transform3D(sp_basis, sp_pos)
+	_spawn_transform = Transform3D(Basis.IDENTITY, Vector3(-7.0, 0.25, 34.0))
 	global_transform = _spawn_transform
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = Vector3(0.0, 0.55, 0.0)
