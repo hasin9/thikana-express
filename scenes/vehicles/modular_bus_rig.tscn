@@ -1,0 +1,105 @@
+[gd_scene load_steps=6 format=3 uid="uid://modular_bus_rig_v1"]
+
+[ext_resource type="Script" path="res://scripts/systems/vehicle_drive_system.gd" id="1_drive"]
+[ext_resource type="Script" path="res://scripts/systems/steering_input_system.gd" id="2_steer"]
+[ext_resource type="Script" path="res://scripts/systems/door_passenger_system.gd" id="3_door"]
+[ext_resource type="Script" path="res://scripts/systems/camera_system.gd" id="4_cam"]
+[ext_resource type="Script" path="res://scripts/systems/ui_hud_system.gd" id="5_ui"]
+
+[node name="ModularBusRig" type="VehicleBody3D"]
+mass = 11000.0
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Chassis" type="Node3D" parent="."]
+
+[node name="Wheels" type="Node3D" parent="."]
+
+[node name="WheelFL" type="VehicleWheel3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.52, -2.68)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.48
+
+[node name="WheelFR" type="VehicleWheel3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 0.52, -2.68)
+use_as_traction = true
+use_as_steering = true
+wheel_radius = 0.48
+
+[node name="WheelRL" type="VehicleWheel3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.14, 0.52, 1.86)
+use_as_traction = true
+wheel_radius = 0.48
+
+[node name="WheelRR" type="VehicleWheel3D" parent="Wheels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.14, 0.52, 1.86)
+use_as_traction = true
+wheel_radius = 0.48
+
+[node name="Doors" type="Node3D" parent="."]
+
+[node name="DoorFront" type="Node3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.25, -3.5)
+
+[node name="DoorSide" type="Node3D" parent="Doors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.25, 2.2)
+
+[node name="Dashboard" type="Node3D" parent="."]
+
+[node name="SteeringWheel" type="Node3D" parent="Dashboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.78, -3.72)
+
+[node name="Speedometer" type="Node3D" parent="Dashboard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.82, -4.04)
+
+[node name="FuelGauge" type="Node3D" parent="Dashboard"]
+
+[node name="Wipers" type="Node3D" parent="Dashboard"]
+
+[node name="Interior" type="Node3D" parent="."]
+
+[node name="Seats" type="Node3D" parent="Interior"]
+
+[node name="Cabin" type="Node3D" parent="Interior"]
+
+[node name="Mirrors" type="Node3D" parent="Interior"]
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Headlights" type="Node3D" parent="Lights"]
+
+[node name="BrakeLights" type="Node3D" parent="Lights"]
+
+[node name="Indicators" type="Node3D" parent="Lights"]
+
+[node name="CameraAnchors" type="Node3D" parent="."]
+
+[node name="DriverCam" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 2.56, -3.17)
+
+[node name="ChaseCam" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 4.4, 11.4)
+
+[node name="HoodCam" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.25, -4.55)
+
+[node name="OrbitPivot" type="Marker3D" parent="CameraAnchors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.0, 0.0)
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="VehicleDriveSystem" type="Node" parent="Systems"]
+script = ExtResource("1_drive")
+
+[node name="SteeringInputSystem" type="Node" parent="Systems"]
+script = ExtResource("2_steer")
+
+[node name="DoorPassengerSystem" type="Node" parent="Systems"]
+script = ExtResource("3_door")
+
+[node name="CameraSystem" type="Node" parent="Systems"]
+script = ExtResource("4_cam")
+
+[node name="UIHUDSystem" type="Node" parent="Systems"]
+script = ExtResource("5_ui")
